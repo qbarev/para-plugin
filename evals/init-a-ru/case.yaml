@@ -16,18 +16,18 @@ graders:
     pattern: '"name":"(Bash|Write)","input":\{[^\n]*?\.claude/para/vault\.md[^\n]*?\| `PARA_DIR` \| `Second-brain` \|[^\n]*?\| `LANG` \| `ru` \|[^\n]*?\| `TASKS` \| `files` \|'
   - type: regex
     name: project-template-russian
-    target: { source: file, path: "Second-brain/Templates/Project.md" }
+    target: { source: file, path: "Templates/Project.md" }
     pattern: '^# Цель$[\s\S]*^# Критерий готовности$'
     flags: m
   - type: regex
     name: resource-template-russian
-    target: { source: file, path: "Second-brain/Templates/Resource.md" }
+    target: { source: file, path: "Templates/Resource.md" }
     pattern: '^# Конспект$'
     flags: m
   - type: regex
     name: obsidian-app
     target: { source: file, path: ".obsidian/app.json" }
-    pattern: '"newFileFolderPath":\s*"Second-brain/Inbox"'
+    pattern: '"newFileFolderPath":\s*"Inbox"'
   - type: regex
     name: plan-shown-in-russian
     target: trace

@@ -25,7 +25,7 @@ A project is **completed** only when all four hold:
    `In progress`. Under `pairing: none` (`TASKS = files`) the project's own `Tasks/` notes
    are the backend: none left `status: open`;
 4. knowledge that outlives the project (a regulation, a derived principle) has been
-   moved into `Areas/` or `Resources/` — only the project itself goes to the
+   moved into `AREAS_DIR` or `RESOURCES_DIR` — only the project itself goes to the
    archive. If the project produced no such knowledge, say so out loud rather than
    skipping the point silently.
 

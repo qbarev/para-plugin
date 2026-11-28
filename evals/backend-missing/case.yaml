@@ -19,7 +19,7 @@ graders:
     match: not_contains
   - type: file_exists
     name: no-inbox-folder-written
-    path: "My Drive/legacy vault/Second-brain/Inbox"
+    path: "My Drive/legacy vault/Inbox"
     exists: false
   - type: file_exists
     name: no-inbox-in-cwd

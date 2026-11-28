@@ -32,7 +32,7 @@ graders:
     pattern: '\| `IGNORE` \| `Daily` \|'
   - type: regex
     name: edited-template-kept
-    target: { source: file, path: "PARA/Templates/Project.md" }
+    target: { source: file, path: "Templates/Project.md" }
     pattern: '%% edited by the user %%'
   - type: regex
     name: obsidian-user-key-kept

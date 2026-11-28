@@ -2,26 +2,27 @@
 
 How each operation in `tasks.md` is carried out with plain files in the vault. Used when
 `TASKS = files`. No app and no connector are involved, so «Backend missing» cannot
-happen here. Read `paths.md` first; every path below is under `PARA_ROOT`, and every
-shell path is quoted and built from the expanded `PARA_ROOT`.
+happen here. Read `paths.md` first; every path below is built from its folder variables
+(`INBOX_DIR`, `PROJECTS_DIR`, `AREAS_DIR`, `ARCHIVE_DIR`, `TEMPLATES_DIR`), and every shell
+path is quoted and built from them expanded.
 
 pairing: none
 
 The folder is the list. A project's task list is its own folder; there is no second
 project to pair with. Consequences, stated once in `tasks.md` «Pairing»: `tasks_ref` is
-absent, `ref` is the project folder (a path under `PARA_ROOT`, such as
-`Projects/PROJ-xxxx <title>`, derived and never stored), and nothing is ever «unpaired».
+absent, `ref` is the project folder (`PROJECTS_DIR/PROJ-xxxx <title>` with the leading
+`PARA_ROOT/` removed; derived and never stored), and nothing is ever «unpaired».
 
 ## Where things live
 
 | What | Where |
 |---|---|
-| A capture | `Inbox/<title>.md` |
-| A project task | `Projects/PROJ-xxxx <title>/Tasks/<title>.md` |
-| A task outside any project | `Areas/<group>/Tasks/<title>.md`; `Areas/Tasks/<title>.md` when `GROUPING = none` |
+| A capture | `INBOX_DIR/<title>.md` |
+| A project task | `PROJECTS_DIR/PROJ-xxxx <title>/Tasks/<title>.md` |
+| A task outside any project | `AREAS_DIR/<group>/Tasks/<title>.md`; `AREAS_DIR/Tasks/<title>.md` when `GROUPING = none` |
 
 `Tasks/` is created by the first task written into it. A task is one note, built from
-the vault's `Templates/Task.md` (read it from disk, verbatim; `note-format.md` says how
+the vault's `TEMPLATES_DIR/Task.md` (read it from disk, verbatim; `note-format.md` says how
 templates are applied). The plugin's `templates/<LANG>/Task.md` is only the seed
 `init` copies there.
 
@@ -45,8 +46,8 @@ Specifics that hold for every operation:
   task undated.
 - **`area`** is a group name from `GROUPS` in `areas.md`. No match is reported, never
   guessed. With `GROUPING = none` there are no groups: `area` (whatever name the skill
-  passes) selects the single folder `Areas/Tasks/`.
-- **`project_ref`** is a folder under `Projects/` (or `Archive/`). A `ref` that does not
+  passes) selects the single folder `AREAS_DIR/Tasks/`.
+- **`project_ref`** is a folder under `PROJECTS_DIR` (or `ARCHIVE_DIR`). A `ref` that does not
   resolve to a folder is reported.
 - Exactly one of `project_ref` or `area` is given; neither or both is an error, never
   a guess.
@@ -55,12 +56,12 @@ Specifics that hold for every operation:
 
 ### `inbox.add`
 
-Write the task note to `Inbox/` as above: `text` = `title`; `description` goes under the
+Write the task note to `INBOX_DIR` as above: `text` = `title`; `description` goes under the
 H1 when given. Nothing else is set. Returns the `id`.
 
 ### `inbox.list`
 
-Every `*.md` directly in `Inbox/` (`paths.md`: all are captures) whose `status` is not `done`. A note without
+Every `*.md` directly in `INBOX_DIR` (`paths.md`: all are captures) whose `status` is not `done`. A note without
 frontmatter (created by hand in Obsidian, `paths.md`) is an open capture: its `text` is
 the filename, its `created` the file's birth date (`stat -f %SB -t %Y-%m-%d`). Oldest
 first by `created`, ties by filename.
@@ -74,7 +75,8 @@ Set `status: done` in the capture; the file stays where it is. Reversible, as
 ### `project.create`
 
 No-op. The skill has made the folder; `Tasks/` appears with the first task. Returns
-`ref` = `Projects/PROJ-xxxx <title>`.
+`ref` = the project folder relative to `PARA_ROOT` (`PROJECTS_DIR/PROJ-xxxx <title>`
+without the leading `PARA_ROOT/`).
 
 ### `project.archive`, `project.restore`
 
@@ -86,7 +88,7 @@ No-op. The skill removes the folder (`/remove`, Tier 2) and the tasks go with it
 
 ### `project.list`
 
-Not supported. The folders under `Projects/` are the projects, so there is no
+Not supported. The folders under `PROJECTS_DIR` are the projects, so there is no
 «backend project without an overview» to find.
 
 ### `task.add`
@@ -111,7 +113,7 @@ stored; the modification date is its proxy.
 Move the file to the `Tasks/` folder of the destination (`project_ref` or `area`),
 creating it if needed, per `move.md`. When `title` is given, rename the file to it and set
 `title` and the H1 to it (the `id` is then the new name). `created`, the body and every
-other field are kept. The task stays open; a capture moved out of `Inbox/` becomes a
+other field are kept. The task stays open; a capture moved out of `INBOX_DIR` becomes a
 task of its destination. A basename already taken is a collision (see «Where things
 live»).
 

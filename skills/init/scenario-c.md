@@ -25,6 +25,7 @@ path is quoted. `SKILL_DIR` is this skill's base directory.
 | `.claude/skills/<s>/` for `inbox`, `projects`, `areas`, `resources`, `archive`, `remove`, `vault-lint` | the old embedded skills | to the Trash |
 | `CLAUDE.md` | the old one — it names `.claude/para/local/roots.md` | to the Trash, replaced («CLAUDE.md») |
 | `README.md` whose first line is `# PARA vault template`; `CHANGELOG.md` that names `.claude/para/local/` | the old template's docs; their content lives in the plugin's repository now | to the Trash. Any other `README.md` or `CHANGELOG.md` is the user's and is not touched |
+| `Second-brain/` holding `Projects/`, `Areas/`, `Resources/`, `Archive/`, `Inbox/`, `Templates/` | the old folder layout — schema 1's | renamed and moved into the current layout, exactly as `migrations.md` «2» steps 1–3 say («Layout») |
 
 The old layout's fixed values: `PARA_DIR` is `Second-brain` (its `roots.md` says the name
 is not configurable), `LANG` is `ru` (the old tooling wrote Russian only), `TASKS` is
@@ -32,8 +33,9 @@ is not configurable), `LANG` is `ru` (the old tooling wrote Russian only), `TASK
 
 **Left alone**, and named in the plan's «not done»: `.claude/specs/`, `.claude/plans/`,
 `.claude/settings.local.json`, every other folder in `.claude/skills/`, every other
-dot-entry of `REPO_ROOT`, the vault's `Templates/` except the one line «Plan» item 3b
-names, and every note except the one frontmatter key «Plan» item 3a names.
+dot-entry of `REPO_ROOT`, the vault's templates except the one line «Plan» item 3b
+names (they move up with their folder, unchanged), and every note except the one
+frontmatter key «Plan» item 3a names (notes move with their folders, unchanged).
 
 ## C1 — Inspect
 
@@ -59,11 +61,20 @@ grep -nE '^#{2,3} ' "$REPO_ROOT/.claude/para/todoist.md" "$REPO_ROOT/.claude/par
 grep -n 'exception' "$REPO_ROOT/.claude/para/confirm.md"
 # the plugin enabled at project level
 grep -n '"para@' "$REPO_ROOT/.claude/settings.json" 2>/dev/null
+# the layout: the old folders, and anything already at a target of «Layout»
+ls -d "$PARA_ROOT"/{Projects,Areas,Resources,Archive,Inbox,Templates} 2>/dev/null
+ls -d "$PARA_ROOT/1 Projects" "$PARA_ROOT/2 Areas" "$PARA_ROOT/3 Resources" \
+      "$PARA_ROOT/4 Archive" "$REPO_ROOT/Inbox" "$REPO_ROOT/Templates" 2>/dev/null
 ```
 
 Then compare the `REPO_ROOT` of `roots.md` with this folder, both resolved (`pwd -P`). A
 difference is said in the plan: `vault.md` takes this folder, as `SKILL.md` «Rules for
 the whole run» says, and the old value goes to the Trash with `roots.md`.
+
+A target of «Layout» that is already there and not empty — a `Templates/` of the user's
+own in `REPO_ROOT`, say — is asked about **before the plan**, as `migrations.md` «How a
+migration runs» says for a held step: C does not plan around it, and does not go on
+until the user has moved it out of the way or stopped the run.
 
 `local/areas.md` missing → ask `SKILL.md` question 4, the one setup question C may ask.
 Any other piece of the table above missing is no error: there is nothing to do for it.
@@ -73,7 +84,9 @@ Any other piece of the table above missing is no error: there is nothing to do f
 No setup question is asked. `vault.md`: `REPO_ROOT` this folder, `PARA_DIR`
 `Second-brain`, `LANG` `ru`, `TASKS` `todoist`, `SCHEMA` the current one
 (`migrations.md`), `IGNORE` empty. `areas.md`: every key of `local/areas.md` with its
-cell **as it is**, except that `TODOIST_AREA_PROJECTS` becomes `AREA_TASK_PROJECTS`.
+cell **as it is**, except that `TODOIST_AREA_PROJECTS` becomes `AREA_TASK_PROJECTS` and
+a path through an old folder takes the new name (`PLACEMENT`: `Areas/…` → `2 Areas/…`,
+`migrations.md` «2» step 5).
 An `areas.md` already in `.claude/para/` — an earlier C run that stopped at C4's gate —
 is the vault's config: kept, never rewritten, and the plan says so.
 
@@ -89,13 +102,15 @@ with «Backend missing» (`tasks.md`) until the app is connected.
 `SKILL.md` Step 3, in its order, with these lines:
 
 1. `REPO_ROOT`, `PARA_ROOT`; the old `REPO_ROOT` if it differs.
-2. Folders missing (normally none), and the id journal if it is missing (`SKILL.md`
-   Step 5.1; an existing one is kept as it is).
+2. The layout («Layout»): one line per rename and per move, Tier 2. Then folders
+   missing after it (normally none), and the id journal if it is missing (`SKILL.md`
+   Step 5.1; an existing one is kept as it is). Every path in the lines below is the
+   path after the layout lines.
 3. Templates missing (`Task.md` is not copied under `todoist`), then:
    - **a.** one line per overview: `<path>: todoist: "<id>" → tasks_ref: "<id>"` — the key
-     only, the value unchanged, `Projects/` and `Archive/` alike. Tier 1 (`confirm.md`:
+     only, the value unchanged, `PROJECTS_DIR` and `ARCHIVE_DIR` alike. Tier 1 (`confirm.md`:
      editing a frontmatter field). The total is the number of lines C1 printed.
-   - **b.** `Templates/Project.md`: `todoist:` → `tasks_ref:`, a line of its own and Tier 2
+   - **b.** `TEMPLATES_DIR/Project.md`: `todoist:` → `tasks_ref:`, a line of its own and Tier 2
      (`migrations.md`: a template is never changed silently). Declined, the template
      keeps the old key: new projects carry it, the skills read it as `tasks_ref`
      (`note-format.md`) and `/para:vault-lint` reports it.
@@ -111,7 +126,7 @@ with «Backend missing» (`tasks.md`) until the app is connected.
 6. The probe result.
 7. Not done: the «Left alone» list, and anything C1 found missing.
 
-The plan always holds Tier 2 lines (3b, 3d, 5), so **C always waits for a «yes»**, even
+The plan always holds Tier 2 lines (2, 3b, 3d, 5), so **C always waits for a «yes»**, even
 with an approval given in advance (`SKILL.md` «Answers given in advance»). The snapshot
 is offered in the same message (`SKILL.md` Step 4). The user may decline single lines —
 keep the README, keep the template — which makes a new plan, shown again.
@@ -122,15 +137,19 @@ In this order, after the «yes» (and the snapshot, if asked for). The new confi
 **before** anything of the old tooling goes out: the one state C must never leave behind
 is a vault with neither the old config nor the new one.
 
-1. Folders and templates missing (`SKILL.md` Step 5.1–5.2).
-2. `.claude/local/planning.md` («Planning»), when missing.
-3. `.obsidian/`, `.claude/settings.json` (`SKILL.md` Step 5.3–5.4).
-4. `areas.md`, then `vault.md`, from `config.example/` as `SKILL.md` Step 5 says.
-5. **Gate.** `planning.md` (when the plan wrote it), `areas.md` and `vault.md` must now be
-   on disk. If one is not — a write into `.claude/` refused, say — **stop here**: no key
-   renamed, nothing to the Trash, `CLAUDE.md` untouched. The old tooling keeps working
-   as it did; the report names what failed, and the next run picks up from there
-   («Leftovers on a re-run»). A refusal is reported, never worked around.
+1. `.claude/local/planning.md` («Planning»), when missing.
+2. `.claude/settings.json` (`SKILL.md` Step 5.4).
+3. `areas.md`, then `vault.md`, from `config.example/` as `SKILL.md` Step 5 says.
+4. **Gate.** `planning.md` (when the plan wrote it), `areas.md` and `vault.md` must now be
+   on disk. If one is not — a write into `.claude/` refused, say — **stop here**: no
+   folder moved, no key renamed, nothing to the Trash, `CLAUDE.md` untouched. The old
+   tooling keeps working as it did; the report names what failed, and the next run
+   picks up from there («Leftovers on a re-run»). A refusal is reported, never worked
+   around.
+5. The layout (2): the renames, then the two moves up, each checked and never forced
+   (`migrations.md` «How a migration runs»). Then folders and templates missing
+   (`SKILL.md` Step 5.1–5.2) and `.obsidian/` (`SKILL.md` Step 5.3) — after the moves, so
+   nothing is created at a path a move fills.
 6. The overview renames (3a), then the template (3b) if approved. One file at a time,
    the key inside the frontmatter only, the file's mtime kept (staleness falls back to
    mtime, `thresholds.md`, so a rename must not make every project look fresh):
@@ -160,8 +179,9 @@ Every other failure follows `SKILL.md` Step 5: reported, and the steps after it 
 
 ## C5 — Report
 
-`SKILL.md` Step 6, plus: the overviews renamed (counted again from the disk: no
-frontmatter `todoist:` left under `Projects/` and `Archive/`), the template, the
+`SKILL.md` Step 6, plus: the layout (no old folder left in `PARA_ROOT`), the overviews
+renamed (counted again from the disk: no frontmatter `todoist:` left under
+`PROJECTS_DIR` and `ARCHIVE_DIR`), the template, the
 planning file, every path now in the Trash, what was left alone, the probe, the
 plugin's enablement if missing. End with: run `/para:vault-lint` and compare it with a
 run from before the migration — the only new differences should be the renamed key and
@@ -170,11 +190,23 @@ the scheduled count that replaced the old planning count.
 ## Leftovers on a re-run
 
 On a re-run (`vault.md` exists) `SKILL.md` «Re-run and migration» step 3 looks for what
-C leaves when interrupted or partly declined: a path of the old layout still there, an
-overview or `Templates/Project.md` still carrying a frontmatter `todoist:` key, a missing
+C leaves when interrupted or partly declined: a path of the old layout still there — the
+old tooling, or a folder of «Layout» not yet renamed or moved (its line, as
+`migrations.md` «2» gives it, joins the plan even though `SCHEMA` is already current) —, an
+overview or `TEMPLATES_DIR/Project.md` still carrying a frontmatter `todoist:` key, a missing
 `.claude/local/planning.md` while the old `todoist.md` is still there to lift it from.
 Each joins the plan as the C3 line it is; a Tier 2 line the user declined is shown again
 once per run, as `SKILL.md` says. Nothing found → nothing to do.
+
+## Layout
+
+The old template kept every folder in `Second-brain/`, which is schema 1's layout. C
+brings it to the current one with the steps of `migrations.md` «2», read from there and
+not restated: the four folders renamed in place (`Projects` → `1 Projects`, … — the id
+journal goes with `Archive`), `Second-brain/Inbox` and `Second-brain/Templates` moved up
+into `REPO_ROOT`, and the two `.obsidian/` keys. Its steps 4–6 are C's own lines here:
+the `CLAUDE.md` is replaced whole («CLAUDE.md»), `areas.md` is written with its paths
+already in the new form («C2»), and `vault.md` starts at the current `SCHEMA`.
 
 ## Plugin enabled
 
@@ -229,5 +261,6 @@ References change as follows and nothing else is rephrased: a section of the old
 `thresholds.md` or `todoist.md` that was lifted → that section of this file; one that was
 not → the plugin's file that owns it now (`thresholds.md`, `tasks.md`, the adapter);
 the old `confirm.md` exception → this file's; `local/areas.md` → `.claude/para/areas.md`;
-`TODOIST_AREA_PROJECTS` → `AREA_TASK_PROJECTS`. An old section that is missing is named
+`TODOIST_AREA_PROJECTS` → `AREA_TASK_PROJECTS`; a folder of the old layout → its name in
+the current one (`Areas/` → `2 Areas/`, «Layout»). An old section that is missing is named
 in the plan and the report, never invented.

@@ -22,10 +22,10 @@ Read before acting, each as `../../para/<file>.md` relative to this skill's base
 - `../../para/note-format.md` — the frontmatter schema and allowed values
 - `../../para/project-id.md` — the id invariant
 - `../../para/confirm.md` — `--fix` edits notes, so Tier 2 applies
-- `../../para/tasks.md` — the operations; pairing between `Projects/` and the task backend, area projects
+- `../../para/tasks.md` — the operations; pairing between `PROJECTS_DIR` and the task backend, area projects
 
-Set `REPO_ROOT` and `PARA_ROOT` from `paths.md` before running anything below, and
-`export LC_ALL=C` in the same shell. Under a UTF-8 locale `sort` and `uniq`
+Set `REPO_ROOT`, `PARA_ROOT`, the folder variables and `NOTE_ROOTS` as `paths.md` gives
+them before running anything below, and `export LC_ALL=C` in the same shell. Under a UTF-8 locale `sort` and `uniq`
 compare by collation, and non-Latin names (Cyrillic, say) can collate as equal when they are not: `uniq -d`
 then reports duplicates that do not exist, and `sort -u` silently drops distinct link
 targets. Byte comparison is the only correct one here.
@@ -37,11 +37,12 @@ ignored is dropped (Group 2 runs over a pre-filtered note list). The one excepti
 `lint.finding.duplicate_names`, for the reason `paths.md` «IGNORE» gives. `--fix` never
 edits an ignored path.
 
-**Exclude `Templates/` from every check.** This includes the `id`, `project:` and
-`REPO_ROOT` commands, which recurse into it unless told otherwise. A template is supposed to contain `{{title}}`
+**Exclude `TEMPLATES_DIR` from every check.** It sits in `REPO_ROOT`, outside
+`PARA_ROOT` unless `PARA_DIR` is `.`, but the `REPO_ROOT` commands and, with `PARA_DIR = .`,
+every `PARA_ROOT` one recurse into it unless told otherwise. A template is supposed to contain `{{title}}`
 and bare `project/` placeholders — that is its job. Checking it produces a false positive
 on every run, which is how a linter gets ignored. Every command below therefore carries
-`--exclude-dir=Templates` (grep) or `-not -path "*/Templates/*"` (find), and dotfiles are
+`--exclude-dir=Templates` (grep) or `-not -path "$TEMPLATES_DIR/*"` (find), and dotfiles are
 skipped the same way.
 
 ## Severity
@@ -84,14 +85,14 @@ make every link to that name ambiguous. Check across `REPO_ROOT`, not just `PARA
 and **including** `IGNORE` — the exception `paths.md` «IGNORE» states.
 
 ```bash
-find "$REPO_ROOT" -name "*.md" -not -path "*/.*" -not -path "*/Templates/*" -exec basename {} \; | sort | uniq -d
+find "$REPO_ROOT" -name "*.md" -not -path "*/.*" -not -path "$TEMPLATES_DIR/*" -exec basename {} \; | sort | uniq -d
 ```
 
 **`lint.finding.dangling_links`.** Collect every link target, strip aliases (`|`) and heading
 anchors (`#`), and check a file of that name exists somewhere.
 
 ```bash
-grep -rhoE '\[\[[^]]+\]\]' "$PARA_ROOT" --include="*.md" --exclude-dir=Templates \
+grep -rhoE '\[\[[^]]+\]\]' "${NOTE_ROOTS[@]}" --include="*.md" --exclude-dir=Templates \
   | sed 's/^\[\[//; s/\]\]$//; s/|.*//; s/#.*//' | sed 's/[[:space:]]*$//' \
   | sort -u | while IFS= read -r t; do
       [ -z "$t" ] && continue
@@ -111,31 +112,35 @@ The target is looked up both as a note (`<name>.md`) and as written, so an attac
 For each hit, report which notes point at it (`grep -rl`), since the fix depends on
 whether the target was renamed, deleted, or never written.
 
-**`lint.finding.notes_in_repo_root`.** Notes belong under `PARA_ROOT`; anything else is a dropped
-path prefix.
+**`lint.finding.notes_in_repo_root`.** Notes belong under `PARA_ROOT` or in `INBOX_DIR`,
+templates in `TEMPLATES_DIR` (`paths.md`); anything else in `REPO_ROOT` is a dropped path
+prefix.
 
 ```bash
 find "$REPO_ROOT" -maxdepth 1 -name "*.md" \
   ! -name "CLAUDE.md" ! -name "README.md" ! -name "CHANGELOG.md" | not_ignored
-find "$REPO_ROOT" -mindepth 1 -maxdepth 1 -type d ! -name ".*" ! -name "$PARA_DIR" | not_ignored
+find "$REPO_ROOT" -mindepth 1 -maxdepth 1 -type d ! -name ".*" ! -path "$PARA_ROOT" \
+  ! -path "$INBOX_DIR" ! -path "$TEMPLATES_DIR" | not_ignored
 ```
 
 With `PARA_DIR = .` the PARA folders sit directly in `REPO_ROOT`, so the second command is
-skipped there; the rule becomes "no notes outside the PARA folders" (`paths.md`).
+skipped there; the rule becomes "no notes outside the PARA folders, `Inbox/` and
+`Templates/`", and `lint.finding.extra_folders` below checks it.
 
 `-mindepth 1` matters: without it `find` reports `REPO_ROOT` itself as a hit on every run.
 The three excluded names are the repository's own files, not notes — they sit in
 `REPO_ROOT` because that is where a repository keeps them, and `.obsidian/app.json`
 hides them from the file explorer via `userIgnoreFilters`.
 
-**`lint.finding.extra_folders`.** Only the folders `paths.md` maps belong directly under
-`PARA_ROOT`. Anything else — an old numbered `1. Projects/` brought back by a sync, a
-folder created from Obsidian — holds notes no skill will ever look at.
+**`lint.finding.extra_folders`.** Only the four PARA folders `paths.md` maps belong
+directly under `PARA_ROOT` (and, with `PARA_DIR = .`, `Inbox/` and `Templates/` beside
+them). Anything else — a folder of an older layout (`migrations.md`) brought back by a
+sync, a folder created from Obsidian — holds notes no skill will ever look at.
 
 ```bash
 find "$PARA_ROOT" -mindepth 1 -maxdepth 1 -type d ! -name ".*" \
-  ! -name "Inbox" ! -name "Projects" ! -name "Areas" ! -name "Resources" \
-  ! -name "Archive" ! -name "Templates" | not_ignored
+  ! -path "$PROJECTS_DIR" ! -path "$AREAS_DIR" ! -path "$RESOURCES_DIR" ! -path "$ARCHIVE_DIR" \
+  ! -path "$INBOX_DIR" ! -path "$TEMPLATES_DIR" | not_ignored
 ```
 
 **`lint.finding.inbox_files`.** Skip under `TASKS = files` (`paths.md`: there every file is a capture, not a finding). Otherwise the folder is Obsidian's fallback, not a destination (`paths.md`);
@@ -143,13 +148,13 @@ whatever sits there was created by hand and is waiting to be routed. Name each f
 point at `/inbox process`. `--fix` never touches them — routing is a decision.
 
 ```bash
-find "$PARA_ROOT/Inbox" -name "*.md"
+find "$INBOX_DIR" -name "*.md"
 ```
 
 **`lint.finding.duplicate_ids`.** Two projects with one id make every `project:` backlink ambiguous.
 
 ```bash
-grep -rhoE '^id: PROJ-[0-9]{4}' "$PARA_ROOT/Projects" "$PARA_ROOT/Archive" | sort | uniq -d
+grep -rhoE '^id: PROJ-[0-9]{4}' "$PROJECTS_DIR" "$ARCHIVE_DIR" | sort | uniq -d
 ```
 
 **`lint.finding.id_mismatch`.** The frontmatter is the source of truth; a
@@ -159,7 +164,7 @@ mismatch means one of them was edited by hand.
 an overview filename — check the target exists.
 
 ```bash
-grep -rhoE '^project: "\[\[[^]]+\]\]"' "$PARA_ROOT" | sed 's/.*\[\[//; s/\]\]"//' | sort -u
+grep -rhoE '^project: "\[\[[^]]+\]\]"' "${NOTE_ROOTS[@]}" --exclude-dir=Templates | sed 's/.*\[\[//; s/\]\]"//' | sort -u
 ```
 
 ---
@@ -168,10 +173,10 @@ grep -rhoE '^project: "\[\[[^]]+\]\]"' "$PARA_ROOT" | sed 's/.*\[\[//; s/\]\]"//
 
 Check every note carrying frontmatter **outside `IGNORE`** — an adopted vault's daily
 notes keep their own frontmatter, and reporting it would flood the group. Build the list
-once and run each `grep` below over it instead of over `"$PARA_ROOT"`:
+once and run each `grep` below over it instead of over `"${NOTE_ROOTS[@]}"`:
 
 ```bash
-find "$PARA_ROOT" -name "*.md" -not -path "*/.*" -not -path "*/Templates/*" | not_ignored \
+find "${NOTE_ROOTS[@]}" -name "*.md" -not -path "*/.*" -not -path "$TEMPLATES_DIR/*" | not_ignored \
   | tr '\n' '\0' > "${TMPDIR:-/tmp}/para-notes"
 ```
 
@@ -188,7 +193,7 @@ here — read it.
   grouping field means `GROUPS` in `areas.md`. The lists are deliberately not
   repeated here, so that changing one there changes this check.
 - The Area grouping field and `PLACEMENT_CHECK` (`areas.md`) are checked on the notes
-  under `Areas/`. Under `TASKS = files`, leave out `*/Tasks/*` there: those are task
+  under `AREAS_DIR`. Under `TASKS = files`, leave out `*/Tasks/*` there: those are task
   notes, not area notes (`note-format.md` «Legacy fields»).
 - **`lint.finding.dates`** — `deadline`, `created` not matching `YYYY-MM-DD`. A non-ISO date stops
   being a Date property in Obsidian and silently drops out of sorting. Legacy `due` in
@@ -206,22 +211,25 @@ here — read it.
   ```
 
 - **`lint.finding.missing_subfolders`** — `Notes/`, `Resources/`, `Results/`. Check
-  only projects in `Projects/`; archived ones predate the rule. A `Tasks/` folder is
+  only projects in `PROJECTS_DIR`; archived ones predate the rule. A `Tasks/` folder is
   not required and not an error here (legacy or not: `note-format.md` «Legacy fields»).
 - **`lint.finding.misplaced_fields`** — both belong to a Project overview only
   (`note-format.md`).
 
   ```bash
   xargs -0 grep -lE '^(short|tasks_ref|todoist):' /dev/null < "${TMPDIR:-/tmp}/para-notes" \
-    | grep -vE '/(Projects|Archive)/[^/]+/[^/]+\.md$'
+    | while IFS= read -r f; do case "$f" in   # an overview sits exactly two levels down
+        "$PROJECTS_DIR"/*/*/*|"$ARCHIVE_DIR"/*/*/*) echo "$f" ;;
+        "$PROJECTS_DIR"/*/*.md|"$ARCHIVE_DIR"/*/*.md) ;;
+        *) echo "$f" ;; esac; done
   ```
 
 - **`lint.finding.pair`** — only under `pairing: separate` (`tasks.md` «Pairing»).
-  For every overview in `Projects/` with a non-blank `tasks_ref`, read
+  For every overview in `PROJECTS_DIR` with a non-blank `tasks_ref`, read
   `project.activity` and use its `state` (always returned; `last_event` is irrelevant
   here):
   - `missing` → the `lint.pair_lost` string (`{id}` = the `tasks_ref`);
-  - `archived` while the folder is in `Projects/` → the `lint.pair_closed` string —
+  - `archived` while the folder is in `PROJECTS_DIR` → the `lint.pair_closed` string —
     offer `/archive`, never move it here;
   - the same id on two overviews → name both (a file check, no call needed).
 
@@ -235,13 +243,13 @@ here — read it.
 Not errors. Report each as a plain list, **with no suggestion to fix** — these are states
 the vault is allowed to be in.
 
-- **`lint.finding.legacy`** — projects in `Projects/` carrying legacy fields or a
+- **`lint.finding.legacy`** — projects in `PROJECTS_DIR` carrying legacy fields or a
   legacy `Tasks/` folder (`note-format.md` «Legacy fields», which says when it is not
   legacy: then drop the `Tasks/` part of the command below). Count first, then one line per project
   naming what it carries. This is the migration agenda, not noise.
 
   ```bash
-  for d in "$PARA_ROOT/Projects"/*/; do f="$d$(basename "$d").md"; l=""
+  for d in "$PROJECTS_DIR"/*/; do f="$d$(basename "$d").md"; l=""
     [ -f "$f" ] && l=$(grep -oE '^(status|priority|value|estimate):' "$f" | tr -d ':' | tr '\n' ' ')
     [ -d "${d}Tasks" ] && l="$l Tasks/($(ls "${d}Tasks" | wc -l | tr -d ' '))"
     [ -n "$l" ] && echo "$(basename "$d") — $l"
@@ -252,15 +260,15 @@ the vault is allowed to be in.
   cloud sync's conflict copy. Which one is current is the user's call; name the pairs.
 
   ```bash
-  find "$PARA_ROOT" -name "* 2.md" -not -path "*/.*" | while IFS= read -r f; do
+  find "${NOTE_ROOTS[@]}" -name "* 2.md" -not -path "*/.*" | while IFS= read -r f; do
     [ -f "${f% 2.md}.md" ] && echo "$f"; done
   ```
 
 - **`lint.finding.unpaired`** — only under `pairing: separate`; two lists (counts printed
-  with the `lint.unpaired_counts` string). Projects in `Projects/` with
-  a blank or missing `tasks_ref`. Backend projects that no overview in `Projects/` or
-  `Archive/` points at, found as `tasks.md` «Notes on the table», `project.list`, says;
-  an archived backend project paired with an overview in `Archive/` is the normal
+  with the `lint.unpaired_counts` string). Projects in `PROJECTS_DIR` with
+  a blank or missing `tasks_ref`. Backend projects that no overview in `PROJECTS_DIR` or
+  `ARCHIVE_DIR` points at, found as `tasks.md` «Notes on the table», `project.list`, says;
+  an archived backend project paired with an overview in `ARCHIVE_DIR` is the normal
   closed state, not a finding. Skip the second list when `project.list` is not
   supported.
 - **`lint.finding.old_field_name`** — overviews carrying `todoist:` where `tasks_ref:` is now
@@ -273,14 +281,14 @@ the vault is allowed to be in.
   one is an orphan by this definition and they swamp the finding that matters.
 
   ```bash
-  find "$PARA_ROOT" -name "*.md" -not -path "*/.*" -not -path "*/Templates/*" \
+  find "${NOTE_ROOTS[@]}" -name "*.md" -not -path "*/.*" -not -path "$TEMPLATES_DIR/*" \
        -not -path "*/Tasks/*" | not_ignored | while IFS= read -r f; do
     b=$(basename "$f" .md)
-    grep -rqlF "[[$b" "$PARA_ROOT" --include="*.md" --exclude-dir=Templates || echo "$b"
+    grep -rqlF "[[$b" "${NOTE_ROOTS[@]}" --include="*.md" --exclude-dir=Templates || echo "$b"
   done
   ```
 
-  Report the count, then list only the orphans outside `Inbox/` and `Archive/` —
+  Report the count, then list only the orphans outside `INBOX_DIR` and `ARCHIVE_DIR` —
   a stray is already reported in Group 1, and an archived note is supposed to be
   unlinked.
 
@@ -290,9 +298,9 @@ the vault is allowed to be in.
   command, never by reading notes one by one — a hand count drifts from run to run:
 
   ```bash
-  find "$PARA_ROOT" -name "*.md" -not -path "*/.*" -not -path "*/Templates/*" \
+  find "${NOTE_ROOTS[@]}" -name "*.md" -not -path "*/.*" -not -path "$TEMPLATES_DIR/*" \
        | not_ignored | while IFS= read -r f; do
-    [ "$(head -n 1 "$f")" = "---" ] || echo "${f#"$PARA_ROOT"/}"
+    [ "$(head -n 1 "$f")" = "---" ] || echo "${f#"$REPO_ROOT"/}"
   done
   ```
 
@@ -310,21 +318,21 @@ short lines, not a wall of ✓. The sentences after a finding's name are written
 ## Vault check — N notes
 
 ### Breaks the vault (2)
-- Duplicate filenames: «Area A.md» in `Areas/<Group 1>/` and `Resources/<Topic>/`
+- Duplicate filenames: «Area A.md» in `AREAS_DIR/<Group 1>/` and `RESOURCES_DIR/<Topic>/`
   — links `[[Area A]]` resolve to one of the two at random
-- Dangling wikilinks: `[[Note B]]` from `Resources/<Topic>/Resource A.md`
+- Dangling wikilinks: `[[Note B]]` from `RESOURCES_DIR/<Topic>/Resource A.md`
 
 ### Violates the schema (2)
-- Dates: `Projects/PROJ-0002 Project B/PROJ-0002 Project B.md` — `deadline: 15.06.2026`,
+- Dates: `PROJECTS_DIR/PROJ-0002 Project B/PROJ-0002 Project B.md` — `deadline: 15.06.2026`,
   expected YYYY-MM-DD
-- Pair with the task manager: `Projects/PROJ-0003 Project C/PROJ-0003 Project C.md` —
+- Pair with the task manager: `PROJECTS_DIR/PROJ-0003 Project C/PROJ-0003 Project C.md` —
   pair lost: no project with id `abcd…` in the task manager
 
 ### Worth a look
 - Old format: 3 projects — PROJ-0008 (status, priority, value, estimate, Tasks/(7)), …
 - Unpaired: 3 in the vault, 1 in the task manager («Project D»)
 - Orphan notes: 12 (1 of them in Archive — that is normal)
-- Notes without frontmatter: 8, all in `Resources/<Topic>/` and `Archive/`
+- Notes without frontmatter: 8, all in `RESOURCES_DIR/<Topic>/` and `ARCHIVE_DIR`
 ```
 
 End with one line naming what is clean, so a green run says something: the `lint.clean`

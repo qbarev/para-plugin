@@ -7,10 +7,10 @@ argument-hint: add <text> | list | process
 # Inbox
 
 The vault's capture buffer is the task backend's inbox, not a folder — `paths.md` owns
-that rule and what `Inbox/` on disk is for. A capture leaves the buffer for a proper
+that rule and what `INBOX_DIR` on disk is for. A capture leaves the buffer for a proper
 PARA folder once it is clear what it is, or stays in the backend if it is just an action.
 
-Under `TASKS = files` the inbox is the `Inbox/` folder (`paths.md` says what that means,
+Under `TASKS = files` the inbox is the `INBOX_DIR` folder (`paths.md` says what that means,
 including strays); the steps below are unchanged except the strays handling.
 
 Every task call is an operation from `tasks.md`, run per the adapter for `TASKS`. If the
@@ -24,7 +24,7 @@ Read before acting, each as `../../para/<file>.md` relative to this skill's base
 - `../../para/tasks.md` — always: the operations; for `process` also what a task is, area projects
 - `../../para/note-format.md` — for `process`
 - `../../para/confirm.md` — for `process`
-- `../../para/move.md` — for `process`, when it routes a stray file out of `Inbox/`
+- `../../para/move.md` — for `process`, when it routes a stray file out of `INBOX_DIR`
 
 ## Subcommands
 
@@ -56,7 +56,7 @@ Read only.
 1. **`inbox.list`** — every open capture.
 2. **Print** a numbered list, oldest first, headed with the `inbox.header` string
    (`{n}` captures, `{days}` the age of the oldest). Titles only, no descriptions.
-3. **Strays.** Not under `TASKS = files` (`paths.md`). List `*.md` in `Inbox/` (filenames only, do not open them). If any exist,
+3. **Strays.** Not under `TASKS = files` (`paths.md`). List `*.md` in `INBOX_DIR` (filenames only, do not open them). If any exist,
    add one line, the `inbox.strays` string (`{k}` files).
 4. An empty inbox is a valid, good answer: say so plainly.
 
@@ -68,7 +68,7 @@ The valve on the buffer. Interactive, **one capture at a time** — never dump t
 inbox with proposed destinations and ask the user to approve in bulk.
 
 1. **List the inbox** as above — backend captures first, oldest first, then strays from
-   `Inbox/` (under `TASKS = files` `inbox.list` has them all, `paths.md`). Say how many there are and start with the first.
+   `INBOX_DIR` (under `TASKS = files` `inbox.list` has them all, `paths.md`). Say how many there are and start with the first.
 
 2. **For each capture**: show the title and the content (the description, or the file
    body for a stray) — briefly if it is long. Then give your read of what it is, and
@@ -96,7 +96,7 @@ inbox with proposed destinations and ask the user to approve in bulk.
      `inbox.close` — reversible (`tasks.md`), so Tier 1 (`confirm.md`). `inbox.route.action` and
      `inbox.route.project_task` move the task itself (`task.move`) and leave it open;
      `inbox.route.keep` leaves it where it is.
-   - **Stray file** in `Inbox/` — after `/projects create`, `/areas create` or
+   - **Stray file** in `INBOX_DIR` — after `/projects create`, `/areas create` or
      `/resources create` has taken its content, remove the file via `/remove`; for
      `inbox.route.delete`, hand it to `/remove` directly. `inbox.route.action` turns it into a task
      with `task.add` and `area`, then remove the file the same way.

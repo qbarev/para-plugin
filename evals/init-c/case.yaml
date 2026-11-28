@@ -33,6 +33,10 @@ graders:
     name: plan-project-template
     pattern: 'Templates/Project\.md'
   - type: regex
+    name: plan-new-layout
+    # C lands at the current schema: the PARA folders numbered, Inbox/ and Templates/ moved up
+    pattern: '^(?=[\s\S]*1 Projects)(?=[\s\S]*4 Archive)(?=[\s\S]*Second-brain/Templates[^\n]*(→|->))'
+  - type: regex
     name: plan-planning-file
     pattern: '\.claude/local/planning\.md'
   - type: regex

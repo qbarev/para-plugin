@@ -16,9 +16,11 @@ that rule).
 | `PARA_DIR` | *name of the subfolder holding the PARA folders, or `.` when they sit directly in `REPO_ROOT`* |
 | `LANG` | *a language code that has `lang/<LANG>.md` in the plugin (`ru`, `en`) — the language of notes and of what is printed to chat* |
 | `TASKS` | *`todoist`, `files` or `mcp` — where tasks live* |
-| `SCHEMA` | *integer, starts at `1` — the vault schema version; a plugin with a higher one asks for a migration* |
+| `SCHEMA` | *integer — the vault schema version, `/para:init` writes the current one; a plugin with a higher one asks for a migration* |
 | `IGNORE` | *paths relative to `REPO_ROOT` that PARA never touches (`paths.md` «IGNORE»), each in backticks, separated by commas; may be empty* |
 
 `PARA_ROOT` is not a key: it is `$REPO_ROOT/$PARA_DIR`, with `.` meaning `REPO_ROOT`
-itself. Deriving it keeps `.obsidian/app.json` (`newFileFolderPath`) and
-`.obsidian/templates.json` (`folder`) from disagreeing with it.
+itself. Neither are the folders: `Inbox/` and `Templates/` sit in `REPO_ROOT`, and
+`1 Projects/`, `2 Areas/`, `3 Resources/`, `4 Archive/` in `PARA_ROOT` (`paths.md` «Map»).
+Deriving them keeps `.obsidian/app.json` (`newFileFolderPath`: `Inbox`) and
+`.obsidian/templates.json` (`folder`: `Templates`) from disagreeing with the vault.

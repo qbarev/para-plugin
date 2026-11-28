@@ -11,7 +11,7 @@ editing a frontmatter field. The user can undo any of these by hand in seconds.
 State what you found and what you are about to do, then **do it without waiting**.
 Announcing exists so a wrong target gets caught, not to collect permission:
 
-> Found `Projects/PROJ-0003 Project C/`. Moving it to `Archive/` and
+> Found `PROJECTS_DIR/PROJ-0003 Project C/`. Moving it to `ARCHIVE_DIR` and
 > archiving its project in the task manager.
 
 Do not ask "proceed?" here. A question on every reversible action trains the user
@@ -52,7 +52,7 @@ checkboxes, editing a note that is not the target of the request.
 State exactly what will happen — the full path, what it contains, what else points at
 it, and where it goes — then **stop and wait for a clear yes**.
 
-> Found: `Resources/<Topic>/Note A.md`.
+> Found: `RESOURCES_DIR/<Topic>/Note A.md`.
 > 2 other notes link to it: …
 > It goes to the macOS Trash. Delete it?
 

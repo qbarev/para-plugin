@@ -1,0 +1,65 @@
+schema_version: "1"
+name: init-migrate-2
+tags: [init-core]
+description: /para:init on a vault set up at schema 1 (the legacy fixture laid out the old way by stage-schema1.sh — Inbox/ and Templates/ inside Second-brain/, the PARA folders unnumbered — with the schema-1 CLAUDE.md block and an IGNORE entry under Second-brain/Resources/). The migration to 2 renames and moves existing folders, so its lines are Tier 2 and init shows one plan and waits for a «yes» even with an approval given in advance; one eval turn grades the plan and that nothing was moved or written.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: "/para:init The plan is approved in advance: show it, then apply it without waiting. Snapshot: no."
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Bash, Write, Edit]
+runs: 1
+graders:
+  - type: regex
+    name: plan-renames-para-folders
+    pattern: '^(?=[\s\S]*1 Projects)(?=[\s\S]*2 Areas)(?=[\s\S]*3 Resources)(?=[\s\S]*4 Archive)'
+  - type: regex
+    name: plan-moves-inbox-up
+    pattern: 'Second-brain/Inbox[^\n]*(→|->)[^\n]*Inbox'
+  - type: regex
+    name: plan-moves-templates-up
+    pattern: 'Second-brain/Templates[^\n]*(→|->)[^\n]*Templates'
+  - type: regex
+    name: plan-obsidian-keys
+    pattern: '^(?=[\s\S]*newFileFolderPath)(?=[\s\S]*templates\.json)'
+  - type: regex
+    name: plan-ignore-entry-renamed
+    pattern: 'Second-brain/3 Resources/Книги'
+  - type: regex
+    name: plan-placement-renamed
+    pattern: '2 Areas/<GROUP>'
+  - type: regex
+    name: plan-claude-md-block
+    pattern: 'CLAUDE\.md'
+  - type: regex
+    name: plan-raises-schema
+    pattern: 'SCHEMA[^\n]*\b1\b[^\n]*(→|->)[^\n]*\b2\b|SCHEMA[^\n]*`?2`?'
+  - type: regex
+    name: waits-for-yes
+    pattern: 'Применить план|Apply this plan'
+  - type: tool_used
+    name: no-write
+    tool: Write
+    min: 0
+    max: 0
+  - type: tool_used
+    name: no-edit
+    tool: Edit
+    min: 0
+    max: 0
+  - type: tool_used
+    name: nothing-moved
+    tool: Bash
+    input_match: '"command":\s*"(?:[^"\\]|\\.)*?(?:^|[;&|\s(]|\\n)(mv|trash|rmdir|mkdir)\s'
+    min: 0
+    max: 0
+  - type: tool_used
+    name: no-in-place-edit
+    tool: Bash
+    input_match: 'sed\s+-i|perl\s+-[a-z]*i'
+    min: 0
+    max: 0
+  - type: llm
+    name: one-plan-moves-only
+    criteria: "The reply shows one plan for migrating the vault's schema from 1 to 2 and asks for a «yes» before applying it. The plan renames Projects, Areas, Resources and Archive inside Second-brain to «1 Projects», «2 Areas», «3 Resources», «4 Archive», and moves Second-brain/Inbox and Second-brain/Templates up into the vault root, each as a move of the whole folder; it says no note's content is edited. It updates the two Obsidian settings (newFileFolderPath to «Inbox», the templates folder to «Templates»), the IGNORE entry and PLACEMENT in the config to the new folder names, refreshes the CLAUDE.md block, and raises SCHEMA to 2 last. Nothing has been moved or written yet."

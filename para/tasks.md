@@ -73,7 +73,7 @@ Notes on the table:
 
 Each adapter declares `pairing:` once, at its top.
 
-- **`pairing: separate`** (a backend with projects of its own): every project in `Projects/` has exactly
+- **`pairing: separate`** (a backend with projects of its own): every project in `PROJECTS_DIR` has exactly
   one project in the backend, and the reverse.
   - **Name** — the project's `title`, without the `PROJ-xxxx` prefix.
   - **Description** — the project's `PROJ-xxxx`.
@@ -81,7 +81,7 @@ Each adapter declares `pairing:` once, at its top.
     project id as a quoted string: `tasks_ref: "6Xexample0000000"`. This is `ref`.
   - **The key is the id, never the name.** A project renamed on either side stays
     paired. Two overviews carrying the same id is a lint finding.
-  - A project in `Projects/` without `tasks_ref` is **unpaired** — every project created
+  - A project in `PROJECTS_DIR` without `tasks_ref` is **unpaired** — every project created
     before this file existed, until it is migrated. Report it with the `task.unpaired` string and carry on; never create the pair as a side effect of reading. Steps that
     resolve `tasks_ref` or offer a pair apply only under this value.
 - **`pairing: none`** (the `files` backend): the project is its own task list. `tasks_ref` is absent
@@ -92,7 +92,7 @@ Each adapter declares `pairing:` once, at its top.
   while the folder exists and `missing` when it does not; `last_event` is the adapter's.
 
 Lifecycle, both sides together: a project exists while the user means to finish it;
-finished or abandoned, the folder goes to `Archive/` and the backend project is
+finished or abandoned, the folder goes to `ARCHIVE_DIR` and the backend project is
 archived (`/archive`). Whether a project is *being worked on* is not stored anywhere —
 it is visible as recent activity (`project.activity`) and dated tasks in it.
 
@@ -104,7 +104,7 @@ string (`{who}` = who is awaited, e.g. the consultant), 5 min.
 
 Tasks that belong to no project — chores, one-off errands, anything an area produces —
 go to one backend project per area group. Their names are the `AREA_TASK_PROJECTS`
-key in `areas.md`. They have no folder in `Projects/`, are never reported as unpaired,
+key in `areas.md`. They have no folder in `PROJECTS_DIR`, are never reported as unpaired,
 and operations take them as `area`.
 
 ## What a task is

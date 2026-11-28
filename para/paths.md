@@ -21,6 +21,35 @@ PARA_DIR  = <PARA_DIR in .claude/para/vault.md>
 PARA_ROOT = $REPO_ROOT/$PARA_DIR     (PARA_DIR = "." means PARA_ROOT is REPO_ROOT itself)
 ```
 
+Every folder a skill reads or writes is derived from those two, here and nowhere else
+(«Map» below says what each one holds):
+
+```
+INBOX_DIR     = $REPO_ROOT/Inbox
+TEMPLATES_DIR = $REPO_ROOT/Templates
+PROJECTS_DIR  = $PARA_ROOT/1 Projects
+AREAS_DIR     = $PARA_ROOT/2 Areas
+RESOURCES_DIR = $PARA_ROOT/3 Resources
+ARCHIVE_DIR   = $PARA_ROOT/4 Archive
+```
+
+A skill names a folder by its variable — «under `PROJECTS_DIR`», `"$ARCHIVE_DIR/.removed-ids"`
+— never by spelling the folder's name. In a shell, set them all at once, quoted (the
+names of the four PARA folders contain a space):
+
+```bash
+REPO_ROOT="<REPO_ROOT>"; PARA_DIR="<PARA_DIR>"
+if [ "$PARA_DIR" = . ]; then PARA_ROOT="$REPO_ROOT"; else PARA_ROOT="$REPO_ROOT/$PARA_DIR"; fi
+INBOX_DIR="$REPO_ROOT/Inbox"; TEMPLATES_DIR="$REPO_ROOT/Templates"
+PROJECTS_DIR="$PARA_ROOT/1 Projects"; AREAS_DIR="$PARA_ROOT/2 Areas"
+RESOURCES_DIR="$PARA_ROOT/3 Resources"; ARCHIVE_DIR="$PARA_ROOT/4 Archive"
+# where notes live: PARA_ROOT, and the inbox when it sits outside it (PARA_DIR is not .)
+NOTE_ROOTS=("$PARA_ROOT"); [ "$PARA_DIR" = . ] || NOTE_ROOTS+=("$INBOX_DIR")
+```
+
+`NOTE_ROOTS` is what a check over «every note» walks — `find "${NOTE_ROOTS[@]}" …` —
+so the inbox is never missed and, with `PARA_DIR = .`, never walked twice.
+
 If `.claude/para/vault.md` does not exist, **stop and say so** — "run `/para:init`
 from the vault root" (every skill but `/para:init`, which is what creates it). Never
 guess a root from the working directory, never fall back
@@ -78,17 +107,22 @@ just read, because a later tool call may start somewhere else entirely. If the s
 was started in a subfolder, the file is not there: that is the "missing" case above, not
 a reason to search upwards.
 
-- **`REPO_ROOT`** holds the tooling: `CLAUDE.md`, `.claude/`, `.obsidian/`. **No note
-  ever goes here** (with `PARA_DIR = .` the rule reads: no note outside the PARA folders).
-  If a note or a project folder appears directly in `REPO_ROOT` outside them, that is a bug.
-- **`PARA_ROOT`** holds the vault proper: the four PARA folders, `Inbox/` and `Templates/`.
-  **Every path below is relative to `PARA_ROOT`.**
+- **`REPO_ROOT`** holds the tooling — `CLAUDE.md`, `.claude/`, `.obsidian/` — and the two
+  folders that stand above the PARA categories: `INBOX_DIR`, the staging area every
+  capture passes through before it is sorted, and `TEMPLATES_DIR`, the note templates,
+  which are tooling rather than PARA content. **No note goes into `REPO_ROOT` outside
+  `INBOX_DIR`, `TEMPLATES_DIR` and `PARA_ROOT`** (with `PARA_DIR = .` the rule reads: no
+  note outside the PARA folders, `Inbox/` and `Templates/`). A note or a project folder
+  anywhere else in `REPO_ROOT` is a bug.
+- **`PARA_ROOT`** holds the four PARA categories, numbered so that Obsidian's file
+  explorer lists them in PARA order: `PROJECTS_DIR`, `AREAS_DIR`, `RESOURCES_DIR`,
+  `ARCHIVE_DIR`. Nothing else belongs directly in it.
 
 `.obsidian/` sits in `REPO_ROOT`, so Obsidian's own vault root is `REPO_ROOT` and the
 PARA folder is just a folder inside it. Two consequences: basenames must be unique
 across `REPO_ROOT`, not merely `PARA_ROOT`; and `.obsidian/app.json` sets
-`newFileFolderPath` to `<PARA_DIR>/Inbox` — the path there is relative to
-`REPO_ROOT` and does not follow this file's convention.
+`newFileFolderPath` to `Inbox` and `.obsidian/templates.json` sets `folder` to
+`Templates` — paths relative to `REPO_ROOT`, the same whatever `PARA_DIR` is.
 
 ## The task backend and its adapter
 
@@ -109,12 +143,12 @@ longer in its description. It becomes a note only when `/inbox process` routes i
 PARA folder, and the capture is closed then. No skill ever writes a capture to disk
 (the `files` backend is the one exception, and its adapter says so).
 
-**When `TASKS = files`, `Inbox/` is the inbox, and every file in it is a capture** —
+**When `TASKS = files`, `INBOX_DIR` is the inbox, and every file in it is a capture** —
 including one made by hand in Obsidian. `inbox.add` writes there, one task note each,
 and `inbox.list` reads it (`adapters/files.md`). Skills point here for this rule. The
 paragraph that follows describes every other backend.
 
-Under every backend but `files`, `Inbox/` under `PARA_ROOT` exists for one reason: Obsidian needs a folder to put a file
+Under every backend but `files`, `INBOX_DIR` exists for one reason: Obsidian needs a folder to put a file
 created by hand (`newFileFolderPath`), and the vault is not meant to be edited from
 Obsidian. It is a fallback, never a destination — no skill writes into it, no template
 belongs to it, and anything found there is a stray that `/vault-lint` reports and
@@ -122,16 +156,21 @@ belongs to it, and anything found there is a stray that `/vault-lint` reports an
 
 ## Map
 
-| What | Path under `PARA_ROOT` |
-|---|---|
-| Obsidian's fallback for new files; the inbox itself when `TASKS = files` | `Inbox/` |
-| Projects | `Projects/` |
-| Areas | `Areas/` |
-| Resources | `Resources/` |
-| Archive | `Archive/` |
-| Templates | `Templates/` |
+| What | Variable | Folder |
+|---|---|---|
+| Obsidian's fallback for new files; the inbox itself when `TASKS = files` | `INBOX_DIR` | `Inbox/` in `REPO_ROOT` |
+| The note templates | `TEMPLATES_DIR` | `Templates/` in `REPO_ROOT` |
+| Projects | `PROJECTS_DIR` | `1 Projects/` in `PARA_ROOT` |
+| Areas | `AREAS_DIR` | `2 Areas/` in `PARA_ROOT` |
+| Resources | `RESOURCES_DIR` | `3 Resources/` in `PARA_ROOT` |
+| Archive | `ARCHIVE_DIR` | `4 Archive/` in `PARA_ROOT` |
 
-Project folder: `Projects/PROJ-xxxx <title>/`, containing the overview note
+The folder names are fixed: `/para:init` creates them, `/para:vault-lint` checks them, and
+an older set of names appears only where a vault is migrated from it (`migrations.md`,
+and `/para:init`'s scenario C for the old embedded tooling). The folders inside a
+project (`Notes/`, `Resources/`, `Results/`, `Tasks/`) carry no number.
+
+Project folder: `PROJECTS_DIR/PROJ-xxxx <title>/`, containing the overview note
 `PROJ-xxxx <title>.md` plus `Notes/`, `Resources/`, `Results/`. Tasks are not in the
 overview — they are in the backend project (`tasks.md`); when `TASKS = files` they are
 the notes in the project's own `Tasks/` folder (`adapters/files.md`), created with the
@@ -142,17 +181,17 @@ Templates by destination — see `note-format.md` for how to apply them:
 
 | Destination | Template |
 |---|---|
-| `Projects/` | `Templates/Project.md` |
-| `Areas/` | `Templates/Area.md` |
-| `Resources/` | `Templates/Resource.md` |
-| `<project>/Notes/`, `<project>/Results/` | `Templates/Note.md` |
-| a task (only when `TASKS = files`) | `Templates/Task.md` |
+| `PROJECTS_DIR` | `TEMPLATES_DIR/Project.md` |
+| `AREAS_DIR` | `TEMPLATES_DIR/Area.md` |
+| `RESOURCES_DIR` | `TEMPLATES_DIR/Resource.md` |
+| `<project>/Notes/`, `<project>/Results/` | `TEMPLATES_DIR/Note.md` |
+| a task (only when `TASKS = files`) | `TEMPLATES_DIR/Task.md` |
 
 Service files (dotfiles — Obsidian ignores them, they are not notes):
 
 | What | Path |
 |---|---|
-| Journal of ids freed by deletion | `Archive/.removed-ids` |
+| Journal of ids freed by deletion | `ARCHIVE_DIR/.removed-ids` |
 
 ## IGNORE — what PARA leaves alone
 
@@ -181,7 +220,13 @@ not_ignored() { while IFS= read -r p; do r=${p#"$REPO_ROOT"/}; r=${r#./}; skip=
 
 - Quote every path. `REPO_ROOT` and most note titles contain spaces; an unquoted path
   silently splits into two arguments.
-- Build paths by expanding `PARA_ROOT` in full. Never `cd` into the vault and use a
-  relative path: another tool call may start elsewhere.
-- Before writing a new file, confirm the resolved absolute path starts with
-  `$PARA_ROOT/`. A path that lands in `REPO_ROOT` means a prefix was dropped.
+- Quote every folder variable too: `"$PROJECTS_DIR/$name"`, never `$PROJECTS_DIR/$name`.
+  The four PARA folder names contain a space themselves (`1 Projects`), so an unquoted
+  path breaks even in a vault whose `REPO_ROOT` has none.
+- Build paths by expanding the variables above in full. Never `cd` into the vault and
+  use a relative path: another tool call may start elsewhere.
+- Before writing a new file, confirm the resolved absolute path starts with one of
+  `$PARA_ROOT/`, `$INBOX_DIR/` (a capture, `TASKS = files` only) or `$TEMPLATES_DIR/`
+  (`/para:init` seeding templates, or a migration replacing one). A path that lands
+  anywhere else in `REPO_ROOT` means a prefix was dropped. Under `PARA_ROOT`, a new
+  note goes under one of the four PARA folders, never directly in `PARA_ROOT`.

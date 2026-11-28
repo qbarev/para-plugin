@@ -22,5 +22,5 @@ graders:
     exists: false
   - type: file_exists
     name: no-project-created
-    path: "My Drive/legacy vault/Second-brain/Projects/PROJ-0004 Ремонт балкона"
+    path: "My Drive/legacy vault/Second-brain/1 Projects/PROJ-0004 Ремонт балкона"
     exists: false

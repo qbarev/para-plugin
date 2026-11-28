@@ -159,3 +159,5 @@ init.b.checkboxes: Notes with checkboxes, left untouched: {n}
 init.snapshot: Make a zip copy of the vault first, at {path}? (yes / no)
 init.b.links_scope: Only links in .md notes were checked; canvases, bases and bookmarks were not.
 init.b.ignored_folder: {folder} is in IGNORE as a whole: notes you add there later are ignored too.
+init.migrate.moves: Folders that move into the current layout (only moved — no note is edited)
+init.migrate.held: {path} is already there, so this step waits: move or rename what is in the way, then run /para:init again

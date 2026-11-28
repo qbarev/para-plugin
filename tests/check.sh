@@ -52,15 +52,36 @@ done
 while IFS= read -r hit; do
   report "literal-path: $hit"
 done < <(grep -nE 'Second-brain|/Users/|~/' skills/*/SKILL.md para/*.md)
-#  b) inside bash/sh code fences, a PARA folder path needs PARA_ROOT or REPO_ROOT on the line
+#  b) inside bash/sh code fences, a PARA folder path needs a root or a folder variable
+#     (paths.md: INBOX_DIR, TEMPLATES_DIR, PROJECTS_DIR, AREAS_DIR, RESOURCES_DIR, ARCHIVE_DIR)
+#     on the line
 while IFS= read -r hit; do
   report "unrooted-path: $hit"
 done < <(awk '
   FNR==1 { inb=0 }
   /^```(bash|sh|zsh)[[:space:]]*$/ { inb=1; next }
   /^```/ { inb=0; next }
-  inb && /(Projects|Areas|Resources|Archive|Templates|Inbox)\// && !/PARA_ROOT|REPO_ROOT/ { print FILENAME ":" FNR ": " $0 }
-' skills/*/SKILL.md para/*.md)
+  inb && /(Projects|Areas|Resources|Archive|Templates|Inbox)\// && !/PARA_ROOT|REPO_ROOT|[A-Z]+_DIR/ { print FILENAME ":" FNR ": " $0 }
+' skills/*/SKILL.md para/*.md para/adapters/*.md)
+#  c) the schema-1 layout is named only in para/migrations.md (and skills/init/scenario-c.md,
+#     outside this scan): no Inbox/ or Templates/ under PARA_ROOT, no unnumbered PARA folder
+#     as a path. (`Resources/` is also a folder inside every project, so it is not matched.)
+while IFS= read -r hit; do
+  report "old-layout-path: $hit"
+done < <(grep -nE '(PARA_ROOT|PARA_DIR>?)/(Inbox|Templates)|`(Projects|Areas|Archive)/|"\$PARA_ROOT/(Projects|Areas|Resources|Archive|Inbox|Templates)' \
+           skills/*/SKILL.md para/*.md para/adapters/*.md config.example/*.md | grep -v '^para/migrations\.md:')
+#  d) a folder variable in a shell line is always inside double quotes: the four PARA folder
+#     names contain a space (paths.md «Rules»).
+while IFS= read -r hit; do
+  report "unquoted-path: $hit"
+done < <(awk '
+  FNR==1 { inb=0 }
+  /^```(bash|sh|zsh)[[:space:]]*$/ { inb=1; next }
+  /^```/ { inb=0; next }
+  # a root or folder variable that does not follow a quote (or `=`, `#`, `{` of an
+  # assignment or expansion) is an unquoted word
+  inb && /(^|[^"\x27=#{A-Za-z0-9_])\$\{?(PARA_ROOT|REPO_ROOT|(INBOX|TEMPLATES|PROJECTS|AREAS|RESOURCES|ARCHIVE)_DIR)([^A-Za-z0-9_]|$)/ { print FILENAME ":" FNR ": " $0 }
+' skills/*/SKILL.md skills/init/scenario-c.md para/*.md para/adapters/*.md)
 
 # Check 5: planning (sprint, capacity, rhythms) is not part of the plugin (spec section 6).
 while IFS= read -r hit; do

@@ -10,7 +10,7 @@ Reference material and evergreen knowledge: articles, books, videos, and the use
 matured thoughts. What separates a resource from a capture in the task inbox is durability — a
 resource is something worth rereading in a year, not a note about today.
 
-Resources are grouped by topic in nested folders (`Resources/<Topic>/<Subtopic>/`).
+Resources are grouped by topic in nested folders (`RESOURCES_DIR/<Topic>/<Subtopic>/`).
 
 ## Base layer
 
@@ -29,7 +29,7 @@ the keyword. Empty `$ARGUMENTS` → ask what to save.
 
 ### `create <link or text>` — save a resource
 
-1. **Read `Templates/Resource.md`** from disk, verbatim.
+1. **Read `TEMPLATES_DIR/Resource.md`** from disk, verbatim.
 
 2. **Work out the `type`** — one of the `resource.type.*` strings (`resource.type.article`,
    `.book`, `.video`, `.own_thought`). A URL usually settles it; the user's own reasoning
@@ -61,7 +61,7 @@ the keyword. Empty `$ARGUMENTS` → ask what to save.
      waiting for them.
 
 7. **Choose the folder.** Place it under the existing topic folder it belongs to —
-   list `Resources/` first and reuse a folder rather than inventing a sibling with a
+   list `RESOURCES_DIR` first and reuse a folder rather than inventing a sibling with a
    near-identical name. A genuinely new topic gets a new folder; say that you created it.
 
 8. **Check the basename** for a vault-wide collision, **write**, and **report** the path,

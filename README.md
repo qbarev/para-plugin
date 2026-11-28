@@ -37,7 +37,8 @@ Start Claude Code in the folder that is (or will be) the vault root and run
 `/para:init`. It looks at the folder, asks the setup questions one at a time, shows one
 plan of everything it will create or change, and applies it on one «yes».
 
-- **A — an empty folder:** creates the PARA folders and templates and writes the config.
+- **A — an empty folder:** creates the PARA folders, `Inbox/` and the templates, and
+  writes the config.
 - **B — an existing Obsidian vault:** sorts what is obvious into PARA, asks about the
   rest in groups, and only ever moves notes — never edits one. Daily notes, attachments
   and your own templates stay where they are.
@@ -46,16 +47,37 @@ plan of everything it will create or change, and applies it on one «yes».
   overview key `todoist` to `tasks_ref`, keeps planning in a file of the vault's own,
   and moves the old tooling to the Trash.
 
-A snapshot zip is offered before B and C. Running `/para:init` again fills in what is
-missing and migrates an older schema; when nothing is missing it changes nothing.
+A snapshot zip is offered before B, C and a migration that moves folders. Running
+`/para:init` again fills in what is missing and migrates an older schema; when nothing is
+missing it changes nothing.
 
 ## What lives where
+
+A vault, as `/para:init` lays it out (schema 2):
+
+```
+REPO_ROOT/
+├── CLAUDE.md, .claude/, .obsidian/   the tooling
+├── Inbox/                            the staging area above the categories
+├── Templates/                        the note templates — tooling, not PARA content
+└── <PARA_DIR>/                       PARA_ROOT
+    ├── 1 Projects/                   PROJ-xxxx <title>/ with Notes/, Resources/, Results/
+    ├── 2 Areas/
+    ├── 3 Resources/
+    └── 4 Archive/                    and .removed-ids, the journal of retired ids
+```
+
+This follows Tiago Forte's PARA: the inbox is not one of the four categories but where
+things wait before they are sorted into one, and templates are tooling. The numbers keep
+the four categories in PARA order in Obsidian's file explorer. With `PARA_DIR` = `.` all
+six folders sit side by side in `REPO_ROOT`. A vault set up at schema 1 (everything inside
+`PARA_ROOT`, no numbers) is moved to this layout by `/para:init` (`para/migrations.md`).
 
 In the vault, owned by the vault and never overwritten by the plugin:
 
 - `.claude/para/vault.md` — `REPO_ROOT`, `PARA_DIR`, `LANG`, `TASKS`, `SCHEMA`, `IGNORE`;
 - `.claude/para/areas.md` — how Areas are grouped; `adapter.md` when `TASKS` is `mcp`;
-- `<PARA_DIR>/Templates/` — the note templates the skills read;
+- `Templates/` — the note templates the skills read;
 - `CLAUDE.md` — the plugin's block between `<!-- para:begin -->` and `<!-- para:end -->`,
   everything else yours.
 
@@ -64,8 +86,9 @@ In the plugin:
 - `skills/` — one `SKILL.md` per command; `skills/init/scenario-c.md` is the one file that
   describes the old embedded layout.
 - `para/` — the shared base layer every skill reads (`../../para/<file>.md` from its base
-  directory): paths, the confirmation tiers, the note format, moves, project ids, the
-  Definition of Done, thresholds, migrations. `para/tasks.md` is the backend-neutral task
+  directory): paths (`paths.md` names every folder once — `INBOX_DIR`, `TEMPLATES_DIR`,
+  `PROJECTS_DIR` … — and no skill spells one out), the confirmation tiers, the note
+  format, moves, project ids, the Definition of Done, thresholds, migrations. `para/tasks.md` is the backend-neutral task
   contract and `para/adapters/` holds the adapters (`todoist.md`, `files.md`) and the
   procedure that builds one for any other MCP app (`mcp-generic.md`).
 - `config.example/` — the forms the vault's config is filled in from.
@@ -88,7 +111,9 @@ claude plugin eval . --scaffold --trust-plugin --allow-tools Bash Write Edit --m
   `setup.sh` under a directory whose name contains a space), `arbitrary/` (~50 notes for
   scenario B, `stage-arbitrary.sh`), `embedded/` (the old embedded tooling for scenario
   C, `stage-embedded.sh`), and `init-a-done/`, `init-b-done/`, `init-c-done/` — the
-  vaults as each scenario left them, for the re-run cases.
+  vaults as each scenario left them, for the re-run cases (taken from real runs at schema
+  1 and moved to the schema-2 layout by hand). `stage-schema1.sh` lays `legacy/` out the
+  schema-1 way, for `schema-behind` and the migration case `init-migrate-2`.
 - `tests/hash-notes.sh <dir>` prints a hash per note keyed by basename, so notes can be
   compared before and after `/para:init` (a pure move leaves the output unchanged).
 - The eval child has no claude.ai connectors, so Todoist-backed cases assert only what

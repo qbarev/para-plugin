@@ -6,5 +6,5 @@
 | `PARA_DIR` | `Second-brain` |
 | `LANG` | `ru` |
 | `TASKS` | `todoist` |
-| `SCHEMA` | `1` |
+| `SCHEMA` | `2` |
 | `IGNORE` | |

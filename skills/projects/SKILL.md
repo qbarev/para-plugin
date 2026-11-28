@@ -43,7 +43,7 @@ rewrite.
 Input: what the project is, its goal, deadline, first steps. Empty → ask what the
 project is and its goal.
 
-1. **Read `Templates/Project.md`** from disk, verbatim.
+1. **Read `TEMPLATES_DIR/Project.md`** from disk, verbatim.
 
 2. **Derive a title** per `note-format.md`. It is used three ways: as `title` and the H1
    **without** the id prefix, and — **with** the prefix — as the folder name and the
@@ -51,11 +51,11 @@ project is and its goal.
 
 3. **Issue the id** per `project-id.md`.
 
-4. **Create the folder structure** under `Projects/`:
+4. **Create the folder structure** under `PROJECTS_DIR`:
 
    ```
    PROJ-xxxx <title>/
-   ├── PROJ-xxxx <title>.md      ← overview, from Templates/Project.md
+   ├── PROJ-xxxx <title>.md      ← overview, from TEMPLATES_DIR/Project.md
    ├── Notes/
    ├── Resources/
    └── Results/
@@ -160,7 +160,7 @@ surfaces something worth fixing, say so and let the user decide.
    - quiet longer than the project threshold in `thresholds.md`, measured as it says
      (`project.activity` when paired, mtime otherwise, per `thresholds.md`);
    - dangling wikilinks in the `common.links` section;
-   - every acceptance criterion ticked while the project is still in `Projects/` —
+   - every acceptance criterion ticked while the project is still in `PROJECTS_DIR` —
      finished and not closed.
 
 7. **Render to chat, in `LANG`.** The labels are `lang/<LANG>.md` strings, named in the
@@ -209,7 +209,7 @@ surfaces something worth fixing, say so and let the user decide.
 
 **Read-only.** One line per project — the index, not a summary: never opens `Notes/`.
 
-1. **Enumerate** the folders directly under `Projects/`. Archived projects are not
+1. **Enumerate** the folders directly under `PROJECTS_DIR`. Archived projects are not
    listed — that is `/archive list`.
 
 2. **Read the overview frontmatter**: `id`, `title`, `area`, `deadline`, and under `pairing: separate` `tasks_ref`.
@@ -240,12 +240,12 @@ surfaces something worth fixing, say so and let the user decide.
    - The last line (`list.orphans`) names backend projects that no overview points at,
      found as `tasks.md` «Notes on the table», `project.list`, says. Drop it when empty
      or when the adapter does not support `project.list`.
-   - Drop any blank field rather than printing a placeholder. An empty `Projects/` is a
+   - Drop any blank field rather than printing a placeholder. An empty `PROJECTS_DIR` is a
      valid answer: say it plainly.
 
 ## Archived and pre-convention projects
 
-Projects in `Archive/` may predate the conventions: no frontmatter, no `PROJ-xxxx`
+Projects in `ARCHIVE_DIR` may predate the conventions: no frontmatter, no `PROJ-xxxx`
 prefix, no subfolders. Read the `project.goal` section from the note, skip the tasks
 section and `overview.acceptance`, and state plainly that it is archived and in the old format.
 

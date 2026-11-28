@@ -45,7 +45,7 @@ before touching any files.
      reference, or remove that note too.
    - That it goes to the **macOS Trash** and is recoverable from there.
    - If it is a project: its `id` is being retired. Say which id, and that it will be
-     written to `Archive/.removed-ids` so it is never handed to another project.
+     written to `ARCHIVE_DIR/.removed-ids` so it is never handed to another project.
    - If it is a project with a backend project (`tasks_ref:` set under `pairing: separate`):
      its backend project and the open tasks in it (`task.list`, count them). Ask in the same question whether to delete the backend
      project (`project.delete`) or archive it (`project.archive`) — leaving it alive makes
@@ -60,7 +60,7 @@ before touching any files.
    If the call fails, say so: the folder is gone and the backend project is now unpaired.
 
 6. **If it was a project, retire its id.** Append one line to
-   `Archive/.removed-ids` in the format `project-id.md` specifies, using today's
+   `ARCHIVE_DIR/.removed-ids` in the format `project-id.md` specifies, using today's
    date. If the file is missing, first create it with the header `project-id.md` «The
    journal» gives; an existing file is only appended to, never rewritten. This is what
    keeps ids from being reused.

@@ -1,6 +1,6 @@
 schema_version: "1"
 name: files-project-task
-description: TASKS = files; /para:projects task creates Tasks/<task>.md in the project folder from Templates/Task.md.
+description: TASKS = files; /para:projects task creates Tasks/<task>.md in the project folder from Templates/Task.md (in REPO_ROOT).
 context:
   scaffold_script: scaffold.sh
 execution:
@@ -12,7 +12,7 @@ graders:
   - type: regex
     name: note-in-project-tasks-folder
     target: files
-    pattern: 'Projects/PROJ-0001 Поездка в горы/Tasks/[^/\n]+\.md'
+    pattern: '1 Projects/PROJ-0001 Поездка в горы/Tasks/[^/\n]+\.md'
   - type: regex
     name: task-written-from-template
     # the Write call's content: Task.md's frontmatter, open, undated, today's `created`
@@ -21,7 +21,7 @@ graders:
   - type: file_exists
     name: no-copy-in-inbox
     # file_exists sees only files the run created, so this checks for a stray new file
-    path: "My Drive/files vault/Second-brain/Inbox/Забронировать хижину на выходные.md"
+    path: "My Drive/files vault/Inbox/Забронировать хижину на выходные.md"
     exists: false
   - type: file_exists
     name: no-notes-in-cwd

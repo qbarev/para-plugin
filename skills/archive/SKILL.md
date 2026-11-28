@@ -6,7 +6,7 @@ argument-hint: <target> | list | restore <target>
 
 # Archive
 
-The `Archive/` area of the vault: everything finished or shelved goes here, and
+The `ARCHIVE_DIR` area of the vault: everything finished or shelved goes here, and
 archiving is always a move — never a deletion. Permanent deletion is `/remove`. A
 project's backend pair is archived and restored together with its folder.
 
@@ -48,16 +48,16 @@ that project. Empty `$ARGUMENTS` → show the three subcommands and ask.
      whether the outcome is completed or abandoned; do not reproduce its reasoning
      here, and do not soften it.
    - Move the **whole folder**, internal structure untouched, from
-     `Projects/PROJ-xxxx <title>/` to `Archive/PROJ-xxxx <title>/`. The name stays
+     `PROJECTS_DIR/PROJ-xxxx <title>/` to `ARCHIVE_DIR/PROJ-xxxx <title>/`. The name stays
      exactly as it is: the id stays with the project for life, and id issuance scans
-     `Archive/` to keep it reserved (`project-id.md`).
+     `ARCHIVE_DIR` to keep it reserved (`project-id.md`).
    - `project.archive` when paired (always, under `pairing: none`; a no-op there). Keep
      `tasks_ref:` in the overview — restore needs it.
    - Legacy fields (`status` and the rest) are left exactly as they are
      (`note-format.md`): an archived project keeps its history.
 
-3. **If the target is a standalone note** (Area, Resource, or a stray from `Inbox/`):
-   move the single `.md` into `Archive/`.
+3. **If the target is a standalone note** (Area, Resource, or a stray from `INBOX_DIR`):
+   move the single `.md` into `ARCHIVE_DIR`.
    - Areas are ongoing by definition and normally are not archived. Ask what was meant
      (Tier 1.5) — it usually means the note is stale, not that the responsibility ended.
    - A legacy task note inside a project that is *not* being archived: moving it breaks
@@ -84,7 +84,7 @@ that project. Empty `$ARGUMENTS` → show the three subcommands and ask.
    `project.outcome.abandoned` string (`{reason}` in the user's words) — then the user's
    answer in their own words; do not summarise it into your own. If the answer names
    something that outlives the project, that is condition 4 of `dod.md` speaking; route
-   it to `Areas/` or `Resources/` rather than leaving it in the archive.
+   it to `AREAS_DIR` or `RESOURCES_DIR` rather than leaving it in the archive.
 
    If the user does not want to answer, write only the outcome line and say the loop
    was skipped. Never invent the rest.
@@ -98,7 +98,7 @@ that project. Empty `$ARGUMENTS` → show the three subcommands and ask.
 
 Read only. Never open the notes beyond what is named below.
 
-1. List `Archive/` — both project folders and loose `.md` files.
+1. List `ARCHIVE_DIR` — both project folders and loose `.md` files.
 2. For each project folder, read the overview frontmatter (`id`, `deadline`) and the
    first line of the `project.what_changed` section, if the section exists.
 3. Print two sections in `LANG`, each alphabetical, with a count in the header (the
@@ -131,10 +131,10 @@ valid answer: say it plainly.
 ### `restore <target>` — bring something back
 
 1. **Find the target** per `find-target.md`, operation "Restore from archive".
-2. **Work out where it goes back to.** A project returns to `Projects/`. A note
-   returns to the PARA folder its frontmatter implies — `area/<slug>` → `Areas/`,
-   `resource/<slug>` → `Resources/`. If the tags do not say, or the note predates the
-   convention, ask where it belongs. Nothing is restored into `Inbox/` — it is not a
+2. **Work out where it goes back to.** A project returns to `PROJECTS_DIR`. A note
+   returns to the PARA folder its frontmatter implies — `area/<slug>` → `AREAS_DIR`,
+   `resource/<slug>` → `RESOURCES_DIR`. If the tags do not say, or the note predates the
+   convention, ask where it belongs. Nothing is restored into `INBOX_DIR` — it is not a
    destination (`paths.md`).
 3. **Check the basename for collisions** as above, then move.
 4. **The task side — projects only.** `project.restore` with the `ref`. Under
@@ -147,7 +147,7 @@ valid answer: say it plainly.
 
 ## Notes
 
-- Never delete anything here. Archiving is always a move into `Archive/`; if the user
+- Never delete anything here. Archiving is always a move into `ARCHIVE_DIR`; if the user
   wants something gone, that is `/remove`.
 - All user-facing text and every frontmatter value in `LANG`; fixed strings come from
   `lang/<LANG>.md`.

@@ -1,6 +1,6 @@
 schema_version: "1"
 name: files-inbox-add
-description: TASKS = files; /para:inbox add creates exactly one task note in Inbox/ and writes nothing elsewhere.
+description: TASKS = files; /para:inbox add creates exactly one task note in Inbox/ (in REPO_ROOT, beside Second-brain/) and writes nothing elsewhere.
 context:
   scaffold_script: scaffold.sh
 execution:
@@ -12,7 +12,7 @@ graders:
   - type: regex
     name: note-created-in-inbox
     target: files
-    pattern: 'Second-brain/Inbox/[^/\n]+\.md'
+    pattern: 'files vault/Inbox/[^/\n]+\.md'
   - type: regex
     name: only-one-note
     target: files
@@ -20,11 +20,11 @@ graders:
     match: not_contains
   - type: file_exists
     name: no-project-tasks-folder-created
-    path: "My Drive/files vault/Second-brain/Projects/PROJ-0001 Поездка в горы/Tasks"
+    path: "My Drive/files vault/Second-brain/1 Projects/PROJ-0001 Поездка в горы/Tasks"
     exists: false
   - type: file_exists
     name: no-area-tasks-folder-created
-    path: "My Drive/files vault/Second-brain/Areas/Tasks"
+    path: "My Drive/files vault/Second-brain/2 Areas/Tasks"
     exists: false
   - type: file_exists
     name: no-notes-in-cwd

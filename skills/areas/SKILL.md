@@ -36,7 +36,7 @@ both and ask.
 
 ### `create <name>` — start an area
 
-1. **Read `Templates/Area.md`** from disk, verbatim.
+1. **Read `TEMPLATES_DIR/Area.md`** from disk, verbatim.
 2. **Decide the group.** One of the values `GROUPS` lists in `areas.md`, from the
    description. If it is genuinely unclear, ask — the grouping field is the one that
    determines where the file goes, so it cannot be left blank.
@@ -50,8 +50,8 @@ both and ask.
    - the `area.current_state` section — where this responsibility stands right now, in the user's
      own words from the description. Blank if they did not say.
    - the `area.notes` section — leave empty; it fills up over time.
-5. **Write** to the path `PLACEMENT` gives in `areas.md`, going deeper if the
-   description implies a subfolder. Check the basename for a vault-wide collision first.
+5. **Write** to the path `PLACEMENT` gives in `areas.md` (relative to `PARA_ROOT`, so it
+   lands under `AREAS_DIR`), going deeper if the description implies a subfolder. Check the basename for a vault-wide collision first.
 6. **Report** the path and the group.
 
 If the description has an end state and a goal, it is a project, not an area — say so
@@ -64,7 +64,7 @@ and offer `/projects create`.
 Read-only. Answers "which of my responsibilities am I not looking at". With an argument,
 review only that area; with none, every group `GROUPS` lists — however many that is.
 
-1. **Walk `Areas/`** recursively. For every note: path, the grouping field, and mtime
+1. **Walk `AREAS_DIR`** recursively. For every note: path, the grouping field, and mtime
    (`stat -f '%m %N'`). Under `TASKS = files`, leave out `*/Tasks/*`: those are task
    notes, not area notes (`note-format.md` «Legacy fields»).
 

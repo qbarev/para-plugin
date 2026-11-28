@@ -12,6 +12,12 @@ cp -R "$here/$src/." "$PWD/"
 for f in "$PWD/.claude/para/local/roots.md" "$PWD/.claude/para/vault.md"; do
   [ -f "$f" ] && sed -i '' "s|__REPO_ROOT__|$PWD|" "$f"
 done
-# Git keeps no empty folders: make the PARA folders the vault has.
-for d in Projects Areas Resources Archive Inbox Templates; do mkdir -p "$PWD/Second-brain/$d"; done
+# Git keeps no empty folders: make the PARA folders the vault has — the old layout (schema 1,
+# Inbox/ and Templates/ inside Second-brain/) before init, the new one (schema 2) after it.
+if [ "$src" = embedded ]; then
+  for d in Projects Areas Resources Archive Inbox Templates; do mkdir -p "$PWD/Second-brain/$d"; done
+else
+  for d in "1 Projects" "2 Areas" "3 Resources" "4 Archive"; do mkdir -p "$PWD/Second-brain/$d"; done
+  for d in Inbox Templates; do mkdir -p "$PWD/$d"; done
+fi
 exit 0

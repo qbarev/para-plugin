@@ -13,21 +13,24 @@ without it.
 
 ## What it writes
 
-Everything below and nothing else. `REPO_ROOT`, `PARA_DIR`, `PARA_ROOT` as `paths.md`
-defines them.
+Everything below and nothing else. `REPO_ROOT`, `PARA_DIR`, `PARA_ROOT` and the folder
+variables (`INBOX_DIR`, `TEMPLATES_DIR`, `PROJECTS_DIR`, `AREAS_DIR`, `RESOURCES_DIR`,
+`ARCHIVE_DIR`) as `paths.md` defines them; set them as its shell block does once
+`PARA_DIR` is known.
 
 | What | Where | How |
 |---|---|---|
-| the PARA folders | `PARA_ROOT/` + `Projects`, `Areas`, `Resources`, `Archive`, `Inbox`, `Templates` | created when missing |
-| the note templates | `PARA_ROOT/Templates/` | seeded from the plugin, only when missing («Templates») |
-| the id journal | `PARA_ROOT/Archive/.removed-ids` | only its header, only when missing (`project-id.md` «The journal») |
+| the PARA folders | `PROJECTS_DIR`, `AREAS_DIR`, `RESOURCES_DIR`, `ARCHIVE_DIR` in `PARA_ROOT`; `INBOX_DIR`, `TEMPLATES_DIR` in `REPO_ROOT` | created when missing |
+| the note templates | `TEMPLATES_DIR` | seeded from the plugin, only when missing («Templates») |
+| the id journal | `ARCHIVE_DIR/.removed-ids` | only its header, only when missing (`project-id.md` «The journal») |
 | vault config | `REPO_ROOT/.claude/para/vault.md`, `areas.md`; `adapter.md` only when `TASKS` is `mcp` | from `config.example/`; never overwritten |
 | the plugin's block | `REPO_ROOT/CLAUDE.md` | between the markers only («CLAUDE.md») |
 | the skills' permissions | `REPO_ROOT/.claude/settings.json` | merged, never replaced («Settings») |
 | Obsidian settings | `REPO_ROOT/.obsidian/app.json`, `templates.json` | merged («Obsidian») |
 | the user's notes and folders (B only) | from where they are into the PARA folders | **moved, never edited** — only the moves the approved plan lists («Scenario B») |
-| project overviews (B only) | `PARA_ROOT/Projects/PROJ-xxxx <title>/` | new, for a folder the user called a project («Scenario B») |
-| the pair key in overviews (C only) | `PARA_ROOT/Projects/`, `PARA_ROOT/Archive/` | the one frontmatter key renamed, nothing else (`scenario-c.md`) |
+| project overviews (B only) | `PROJECTS_DIR/PROJ-xxxx <title>/` | new, for a folder the user called a project («Scenario B») |
+| the folders of an older layout (a migration, and C) | renamed and moved into the current layout | **moved whole, never merged** — `migrations.md` |
+| the pair key in overviews (C only) | `PROJECTS_DIR`, `ARCHIVE_DIR` | the one frontmatter key renamed, nothing else (`scenario-c.md`) |
 | the vault's planning file (C only) | `REPO_ROOT/.claude/local/planning.md` | new, lifted from the old tooling (`scenario-c.md`) |
 | the old embedded tooling (C only) | `REPO_ROOT/.claude/`, `CLAUDE.md`, the old template's docs | to the macOS Trash, Tier 2 (`scenario-c.md`) |
 
@@ -93,7 +96,7 @@ Scenario B's moves are of two kinds, and this is the one statement of how an adv
 approval covers them. A move the user decided in their own answers (B3, or the sorting
 answers in `$ARGUMENTS`) changes where a note is, never what it says, and `confirm.md`
 puts moving in Tier 1: the plan's «yes», given then or in advance, covers it. A move
-decided by the rules alone (B2: to `Archive/` or `Resources/`) is `init`'s own judgement
+decided by the rules alone (B2: to `ARCHIVE_DIR` or `RESOURCES_DIR`) is `init`'s own judgement
 of the user's notes: it needs a live «yes» to the plan that shows it, **even when an
 approval was given in advance**. Either way the snapshot is offered before the moves
 (Step 4). A sorting question answered in advance is not asked; one left unanswered is
@@ -171,7 +174,8 @@ shows its choices and, where there is one, the default.
    tooling and the notes stay apart; B — `.`, so the PARA folders sit next to the
    user's own folders, except as «Scenario B» says. `.` puts the PARA folders straight
    into `REPO_ROOT`. Valid: `.` or one folder name — no `/`, not starting with `.`, not one
-   of the PARA folder names themselves.
+   of the folder names of `paths.md` «Map» (`1 Projects` … `4 Archive`, `Inbox`,
+   `Templates`). `Inbox/` and `Templates/` sit in `REPO_ROOT` whatever the answer.
 
 3. **Task backend** (`TASKS`). The choices are `todoist`, `files` or `mcp`; the first is
    recommended. Say in one line what each means: an app's inbox and projects; task
@@ -186,7 +190,7 @@ shows its choices and, where there is one, the default.
    |---|---|---|
    | `GROUPING` | the field name, `sphere` unless the user named one (the seed templates' key) | `none` |
    | `GROUPS` | the names given | empty |
-   | `PLACEMENT` | `Areas/<GROUP>/<title>.md` | `Areas/<title>.md` |
+   | `PLACEMENT` | `2 Areas/<GROUP>/<title>.md` | `2 Areas/<title>.md` |
    | `REVIEW_GROUPING` | one block per group, groups with nothing to report dropped | one flat list |
    | `PLACEMENT_CHECK` | a note's `GROUPING` field must name the top-level folder it sits under | `none` |
    | `AREA_TASK_PROJECTS` | the `GROUPS` names | one name: the `areas.review.heading` string |
@@ -221,7 +225,9 @@ nothing is applied before a «yes» (or the approval given in advance, within th
 The plan names, in this order:
 
 1. `REPO_ROOT` (this folder) and `PARA_ROOT`.
-2. The folders to create, and the id journal when it is missing.
+2. On a migration, its lines first (`migrations.md`: the folder moves under the
+   `init.migrate.moves` string, a held step with the `init.migrate.held` string). Then the
+   folders to create, and the id journal when it is missing.
 3. The templates to copy, each with the changes «Templates» makes to it.
    In scenario B, here: the moves, the projects, `IGNORE`, the held duplicates and the
    links that will break («Scenario B», «The plan's B part»).
@@ -233,7 +239,7 @@ The plan names, in this order:
 6. The probe result: the backend answered (with the inbox count), or `files`.
 7. What will not be done, and why (a template already present, a value kept).
 
-## Step 4 — Snapshot (B and C only)
+## Step 4 — Snapshot (B, C and a migration that moves folders)
 
 Before applying a plan that touches an existing vault, offer a zip copy next to it —
 always asked, refusal accepted, an answer given in advance taken. It is asked in the same
@@ -244,18 +250,21 @@ zip_path="$(dirname "$REPO_ROOT")/$(basename "$REPO_ROOT")-backup-$(date +%Y-%m-
 ditto -c -k --keepParent "$REPO_ROOT" "$zip_path"
 ```
 
-Scenario A has nothing to save and skips this step.
+Scenario A has nothing to save and skips this step, and so does a re-run whose plan moves
+nothing.
 
 ## Step 5 — Apply
 
 In this order, each step create-when-missing / merge-when-present:
 
-1. Folders — `mkdir -p` each, quoted. Then `Archive/.removed-ids`, when missing, holding
-   only the header `project-id.md` «The journal» gives; an existing one is kept as it is
-   (scenario C's included).
+0. A migration's moves, when the plan has them (`migrations.md` «How a migration runs»:
+   they come before anything is created).
+1. Folders — `mkdir -p` each, quoted: `mkdir -p "$PROJECTS_DIR" "$AREAS_DIR" …`. Then
+   `"$ARCHIVE_DIR/.removed-ids"`, when missing, holding only the header `project-id.md`
+   «The journal» gives; an existing one is kept as it is (scenario C's included).
 2. Templates («Templates»).
    - Scenario B: then the moves and the projects («Scenario B», «B4»).
-     They need the folders and `Templates/Project.md` in place, and they come before
+     They need the folders and `TEMPLATES_DIR/Project.md` in place, and they come before
      anything is written outside the PARA folders.
 3. Obsidian settings («Obsidian»).
 4. `.claude/settings.json` («Settings»).
@@ -298,9 +307,9 @@ the `AREA_TASK_PROJECTS` projects in it — the user creates them when first nee
 
 ### Templates
 
-Copy each file of `templates/<LANG>/` into `PARA_ROOT/Templates/` **only when that file
+Copy each file of `templates/<LANG>/` into `TEMPLATES_DIR` **only when that file
 is missing there**. A template already present belongs to the vault — the vault's
-`Templates/` is what `note-format.md` reads, and the user may have edited it — and is
+`TEMPLATES_DIR` is what `note-format.md` reads, and the user may have edited it — and is
 never replaced, except by a migration (`migrations.md`). Changes made while copying, so
 that the copy matches the schema of this vault (`note-format.md` «Frontmatter schema»):
 
@@ -323,10 +332,10 @@ syntax error) is not touched: report it, as with unbalanced `CLAUDE.md` markers.
 | File | Key | Value |
 |---|---|---|
 | `app.json` | `newFileLocation` | `"folder"` |
-| `app.json` | `newFileFolderPath` | `"<PARA_DIR>/Inbox"`, or `"Inbox"` when `PARA_DIR` is `.` (`paths.md`) |
+| `app.json` | `newFileFolderPath` | `"Inbox"` — relative to `REPO_ROOT`, whatever `PARA_DIR` is (`paths.md`) |
 | `app.json` | `alwaysUpdateLinks` | `true` |
 | `app.json` | `userIgnoreFilters` | contains `"CLAUDE.md"` — appended, other entries kept |
-| `templates.json` | `folder` | `"<PARA_DIR>/Templates"`, or `"Templates"` when `PARA_DIR` is `.` |
+| `templates.json` | `folder` | `"Templates"`, likewise |
 
 A key already holding a different value is a plan line of its own (old → new). If the
 user keeps the old value, keep it and say in the report what follows from it (new files
@@ -373,7 +382,8 @@ again: their answers are in it.
    update that one key.
 2. **Compare `SCHEMA`** with `migrations.md`. Higher → stop, as `paths.md` «Schema
    version» says. Lower or missing → the steps `migrations.md` lists for each version up
-   to the current one join the plan, run as it says.
+   to the current one join the plan, run as it says — its moves first (Step 5.0), and
+   the checks of step 3 below made against the layout those moves leave.
 3. **Check every piece** of «Step 5» against the disk with the stored values: missing
    folders and id journal, missing templates (`Task.md` only under `files`), `areas.md`
    (missing → ask question 4 only), `adapter.md` under `mcp` (missing → the `mcp-generic.md` procedure),
@@ -401,7 +411,9 @@ again: their answers are in it.
 
 Steps 2, 3, 5 and 6 as above, with `PARA_DIR` defaulting to `PARA`. Every file and
 folder is new, so the plan is additions only (an approval given in advance applies),
-except where an existing `.obsidian/` or `CLAUDE.md` holds a different value.
+except where an existing `.obsidian/` or `CLAUDE.md` holds a different value. The
+result is the current layout at the current `SCHEMA`: `Inbox/` and `Templates/` in
+`REPO_ROOT`, `1 Projects/` … `4 Archive/` in `PARA_ROOT`.
 
 ## Scenario B — an existing Obsidian vault
 
@@ -459,13 +471,22 @@ plan says so (`init.b.links_scope`). A template name that is already a user's no
 the plan, as `note-format.md` «Name collisions» says — `init` never copies a template
 that would make a second note of that name.
 
-**The PARA folders already there.** When `REPO_ROOT` already has a folder named like a
-PARA folder (`Projects`, `Areas`, `Resources`, `Archive`, `Inbox`, `Templates`), `.`
+**The PARA folders already there.** When `REPO_ROOT` already has a folder named like one
+of the four PARA folders (`1 Projects`, `2 Areas`, `3 Resources`, `4 Archive`), `.`
 would pour the user's folder into PARA's. **`.` is then refused**, saying which folder is
 in the way, and a subfolder is proposed — `PARA`, or, if `PARA` exists too, none: the
 user names one. The user's same-named folder is then an ordinary unit, classified like
 any other. With `PARA_DIR`
 a subfolder, every destination below is under `PARA_ROOT` as usual.
+
+**`Inbox/` or `Templates/` already there.** Those two sit in `REPO_ROOT` whatever
+`PARA_DIR` is, so a subfolder does not avoid them. A user's own `Templates/` (rule 3
+below, often the `folder` of `.obsidian/templates.json`) is never mixed with the
+plugin's templates: say so before the plan and ask — the user moves or renames the
+folder (and points `templates.json` at its new name), or stops; `init` renames nothing
+of the user's. A user's own `Inbox/` is asked about the same way, with one more choice:
+keep it as the inbox, its notes staying where they are as captures (`TASKS = files`) or
+strays (`paths.md` «The inbox is the backend's inbox») for `/para:inbox process`.
 
 ### B2 — Classify
 
@@ -484,9 +505,9 @@ The rules, first match wins:
 |---|---|---|---|
 | 1 | daily notes | the `folder` of `.obsidian/daily-notes.json`; or notes named by date (`2026-09-01.md`) | stays, `IGNORE` |
 | 2 | attachments | the `attachmentFolderPath` of `.obsidian/app.json`; or a folder of files with no note in it | stays, `IGNORE` |
-| 3 | the user's Obsidian templates | the `folder` of `.obsidian/templates.json`; or notes made of `{{date}}`, `{{title}}` placeholders | stays, `IGNORE` — never mixed into the plugin's `Templates/` |
-| 4 | reference | named as one (reference, cheat sheet, glossary, how-to, wiki — in any language), or reading as one: commands, definitions, links, quotes; no unticked checkbox, no date ahead | `Resources/<name>` |
-| 5 | finished | its newest file untouched for longer than the area-staleness threshold (`thresholds.md`), and no sign of active work: no unticked checkbox, no date from today on | `Archive/<name>` |
+| 3 | the user's Obsidian templates | the `folder` of `.obsidian/templates.json`; or notes made of `{{date}}`, `{{title}}` placeholders | stays, `IGNORE` — never mixed into the plugin's `TEMPLATES_DIR` |
+| 4 | reference | named as one (reference, cheat sheet, glossary, how-to, wiki — in any language), or reading as one: commands, definitions, links, quotes; no unticked checkbox, no date ahead | `RESOURCES_DIR/<name>` |
+| 5 | finished | its newest file untouched for longer than the area-staleness threshold (`thresholds.md`), and no sign of active work: no unticked checkbox, no date from today on | `ARCHIVE_DIR/<name>` |
 | 6 | anything else | — | disputed: asked (B3) |
 
 - A folder that reads as a project — a goal, an end, open checkboxes — is never obvious:
@@ -521,10 +542,10 @@ The user answers them all in one reply. **Never one question per note inside a f
 folder split, they say how; `init` never proposes it note by note. Answers:
 
 - **project** → «Projects» below.
-- **area** → `Areas/<name>`; when `GROUPING` is not `none`, under the group the user
-  names, `Areas/<GROUP>/<name>` (Tier 1.5 if not named). The notes move as they are; no
+- **area** → `AREAS_DIR/<name>`; when `GROUPING` is not `none`, under the group the user
+  names, `AREAS_DIR/<GROUP>/<name>` (Tier 1.5 if not named). The notes move as they are; no
   area note is written for them — the report suggests `/para:areas create`.
-- **resource** → `Resources/<name>`; **archive** → `Archive/<name>`.
+- **resource** → `RESOURCES_DIR/<name>`; **archive** → `ARCHIVE_DIR/<name>`.
 - **leave as is** (`init.b.leave`) → stays, joins `IGNORE`.
 - **duplicates, leave** → every copy stays and its path joins `IGNORE` — or, for a copy
   left behind in a folder that otherwise moved, that folder's path, since the copy is all
@@ -541,12 +562,12 @@ A folder becomes a project only on the user's «yes» for that folder. Then:
 - the id is issued per `project-id.md`, one per project in plan order;
 - the title is the folder's name, cleaned as `note-format.md` «Title and filename» says;
   `short` is proposed in the plan (`note-format.md` «Filling fields»);
-- the new folder is `Projects/PROJ-xxxx <title>/` with `Notes/`, `Resources/`, `Results/`
+- the new folder is `PROJECTS_DIR/PROJ-xxxx <title>/` with `Notes/`, `Resources/`, `Results/`
   (`paths.md` «Map»). Every entry of the old folder moves into `Notes/` as it is —
   subfolders and attachments too — except a held duplicate. The emptied old folder is
   removed with `rmdir`, which refuses one that is not empty; never `rm -r`;
 - the overview `PROJ-xxxx <title>.md` is written from the vault's
-  `Templates/Project.md` (copied in Step 5.2 of this run, or the vault's own) per
+  `TEMPLATES_DIR/Project.md` (copied in Step 5.2 of this run, or the vault's own) per
   `note-format.md`: title, `short`, id, the tag slug, `created` today. Every other field
   and section stays blank — `init` adopts a folder and does not invent a goal;
 - `project.create` runs only under `pairing: separate` (`tasks.md` «Pairing»), and its
@@ -577,7 +598,8 @@ At the plan's item 3, each block headed by its string:
 At Step 5.2, line by line in plan order. Each move checks first and never forces:
 
 ```bash
-src="$REPO_ROOT/<from>"; dest="$PARA_ROOT/<to>"
+# <to> is a destination of the plan, under one of the four PARA folders
+src="$REPO_ROOT/<from>"; dest="$RESOURCES_DIR/<to>"   # or "$ARCHIVE_DIR/<to>", "$AREAS_DIR/<to>", …
 if [ -e "$dest" ]; then echo "exists, not moved: $dest"
 elif [ ! -e "$src" ]; then echo "gone, not moved: $src"
 else mkdir -p "$(dirname "$dest")" && mv "$src" "$dest"; fi

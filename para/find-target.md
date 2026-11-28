@@ -1,8 +1,8 @@
 # Finding a target
 
 How to turn a user's loose description ("project c", "PROJ-0003", "note a")
-into exactly one file or folder. Read `paths.md` first — every path here is relative
-to `PARA_ROOT`.
+into exactly one file or folder. Read `paths.md` first — every folder here is one of its
+folder variables.
 
 ## Search scope
 
@@ -11,18 +11,18 @@ running. Pick the row, search every folder in it.
 
 | Caller's operation | Search in |
 |---|---|
-| Archive something | `Projects/`, `Areas/`, `Resources/`, and `Inbox/` for a stray (`paths.md`) |
-| Remove something | the same, **plus** `Notes/` `Resources/` `Results/` inside every project, **plus `Archive/`** |
+| Archive something | `PROJECTS_DIR`, `AREAS_DIR`, `RESOURCES_DIR`, and `INBOX_DIR` for a stray (`paths.md`) |
+| Remove something | the same, **plus** `Notes/` `Resources/` `Results/` inside every project, **plus `ARCHIVE_DIR`** |
 | Report on / open something | the same as Remove — but when the description resolves to a project folder (by id, `short` or title), take the folder and do not also offer notes inside it; fall back to notes only when no project matched |
-| Add a task to a project (`task`) | `Projects/` **project folders only** — match on id, `short` or title of the folder; never on notes inside a project, never `Archive/` |
-| Restore from archive | `Archive/` only |
+| Add a task to a project (`task`) | `PROJECTS_DIR` **project folders only** — match on id, `short` or title of the folder; never on notes inside a project, never `ARCHIVE_DIR` |
+| Restore from archive | `ARCHIVE_DIR` only |
 | Create something | nothing — you are checking for a **collision**, not a target; see `note-format.md` |
 
 Deleting an archived project is the ordinary case, not the exotic one, which is why
-`Archive/` is in the Remove row: an id is retired only by deletion, and by then the
+`ARCHIVE_DIR` is in the Remove row: an id is retired only by deletion, and by then the
 project has usually been archived already.
 
-Search recursively: Areas and Resources are nested (`Areas/<Group 1>/<Topic>/…`, the
+Search recursively: Areas and Resources are nested (`AREAS_DIR/<Group 1>/<Topic>/…`, the
 depth depending on the model in `areas.md`).
 
 ## Matching a project

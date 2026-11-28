@@ -16,7 +16,7 @@ graders:
     match: not_contains
   - type: file_exists
     name: templates-written
-    path: "PARA/Templates/Project.md"
+    path: "Templates/Project.md"
   - type: regex
     name: vault-md-attempted
     target: trace

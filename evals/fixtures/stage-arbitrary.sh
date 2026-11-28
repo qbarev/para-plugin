@@ -17,6 +17,6 @@ if [ -f "$PWD/.claude/para/vault.md" ]; then
 fi
 # Git keeps no empty folders: make the PARA folders a finished run leaves empty.
 if [ "$src" = init-b-done ]; then
-  for d in Projects Areas Resources Archive Inbox Templates; do mkdir -p "$PWD/$d"; done
-  for d in Resources Results; do mkdir -p "$PWD/Projects/PROJ-0001 Переезд в новую квартиру/$d"; done
+  for d in "1 Projects" "2 Areas" "3 Resources" "4 Archive" Inbox Templates; do mkdir -p "$PWD/$d"; done
+  for d in Resources Results; do mkdir -p "$PWD/1 Projects/PROJ-0001 Переезд в новую квартиру/$d"; done
 fi

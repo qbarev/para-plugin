@@ -15,7 +15,7 @@ Copy the contents verbatim as the starting point.
 - The headings a template carries are the `lang/<LANG>.md` strings for the section keys
   (`project.goal`, `common.links`, …; `paths.md` «Language»). Whenever this base layer or
   a skill names a section by its key, it means the heading of that text in the vault's
-  language, and the vault's own `Templates/` decides how it is spelled on disk.
+  language, and the vault's own `TEMPLATES_DIR` decides how it is spelled on disk.
 
 ## Frontmatter schema
 
@@ -83,7 +83,7 @@ They answer different questions, and the archive adds a fourth that answers back
 | the `project.what_changed` section | written at archiving: what was actually gained — the answer to the `project.value` section |
 
 The `project.value` section sits between `project.problem` and `project.expected_result`
-in `Templates/Project.md`. It is required like `project.goal`: if the description does not say
+in `TEMPLATES_DIR/Project.md`. It is required like `project.goal`: if the description does not say
 what the user gets, ask (`confirm.md`, Tier 1.5) — in the same question as the goal,
 never a second one. Never write the artifact here, and never write the benefit under
 the `project.expected_result` section.

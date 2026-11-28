@@ -8,10 +8,10 @@ research task) and `para/adapters/todoist.md`, and restates neither.
 
 ## Schedule
 
-The user-facing description of this system is the note `Распорядок` (under `Areas/`).
+The user-facing description of this system is the note `Распорядок` (under `2 Areas/`).
 It owns the schedule — section `## Ёмкость`. This file owns how Claude applies it.
 
-The hours are in the note `Распорядок` under `Areas/`, section `## Ёмкость`. If the
+The hours are in the note `Распорядок` under `2 Areas/`, section `## Ёмкость`. If the
 note or the section is missing, say so and stop.
 
 ## Numbers

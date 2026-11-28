@@ -16,14 +16,14 @@ which is why deletion writes to the journal below.
 
 The highest id currently spoken for is the maximum across three sources:
 
-1. `Projects/` — the `id:` field in each project's overview frontmatter
-2. `Archive/` — likewise
-3. `Archive/.removed-ids` — ids of deleted projects
+1. `PROJECTS_DIR` — the `id:` field in each project's overview frontmatter
+2. `ARCHIVE_DIR` — likewise
+3. `ARCHIVE_DIR/.removed-ids` — ids of deleted projects
 
 ```bash
-{ grep -rhoE 'PROJ-[0-9]{4}' "$PARA_ROOT/Projects" "$PARA_ROOT/Archive" \
+{ grep -rhoE 'PROJ-[0-9]{4}' "$PROJECTS_DIR" "$ARCHIVE_DIR" \
     --include='*.md' 2>/dev/null
-  grep -ohE 'PROJ-[0-9]{4}' "$PARA_ROOT/Archive/.removed-ids" 2>/dev/null
+  grep -ohE 'PROJ-[0-9]{4}' "$ARCHIVE_DIR/.removed-ids" 2>/dev/null
 } | sort | tail -1
 ```
 
@@ -39,7 +39,7 @@ do not affect the count.
 
 ## The journal
 
-`Archive/.removed-ids` — a header line, then one line per deleted project, appended by
+`ARCHIVE_DIR/.removed-ids` — a header line, then one line per deleted project, appended by
 `/remove`. The header is exactly this line, the one statement of it:
 
 ```

@@ -18,7 +18,7 @@ every line of tooling.
 |---|---|
 | `GROUPING` | *`<field>` — the frontmatter field recording which group a note belongs to, or `none` if Areas are not grouped* |
 | `GROUPS` | *list the group names, or leave empty when `GROUPING = none`* |
-| `PLACEMENT` | *the path rule for a new Area note, e.g. `Areas/<GROUP>/<title>.md`* |
+| `PLACEMENT` | *the path rule for a new Area note, relative to `PARA_ROOT`, e.g. `2 Areas/<GROUP>/<title>.md`* |
 | `REVIEW_GROUPING` | *how `areas review` groups its output* |
 | `PLACEMENT_CHECK` | *the invariant `/vault-lint` enforces between the field and the folder, or `none`* |
 | `AREA_TASK_PROJECTS` | *the task-app projects for tasks outside any project — usually one per group* |
@@ -29,7 +29,7 @@ every line of tooling.
   not one: the Area field named by `GROUPING`, and `area` on a Project. They share a
   vocabulary deliberately — a project belongs to the same responsibility an area tracks.
   If you rename or drop the field, change the key name in `Templates/Area.md` and
-  `Templates/Project.md` to match.
+  `Templates/Project.md` (in `REPO_ROOT`) to match.
 - **`PLACEMENT`** is what `/areas create` follows, and what makes the grouping field one
   that cannot be left blank: it decides where the file goes.
 - **`PLACEMENT_CHECK`** is one of `/vault-lint`'s schema checks.

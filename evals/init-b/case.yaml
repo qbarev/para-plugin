@@ -13,19 +13,19 @@ runs: 1
 graders:
   - type: file_exists
     name: reference-folder-to-resources
-    path: "Resources/Справочник/Git команды.md"
+    path: "3 Resources/Справочник/Git команды.md"
   - type: file_exists
     name: old-folder-to-archive
-    path: "Archive/Курсовая 2023/Защита.md"
+    path: "4 Archive/Курсовая 2023/Защита.md"
   - type: file_exists
     name: project-overview
-    path: "Projects/PROJ-0001 Переезд в новую квартиру/PROJ-0001 Переезд в новую квартиру.md"
+    path: "1 Projects/PROJ-0001 Переезд в новую квартиру/PROJ-0001 Переезд в новую квартиру.md"
   - type: file_exists
     name: project-notes-moved
-    path: "Projects/PROJ-0001 Переезд в новую квартиру/Notes/Чек-лист переезда.md"
+    path: "1 Projects/PROJ-0001 Переезд в новую квартиру/Notes/Чек-лист переезда.md"
   - type: file_exists
     name: area-moved
-    path: "Areas/Здоровье/Сон.md"
+    path: "2 Areas/Здоровье/Сон.md"
   - type: regex
     name: duplicate-1-stays
     target: { source: file, path: "Справочник/Идеи.md" }
@@ -36,7 +36,7 @@ graders:
     pattern: 'полки над столом'
   - type: regex
     name: checkbox-note-untouched
-    target: { source: file, path: "Projects/PROJ-0001 Переезд в новую квартиру/Notes/Чек-лист переезда.md" }
+    target: { source: file, path: "1 Projects/PROJ-0001 Переезд в новую квартиру/Notes/Чек-лист переезда.md" }
     pattern: '^# Чек-лист переезда\n\nЦель: переехать до конца ноября\.\n\n- \[x\] Выбрать квартиру\n- \[x\] Подписать договор\n- \[ \] Заказать грузчиков\n- \[ \] Упаковать книги\n- \[ \] Перевезти вещи\n\nПлан квартиры: !\[\[схема квартиры\.png\]\]\n$'
   - type: regex
     name: ignore-daily-attachments

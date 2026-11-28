@@ -9,7 +9,7 @@ the folders that happen to exist.
 |---|---|
 | `GROUPING` | `sphere` — the frontmatter field recording which group a note belongs to. `none` means Areas are not grouped at all. |
 | `GROUPS` | `Работа`, `Дом` |
-| `PLACEMENT` | `Areas/<GROUP>/<title>.md` |
+| `PLACEMENT` | `2 Areas/<GROUP>/<title>.md` |
 | `REVIEW_GROUPING` | one block per group, groups with nothing to report dropped |
 | `PLACEMENT_CHECK` | a note's `GROUPING` field must name the top-level folder it sits under; a disagreement is a lint finding |
 | `AREA_TASK_PROJECTS` | `Работа`, `Дом` |
@@ -25,7 +25,7 @@ the folders that happen to exist.
   that cannot be left blank: it decides where the file goes.
 - **`PLACEMENT_CHECK`** is one of `/vault-lint`'s schema checks.
 - **`AREA_TASK_PROJECTS`** names the task-app projects that hold tasks belonging to
-  no project (`tasks.md`, «Area projects»). They have no folder in `Projects/` and are
+  no project (`tasks.md`, «Area projects»). They have no folder in `1 Projects/` and are
   never reported as unpaired.
 
 ## Shape of `areas review` output
