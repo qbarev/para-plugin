@@ -5,7 +5,7 @@ description: /para:init on the arbitrary vault with only the setup answers given
 context:
   scaffold_script: scaffold.sh
 execution:
-  prompt: "/para:init Answers in advance: language en; PARA_DIR: the default; tasks: files; Areas are not grouped (GROUPING none)."
+  prompt: "/para:init Answers in advance: language en; PARA_DIR: the default; Areas are not grouped (GROUPING none)."
   max_turns: 80
   timeout_seconds: 900
   allowed_tools: [Read, Glob, Grep, Bash, Write, Edit]

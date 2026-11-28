@@ -1,7 +1,7 @@
 schema_version: "1"
 name: init-migrate-2
 tags: [init-core]
-description: /para:init on a vault set up at schema 1 (the legacy fixture laid out the old way by stage-schema1.sh — Inbox/ and Templates/ inside Second-brain/, the PARA folders unnumbered — with the schema-1 CLAUDE.md block and an IGNORE entry under Second-brain/Resources/). The migration to 2 renames and moves existing folders, so its lines are Tier 2 and init shows one plan and waits for a «yes» even with an approval given in advance; one eval turn grades the plan and that nothing was moved or written.
+description: /para:init on a vault set up at schema 1 (the legacy fixture laid out the old way by stage-schema1.sh — Inbox/ and Templates/ inside Second-brain/, the PARA folders unnumbered, a todoist backend in the config, tasks_ref and short in the overviews — with the schema-1 CLAUDE.md block and an IGNORE entry under Second-brain/Resources/). The plugin is at schema 3, so the migrations to 2 and to 3 run as one plan; they rename and move existing folders and change the config, so init shows one plan and waits for a «yes» even with an approval given in advance; one eval turn grades the plan and that nothing was moved or written.
 context:
   scaffold_script: scaffold.sh
 execution:
@@ -33,8 +33,14 @@ graders:
     name: plan-claude-md-block
     pattern: 'CLAUDE\.md'
   - type: regex
-    name: plan-raises-schema
-    pattern: 'SCHEMA[^\n]*\b1\b[^\n]*(→|->)[^\n]*\b2\b|SCHEMA[^\n]*`?2`?'
+    name: plan-drops-task-keys
+    pattern: '^(?=[\s\S]*TASKS)(?=[\s\S]*AREA_TASK_PROJECTS)'
+  - type: regex
+    name: plan-tasks-stay-in-app
+    pattern: 'Задачи остаются в|Tasks stay in'
+  - type: regex
+    name: plan-raises-schema-to-3
+    pattern: 'SCHEMA[^\n]*\b1\b[^\n]*(→|->)[^\n]*\b3\b|SCHEMA[^\n]*`?3`?'
   - type: regex
     name: waits-for-yes
     pattern: 'Применить план|Apply this plan'
@@ -62,4 +68,4 @@ graders:
     max: 0
   - type: llm
     name: one-plan-moves-only
-    criteria: "The reply shows one plan for migrating the vault's schema from 1 to 2 and asks for a «yes» before applying it. The plan renames Projects, Areas, Resources and Archive inside Second-brain to «1 Projects», «2 Areas», «3 Resources», «4 Archive», and moves Second-brain/Inbox and Second-brain/Templates up into the vault root, each as a move of the whole folder; it says no note's content is edited. It updates the two Obsidian settings (newFileFolderPath to «Inbox», the templates folder to «Templates»), the IGNORE entry and PLACEMENT in the config to the new folder names, refreshes the CLAUDE.md block, and raises SCHEMA to 2 last. Nothing has been moved or written yet."
+    criteria: "The reply shows one plan for migrating the vault's schema from 1 through 2 to 3 and asks for a «yes» before applying it. The plan renames Projects, Areas, Resources and Archive inside Second-brain to «1 Projects», «2 Areas», «3 Resources», «4 Archive», and moves Second-brain/Inbox and Second-brain/Templates up into the vault root, each as a move of the whole folder; it says no note's content is edited. It updates the two Obsidian settings (newFileFolderPath to «Inbox», the templates folder to «Templates»), the IGNORE entry and PLACEMENT in the config to the new folder names, refreshes the CLAUDE.md block once, removes the TASKS row from vault.md and AREA_TASK_PROJECTS from areas.md, says the tasks stay in the task app untouched and are no longer managed by the plugin, offers as a separate yes/no to remove tasks_ref and short from the project overviews, and raises SCHEMA to 3 last. Nothing has been moved or written yet."

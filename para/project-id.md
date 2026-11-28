@@ -5,7 +5,7 @@ at creation and never changed. Read `paths.md` first.
 
 ## The invariant
 
-**An id is never reused.** Notes, tasks and archived projects refer to projects by id;
+**An id is never reused.** Notes and archived projects refer to projects by id;
 handing the same id to a second project turns those references into quiet lies rather
 than visible broken links.
 

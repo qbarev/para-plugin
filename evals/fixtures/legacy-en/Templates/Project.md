@@ -1,12 +1,10 @@
 ---
 title: "{{title}}"
-short:
 id:
 tags:
   - project/
 area:
 deadline:
-tasks_ref:
 created:
 ---
 
@@ -14,21 +12,6 @@ created:
 
 # Goal
 
-
-# Problem
-
-
-# Value
-
-
-# Expected result
-
-
-# Scope of work
-
-
-# Definition of Done
-- [ ] 
 
 # Links
 -

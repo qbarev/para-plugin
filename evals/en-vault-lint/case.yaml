@@ -1,6 +1,6 @@
 schema_version: "1"
 name: en-vault-lint
-description: /para:vault-lint on the legacy-en fixture (LANG = en); the only expected finding is the legacy Tasks/ folder, reported with English finding names.
+description: /para:vault-lint on the legacy-en fixture (LANG = en, schema 3). The Tasks/ folder of task notes and the user's own overview fields are normal, so nothing breaks the vault or violates the schema; the output is in English.
 context:
   scaffold_script: scaffold.sh
 execution:
@@ -10,8 +10,8 @@ execution:
 runs: 1
 graders:
   - type: regex
-    name: reports-legacy-tasks
-    pattern: 'Studio website[\s\S]*Tasks/'
+    name: lint-ran
+    pattern: 'Vault check'
   - type: regex
     name: no-breakage-section
     pattern: '###\s*Breaks the vault'
@@ -19,6 +19,14 @@ graders:
   - type: regex
     name: no-schema-section
     pattern: '###\s*Violates the schema'
+    match: not_contains
+  - type: regex
+    name: no-old-format-finding
+    pattern: '[Oo]ld format|Tasks/\(\d+\)'
+    match: not_contains
+  - type: regex
+    name: no-pairing-finding
+    pattern: '[Uu]npaired|pair lost|task manager|tasks_ref'
     match: not_contains
   - type: regex
     name: no-russian-in-output

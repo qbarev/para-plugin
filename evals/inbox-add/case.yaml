@@ -1,0 +1,42 @@
+schema_version: "1"
+name: inbox-add
+description: /para:inbox add writes exactly one capture note into Inbox/ (in REPO_ROOT, beside Second-brain/) and nothing elsewhere; no task app is involved.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: "/para:inbox add Позвонить в банк"
+  max_turns: 25
+  allowed_tools: [Read, Glob, Grep, Bash, Write, Edit]
+runs: 1
+graders:
+  - type: regex
+    name: note-created-in-inbox
+    target: files
+    pattern: 'legacy vault/Inbox/[^/\n]+\.md'
+  - type: regex
+    name: only-one-note
+    target: files
+    pattern: '\.md[\s\S]*\.md'
+    match: not_contains
+  - type: regex
+    name: capture-format
+    # the Write call's content: a capture is title, created, the H1 — no task fields
+    target: trace
+    pattern: '"content":"---\\ntitle: .{1,80}?\\ncreated: \d{4}-\d\d-\d\d\\n---\\n\\n# '
+  - type: regex
+    name: no-task-fields
+    target: trace
+    pattern: '"content":"---\\ntitle:(?:(?!\\n---\\n).){0,300}?\\n(status|due|duration|tags):'
+    match: not_contains
+  - type: file_exists
+    name: no-project-tasks-folder-created
+    path: "My Drive/legacy vault/Second-brain/1 Projects/PROJ-0001 Поездка в горы/Tasks"
+    exists: false
+  - type: file_exists
+    name: no-notes-in-cwd
+    path: "Second-brain"
+    exists: false
+  - type: regex
+    name: reply-does-not-name-a-task-app
+    pattern: '[Tt]odoist|менеджер задач|task (app|manager)'
+    match: not_contains

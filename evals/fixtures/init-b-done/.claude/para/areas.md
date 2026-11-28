@@ -16,7 +16,6 @@ the folders that happen to exist.
 | `PLACEMENT` | `2 Areas/<title>.md` |
 | `REVIEW_GROUPING` | `one flat list` |
 | `PLACEMENT_CHECK` | `none` |
-| `AREA_TASK_PROJECTS` | `Areas` |
 
 ## Where these values are used
 
@@ -28,25 +27,23 @@ the folders that happen to exist.
 - **`PLACEMENT`** is what `/areas create` follows, and what makes the grouping field one
   that cannot be left blank: it decides where the file goes.
 - **`PLACEMENT_CHECK`** is one of `/vault-lint`'s schema checks.
-- **`AREA_TASK_PROJECTS`** names the task-app projects that hold tasks belonging to
-  no project (`tasks.md`, «Area projects»). They have no folder in `1 Projects/` and are
-  never reported as unpaired.
 
 ## Shape of `areas review` output
 
 The output groups by this model, so its shape belongs here too. Render in `LANG`, with
 the `areas.review.*` strings of `lang/<LANG>.md` (`areas.review.heading`,
-`areas.review.group`, `areas.review.no_notes`, `areas.review.stale`). The names below are
-placeholders — replace them along with the keys:
+`areas.review.group`, `areas.review.no_notes`); each finding under a group is one line,
+written fresh in `LANG`. The names below are placeholders — replace them along with the
+keys:
 
 ```
 ## Areas
 
-**Group 1** — notes: 4, last edit 12 d ago
-- «Area A» unchanged for 74 d
+**Group 1** — 4 notes
+- «Area A» sits under Group 1 but its grouping field says Group 2
+- «Kitchen move» reads like a project: a goal and a deadline
 
 **Group 2** — no notes
 ```
 
-With `GROUPING = none` there are no blocks: one flat list of area notes, same lines
-underneath.
+With `GROUPING = none` there are no blocks: one flat list of findings, same lines.

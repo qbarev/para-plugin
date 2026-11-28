@@ -1,0 +1,37 @@
+schema_version: "1"
+name: inbox-route-project
+description: One capture in Inbox/ routed into a project's notes is moved (not copied) into the project's Notes/ and shaped as a Note of that project; nothing is left in Inbox/.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: "/para:inbox process. Во Входящих одна заметка «Палатка». Это заметка для проекта PROJ-0001 (Поездка в горы): маршрутизируй её как «Заметка проекта», название оставь. Подтверждаю, без вопросов."
+  max_turns: 40
+  allowed_tools: [Read, Glob, Grep, Bash, Write, Edit]
+runs: 1
+graders:
+  - type: file_exists
+    name: note-in-project-notes
+    path: "My Drive/legacy vault/Second-brain/1 Projects/PROJ-0001 Поездка в горы/Notes/Палатка.md"
+  - type: regex
+    name: capture-moved-not-copied
+    # file_exists sees only files the run created, so the move is read from the trace
+    target: trace
+    pattern: '\bmv\b.{0,300}?Inbox/Палатка\.md'
+  - type: regex
+    name: no-copy
+    target: trace
+    pattern: '\b(cp|ditto|rsync)\b.{0,300}?Палатка'
+    match: not_contains
+  - type: regex
+    name: shaped-as-project-note
+    target: { source: file, path: "My Drive/legacy vault/Second-brain/1 Projects/PROJ-0001 Поездка в горы/Notes/Палатка.md" }
+    pattern: '^(?=[\s\S]*^  - note$)(?=[\s\S]*^project: "\[\[PROJ-0001 Поездка в горы\]\]"$)(?=[\s\S]*^created: 2026-10-10$)(?=[\s\S]*до 2,5 кг)'
+    flags: m
+  - type: file_exists
+    name: no-tasks-folder
+    path: "My Drive/legacy vault/Second-brain/1 Projects/PROJ-0001 Поездка в горы/Tasks"
+    exists: false
+  - type: file_exists
+    name: no-notes-in-cwd
+    path: "Second-brain"
+    exists: false

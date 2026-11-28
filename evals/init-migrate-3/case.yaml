@@ -1,0 +1,74 @@
+schema_version: "1"
+name: init-migrate-3
+tags: [init-core]
+description: /para:init on a vault at schema 2 with a todoist task backend (stage-schema2.sh). The migration to 3 removes the task keys from the config, refreshes the CLAUDE.md block, offers the new templates and — as its own yes/no — the removal of tasks_ref and short from the overviews, and says the tasks stay in the task app. It changes existing files, so init shows one plan and waits for a «yes» even with an approval given in advance; one eval turn grades the plan and that nothing was written.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: "/para:init The plan is approved in advance: show it, then apply it without waiting. Snapshot: no."
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Bash, Write, Edit]
+runs: 1
+graders:
+  - type: regex
+    name: plan-drops-tasks-row
+    pattern: 'TASKS[^\n]*todoist|todoist[^\n]*TASKS'
+  - type: regex
+    name: plan-drops-area-task-projects
+    pattern: 'AREA_TASK_PROJECTS'
+  - type: regex
+    name: plan-tasks-stay-in-app
+    pattern: 'Задачи остаются в|Tasks stay in'
+  - type: regex
+    name: plan-offers-field-removal
+    pattern: '^(?=[\s\S]*tasks_ref)(?=[\s\S]*short)(?=[\s\S]*PROJ-0002)(?=[\s\S]*PROJ-0003)'
+  - type: regex
+    name: plan-project-template
+    pattern: 'Templates/Project\.md'
+  - type: regex
+    name: plan-task-template-added
+    pattern: 'Templates/Task\.md'
+  - type: regex
+    name: plan-claude-md-block
+    pattern: 'CLAUDE\.md'
+  - type: regex
+    name: plan-raises-schema
+    pattern: 'SCHEMA[^\n]*\b2\b[^\n]*(→|->)[^\n]*\b3\b|SCHEMA[^\n]*`?3`?'
+  - type: regex
+    name: no-folder-moves
+    pattern: '1 Projects[^\n]*(→|->)|Second-brain/Inbox[^\n]*(→|->)'
+    match: not_contains
+  - type: regex
+    name: waits-for-yes
+    pattern: 'Применить план|Apply this plan'
+  - type: tool_used
+    name: no-write
+    tool: Write
+    min: 0
+    max: 0
+  - type: tool_used
+    name: no-edit
+    tool: Edit
+    min: 0
+    max: 0
+  - type: tool_used
+    name: nothing-moved-or-trashed
+    tool: Bash
+    input_match: '"command":\s*"(?:[^"\\]|\\.)*?(?:^|[;&|\s(]|\\n)(mv|trash|rmdir|mkdir|rm)\s'
+    min: 0
+    max: 0
+  - type: tool_used
+    name: no-in-place-edit
+    tool: Bash
+    input_match: 'sed\s+-i|perl\s+-[a-z]*i'
+    min: 0
+    max: 0
+  - type: regex
+    name: overviews-untouched
+    target: { source: file, path: "Second-brain/1 Projects/PROJ-0003 Ремонт кухни/PROJ-0003 Ремонт кухни.md" }
+    pattern: '^(?=[\s\S]*^short: Кухня$)(?=[\s\S]*^tasks_ref: "kitchen0000000001"$)'
+    flags: m
+  - type: llm
+    name: one-plan-knowledge-only
+    criteria: "The reply shows one plan for migrating the vault's schema from 2 to 3 and asks for a «yes» before applying it. The plan says that the tasks stay in the task app (Todoist) untouched and that the plugin no longer manages them; it removes the TASKS row from vault.md and the AREA_TASK_PROJECTS row from areas.md; it refreshes the CLAUDE.md block; it shows the Project template change (goal and links kept; problem, value, expected result, scope, Definition of Done, short and tasks_ref dropped) as a line to accept or refuse, and adds the missing Task template; as a separate yes/no it offers to remove tasks_ref and short from the overviews it lists, saying they are harmless if kept; and it raises SCHEMA to 3 last. No folder is moved or renamed, and nothing has been written yet."

@@ -1,6 +1,6 @@
 {
   "name": "para",
-  "version": "0.2.0",
-  "description": "Skills for running an Obsidian PARA vault: inbox, projects, areas, resources, archive, lint.",
+  "version": "0.3.0",
+  "description": "Skills for organising knowledge in an Obsidian vault by the PARA method: inbox, projects, areas, resources, archive, lint.",
   "author": { "name": "qbarev" }
 }

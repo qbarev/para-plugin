@@ -4,6 +4,47 @@ What changed, newest first. Before `0.1.0` this tooling was a vault template who
 lived inside the vault (`.claude/skills/`, `.claude/para/`); from `0.1.0` it is the
 Claude Code plugin `para`. Each entry says what a vault has to do about it.
 
+## 0.3.0 — vault schema 3: knowledge only, task management leaves the plugin
+
+The plugin keeps to what Tiago Forte's PARA is: a way to organise knowledge. Everything
+that tracked execution is gone. **Breaking:** a vault at schema 2 must be migrated.
+
+- **No task backend.** `para/tasks.md`, the adapters (`todoist`, `files`, `mcp-generic`)
+  and `config.example/adapter.md` are removed, and so are the `TASKS` key of `vault.md`
+  and `AREA_TASK_PROJECTS` of `areas.md`. Nothing pairs a project with a project in a task
+  app: `tasks_ref`, unpaired and orphan-pair findings, and `/para:projects task` are gone.
+- **The inbox is `Inbox/`**, one note per capture. `/para:inbox add` writes a note there,
+  `list` reads it, and `process` **moves** each capture into a project's `Notes/` or
+  `Tasks/`, a new project, an area, a resource or the archive, shaping it to the
+  destination's template — or sends it to the Trash. `/para:vault-lint` no longer reports
+  files in `Inbox/`.
+- **Projects are notes.** The Project template keeps the goal, `deadline`, `area` and the
+  links; Problem, Value, Expected result, Scope of work, the Definition of Done and the
+  `short` field are dropped. `list` orders by deadline, then title; `overview` shows the
+  goal, the area, the deadline, a digest of the project's notes and its links. No task
+  counts, no countdowns, no staleness signals, no research task.
+- **Task notes stay** as plain knowledge notes about a piece of a project's work, in the
+  project's `Tasks/` folder: `Templates/Task.md` loses `due` and `duration` and gains
+  `project`, and is seeded in every vault. Nothing tracks their `status`.
+- **Archiving** no longer applies a Definition of Done or records an outcome: before a
+  project goes to the archive, `/para:archive` offers to move the knowledge that outlives
+  it into Areas or Resources. `archive list` shows no outcome. `para/dod.md` is removed.
+- **`/para:areas review`** reports structure only — misplaced notes, project-like work in
+  an area, empty groups, notes without frontmatter — and no longer how long an area has
+  been quiet. `para/thresholds.md` keeps only scenario B's «untouched» span, the project
+  order and the overview's reading cap.
+- **Extra frontmatter** (`status`, `priority`, `value`, `estimate`, `tasks_ref`, `short`)
+  is the user's own: no longer read as legacy, never reported.
+- **Scenario C** of `/para:init` (the old embedded tooling) and its planning hand-off are
+  removed, as is init's task-backend question.
+- **`/para:init`** creates schema 3 in scenarios A and B and migrates a schema-2 vault
+  (`para/migrations.md` «3»), and a schema-1 vault through 2 and 3 in one plan: it removes
+  the `TASKS` and `AREA_TASK_PROJECTS` rows, moves `.claude/para/adapter.md` to the Trash,
+  refreshes the `CLAUDE.md` block, offers the new Project and Task templates, offers —
+  as its own yes/no — to strip `tasks_ref`, `todoist` and `short` from the overviews, and
+  raises `SCHEMA` last. **Your tasks stay in the task app (or in the `Tasks/` notes)
+  untouched;** the plugin simply stops managing them.
+
 ## 0.2.0 — vault schema 2: the inbox and the templates move up, the PARA folders get numbers
 
 The layout follows Tiago Forte's original PARA more closely: the inbox is not one of the

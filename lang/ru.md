@@ -13,12 +13,6 @@ heading text without the leading `#`. Nothing else on a line that starts with a 
 ## Note sections
 
 project.goal: Цель
-project.problem: Проблема
-project.value: Ценность
-project.expected_result: Ожидаемый результат
-project.scope: Скоуп работ
-project.dod: Критерий готовности
-project.what_changed: Что изменилось
 common.links: Ссылки
 area.current_state: Текущее состояние
 area.notes: Заметки
@@ -33,43 +27,23 @@ resource.type.article: статья
 resource.type.book: книга
 resource.type.video: видео
 resource.type.own_thought: своя мысль
-project.outcome.completed: Завершён.
-project.outcome.abandoned: Брошен: {reason}.
-archive.no_outcome: без отметки
 common.no_metadata: без метаданных
 common.schema_behind: Схема хранилища — версия {vault}, а плагин ждёт {plugin}: запусти `/para:init`, чтобы выполнить миграцию.
 common.schema_ahead: Схема хранилища — версия {vault}, новее, чем у плагина ({plugin}): обнови плагин.
 
-## Tasks
+## Dates
 
-task.unpaired: нет пары в менеджере задач
-task.overdue_by: просрочена на {n|день|дня|дней}
-task.research.name: Ресерч «{short}»: определить скоуп работ
-task.research.done: в заметке проекта заполнен «{scope}», по его пунктам заведены задачи
-task.waiting.name: Проверить, ответил ли {who}
-count.scheduled: запланировано
-count.overdue: просрочено
-count.backlog: в бэклоге
-count.backlog_short: бэклог
-count.closed: закрыто
-common.unit.min: мин
-common.unit.hour: ч
-common.unit.day: дн
-common.weekdays: ПН ВТ СР ЧТ ПТ СБ ВС
 common.date: {dd}.{mm}.{yyyy}
-common.date_short: {dd}.{mm}
-common.days: {n|день|дня|дней}
 
 ## Inbox
 
-inbox.name: Входящие
 inbox.header: **{n} во Входящих**, самой старой {days} дн
-inbox.strays: В папке Inbox/ ещё {k|файл|файла|файлов} — разберу в /inbox process
-inbox.route.action: Действие
-inbox.route.project_task: Задача проекта
 inbox.route.project: Проект
+inbox.route.project_note: Заметка проекта
+inbox.route.task_note: Задача проекта
 inbox.route.area: Область
 inbox.route.resource: Ресурс
+inbox.route.archive: Архив
 inbox.route.keep: Оставить
 inbox.route.delete: Удалить
 
@@ -78,37 +52,23 @@ inbox.route.delete: Удалить
 archive.list.projects: **Проекты в архиве ({n})**
 archive.list.notes: **Заметки в архиве ({n})**
 archive.list.deadline: дедлайн {date}
-archive.ask_changed: что этот проект изменил?
-archive.expected: Ожидалось: {value}. Сбылось?
-archive.close_in_app: закройте их в приложении задач сами
+archive.ask_knowledge: Есть ли в проекте знания, которые нужны и после него, — правило, справка, вывод? Их можно перенести в Области или Ресурсы, прежде чем проект уйдёт в архив.
 
 ## Projects
 
 overview.area: Область
 overview.deadline: Дедлайн
-overview.tasks: Задачи
-overview.acceptance: Приёмка
 overview.essence: Суть
-overview.scheduled: Запланировано
-overview.backlog: Бэклог
 overview.digest: Выжимка
 overview.signals: Сигналы
-overview.backlog_more: …и ещё {n}
-overview.legacy: Старый формат: {fields} — перенести при груминге
-overview.legacy_tasks: Tasks/ ({n|файл|файла|файлов})
 list.header: **Проекты ({n})**
 list.until: до {date}
-list.deadline_passed: дедлайн прошёл {n} дн назад
-list.backlog_empty: бэклог пуст
-list.legacy: старый формат
-list.orphans: Без пары в хранилище: {names}
 
 ## Areas
 
 areas.review.heading: Области
-areas.review.group: **{group}** — {n|заметка|заметки|заметок}, последняя правка {days|день|дня|дней} назад
+areas.review.group: **{group}** — {n|заметка|заметки|заметок}
 areas.review.no_notes: нет заметок
-areas.review.stale: «{title}» не менялась {days|день|дня|дней}
 
 ## Vault lint
 
@@ -121,25 +81,16 @@ lint.finding.duplicate_names: Дубли имён файлов
 lint.finding.dangling_links: Висячие вики-ссылки
 lint.finding.notes_in_repo_root: Заметки в REPO_ROOT
 lint.finding.extra_folders: Лишние папки в PARA_ROOT
-lint.finding.inbox_files: Файлы в Inbox/
 lint.finding.duplicate_ids: Дубли id
 lint.finding.id_mismatch: id не совпадает с префиксом папки
 lint.finding.dangling_project: Заметка указывает на несуществующий проект
 lint.finding.dates: Даты
 lint.finding.tag_placeholders: Плейсхолдеры тегов
 lint.finding.missing_subfolders: Проект без одной из трёх подпапок
-lint.finding.misplaced_fields: short или tasks_ref не на своём месте
-lint.finding.pair: Пара с менеджером задач
-lint.finding.legacy: Старый формат
 lint.finding.sync_copies: Копии синхронизации
-lint.finding.unpaired: Без пары
-lint.finding.old_field_name: Старое имя поля
 lint.finding.orphans: Заметки-сироты
 lint.finding.no_frontmatter: Заметки без frontmatter
-lint.pair_lost: пара потеряна: проекта в менеджере задач с id `{id}` нет
-lint.pair_closed: в менеджере задач закрыт, в хранилище нет
-lint.unpaired_counts: в хранилище {vault}, в менеджере задач {backend}
-lint.clean: Дублей id, ссылок на несуществующие проекты, заметок в корне и потерянных пар нет.
+lint.clean: Дублей id, ссылок на несуществующие проекты и заметок в корне нет.
 
 ## Init
 
@@ -161,3 +112,5 @@ init.b.links_scope: Проверены только ссылки в заметк
 init.b.ignored_folder: {folder} целиком в IGNORE: заметки, которые ты добавишь туда позже, тоже будут игнорироваться.
 init.migrate.moves: Папки, которые переезжают в текущую раскладку (только перенос — ни одна заметка не меняется)
 init.migrate.held: {path} уже есть, поэтому этот шаг ждёт: перенеси или переименуй то, что мешает, и запусти /para:init снова
+init.migrate.tasks_stay: Задачи остаются в {where} как есть: плагин больше не создаёт, не показывает и не закрывает их.
+init.migrate.fields: Убрать из обзоров проектов поля {fields}, которыми плагин больше не пользуется? (да / нет — если оставить, ничего не сломается)

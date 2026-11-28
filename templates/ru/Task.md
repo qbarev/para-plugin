@@ -2,9 +2,8 @@
 title: "{{title}}"
 tags:
   - task
+project:
 status: open
-due:
-duration:
 created:
 ---
 

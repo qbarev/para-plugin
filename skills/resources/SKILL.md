@@ -7,7 +7,7 @@ argument-hint: create <link or text>
 # Resources
 
 Reference material and evergreen knowledge: articles, books, videos, and the user's own
-matured thoughts. What separates a resource from a capture in the task inbox is durability — a
+matured thoughts. What separates a resource from a capture in the inbox is durability — a
 resource is something worth rereading in a year, not a note about today.
 
 Resources are grouped by topic in nested folders (`RESOURCES_DIR/<Topic>/<Subtopic>/`).

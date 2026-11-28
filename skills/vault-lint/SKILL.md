@@ -22,7 +22,6 @@ Read before acting, each as `../../para/<file>.md` relative to this skill's base
 - `../../para/note-format.md` — the frontmatter schema and allowed values
 - `../../para/project-id.md` — the id invariant
 - `../../para/confirm.md` — `--fix` edits notes, so Tier 2 applies
-- `../../para/tasks.md` — the operations; pairing between `PROJECTS_DIR` and the task backend, area projects
 
 Set `REPO_ROOT`, `PARA_ROOT`, the folder variables and `NOTE_ROOTS` as `paths.md` gives
 them before running anything below, and `export LC_ALL=C` in the same shell. Under a UTF-8 locale `sort` and `uniq`
@@ -143,14 +142,6 @@ find "$PARA_ROOT" -mindepth 1 -maxdepth 1 -type d ! -name ".*" \
   ! -path "$INBOX_DIR" ! -path "$TEMPLATES_DIR" | not_ignored
 ```
 
-**`lint.finding.inbox_files`.** Skip under `TASKS = files` (`paths.md`: there every file is a capture, not a finding). Otherwise the folder is Obsidian's fallback, not a destination (`paths.md`);
-whatever sits there was created by hand and is waiting to be routed. Name each file and
-point at `/inbox process`. `--fix` never touches them — routing is a decision.
-
-```bash
-find "$INBOX_DIR" -name "*.md"
-```
-
 **`lint.finding.duplicate_ids`.** Two projects with one id make every `project:` backlink ambiguous.
 
 ```bash
@@ -193,14 +184,12 @@ here — read it.
   grouping field means `GROUPS` in `areas.md`. The lists are deliberately not
   repeated here, so that changing one there changes this check.
 - The Area grouping field and `PLACEMENT_CHECK` (`areas.md`) are checked on the notes
-  under `AREAS_DIR`. Under `TASKS = files`, leave out `*/Tasks/*` there: those are task
-  notes, not area notes (`note-format.md` «Legacy fields»).
+  under `AREAS_DIR`.
 - **`lint.finding.dates`** — `deadline`, `created` not matching `YYYY-MM-DD`. A non-ISO date stops
-  being a Date property in Obsidian and silently drops out of sorting. Legacy `due` in
-  old task notes is checked too, while they exist.
+  being a Date property in Obsidian and silently drops out of sorting.
 
   ```bash
-  xargs -0 grep -nE '^(deadline|due|created):[[:space:]]*[^[:space:]]' /dev/null < "${TMPDIR:-/tmp}/para-notes" \
+  xargs -0 grep -nE '^(deadline|created):[[:space:]]*[^[:space:]]' /dev/null < "${TMPDIR:-/tmp}/para-notes" \
     | grep -vE ':[[:space:]]*[0-9]{4}-[0-9]{2}-[0-9]{2}[[:space:]]*$'
   ```
 
@@ -211,30 +200,8 @@ here — read it.
   ```
 
 - **`lint.finding.missing_subfolders`** — `Notes/`, `Resources/`, `Results/`. Check
-  only projects in `PROJECTS_DIR`; archived ones predate the rule. A `Tasks/` folder is
-  not required and not an error here (legacy or not: `note-format.md` «Legacy fields»).
-- **`lint.finding.misplaced_fields`** — both belong to a Project overview only
-  (`note-format.md`).
-
-  ```bash
-  xargs -0 grep -lE '^(short|tasks_ref|todoist):' /dev/null < "${TMPDIR:-/tmp}/para-notes" \
-    | while IFS= read -r f; do case "$f" in   # an overview sits exactly two levels down
-        "$PROJECTS_DIR"/*/*/*|"$ARCHIVE_DIR"/*/*/*) echo "$f" ;;
-        "$PROJECTS_DIR"/*/*.md|"$ARCHIVE_DIR"/*/*.md) ;;
-        *) echo "$f" ;; esac; done
-  ```
-
-- **`lint.finding.pair`** — only under `pairing: separate` (`tasks.md` «Pairing»).
-  For every overview in `PROJECTS_DIR` with a non-blank `tasks_ref`, read
-  `project.activity` and use its `state` (always returned; `last_event` is irrelevant
-  here):
-  - `missing` → the `lint.pair_lost` string (`{id}` = the `tasks_ref`);
-  - `archived` while the folder is in `PROJECTS_DIR` → the `lint.pair_closed` string —
-    offer `/archive`, never move it here;
-  - the same id on two overviews → name both (a file check, no call needed).
-
-  If the backend is unavailable, say so in one line and skip this check — never report every project as
-  broken (`tasks.md` «Backend missing»).
+  only projects in `PROJECTS_DIR`; archived ones predate the rule. `Tasks/` is optional
+  (`paths.md` «Map»): present or absent, it is never a finding.
 
 ---
 
@@ -242,19 +209,6 @@ here — read it.
 
 Not errors. Report each as a plain list, **with no suggestion to fix** — these are states
 the vault is allowed to be in.
-
-- **`lint.finding.legacy`** — projects in `PROJECTS_DIR` carrying legacy fields or a
-  legacy `Tasks/` folder (`note-format.md` «Legacy fields», which says when it is not
-  legacy: then drop the `Tasks/` part of the command below). Count first, then one line per project
-  naming what it carries. This is the migration agenda, not noise.
-
-  ```bash
-  for d in "$PROJECTS_DIR"/*/; do f="$d$(basename "$d").md"; l=""
-    [ -f "$f" ] && l=$(grep -oE '^(status|priority|value|estimate):' "$f" | tr -d ':' | tr '\n' ' ')
-    [ -d "${d}Tasks" ] && l="$l Tasks/($(ls "${d}Tasks" | wc -l | tr -d ' '))"
-    [ -n "$l" ] && echo "$(basename "$d") — $l"
-  done
-  ```
 
 - **`lint.finding.sync_copies`** — `<name> 2.md` next to `<name>.md` in the same folder: the
   cloud sync's conflict copy. Which one is current is the user's call; name the pairs.
@@ -264,21 +218,12 @@ the vault is allowed to be in.
     [ -f "${f% 2.md}.md" ] && echo "$f"; done
   ```
 
-- **`lint.finding.unpaired`** — only under `pairing: separate`; two lists (counts printed
-  with the `lint.unpaired_counts` string). Projects in `PROJECTS_DIR` with
-  a blank or missing `tasks_ref`. Backend projects that no overview in `PROJECTS_DIR` or
-  `ARCHIVE_DIR` points at, found as `tasks.md` «Notes on the table», `project.list`, says;
-  an archived backend project paired with an overview in `ARCHIVE_DIR` is the normal
-  closed state, not a finding. Skip the second list when `project.list` is not
-  supported.
-- **`lint.finding.old_field_name`** — overviews carrying `todoist:` where `tasks_ref:` is now
-  expected (`note-format.md`). Count and names; renaming is the user's call.
-
 - **`lint.finding.orphans`** — nothing anywhere links to them, so they are reachable only by
   search. Expected for a fresh project note; interesting for an old resource.
 
-  Exclude legacy task notes (`*/Tasks/*`): projects never linked down to them, so every
-  one is an orphan by this definition and they swamp the finding that matters.
+  Exclude task notes (`*/Tasks/*`): they are reached through their project's folder,
+  not by links, so every one is an orphan by this definition and they swamp the finding
+  that matters.
 
   ```bash
   find "${NOTE_ROOTS[@]}" -name "*.md" -not -path "*/.*" -not -path "$TEMPLATES_DIR/*" \
@@ -289,8 +234,7 @@ the vault is allowed to be in.
   ```
 
   Report the count, then list only the orphans outside `INBOX_DIR` and `ARCHIVE_DIR` —
-  a stray is already reported in Group 1, and an archived note is supposed to be
-  unlinked.
+  a capture is waiting to be routed, and an archived note is supposed to be unlinked.
 
 - **`lint.finding.no_frontmatter`** — they predate the convention, and `note-format.md`
   «Notes predating the convention» says to leave them alone, so this is a count and a list, never a migration offer. Do not repeat the
@@ -322,15 +266,11 @@ short lines, not a wall of ✓. The sentences after a finding's name are written
   — links `[[Area A]]` resolve to one of the two at random
 - Dangling wikilinks: `[[Note B]]` from `RESOURCES_DIR/<Topic>/Resource A.md`
 
-### Violates the schema (2)
+### Violates the schema (1)
 - Dates: `PROJECTS_DIR/PROJ-0002 Project B/PROJ-0002 Project B.md` — `deadline: 15.06.2026`,
   expected YYYY-MM-DD
-- Pair with the task manager: `PROJECTS_DIR/PROJ-0003 Project C/PROJ-0003 Project C.md` —
-  pair lost: no project with id `abcd…` in the task manager
 
 ### Worth a look
-- Old format: 3 projects — PROJ-0008 (status, priority, value, estimate, Tasks/(7)), …
-- Unpaired: 3 in the vault, 1 in the task manager («Project D»)
 - Orphan notes: 12 (1 of them in Archive — that is normal)
 - Notes without frontmatter: 8, all in `RESOURCES_DIR/<Topic>/` and `ARCHIVE_DIR`
 ```
@@ -348,9 +288,8 @@ Only the repairs with exactly one correct answer:
 - missing project subfolders — create the empty folder
 
 None of them touches a path under `IGNORE`. Everything else is reported, never fixed:
-a duplicate basename needs a naming decision, a dangling link needs to know whether the
-target was renamed or dropped, a lost backend pair needs to know which side is right,
-and legacy fields are removed only in the migration with the user.
+a duplicate basename needs a naming decision, and a dangling link needs to know whether
+the target was renamed or dropped.
 
 Editing notes is Tier 2 (`confirm.md`): list every intended edit, wait for a yes, then
 apply. Re-run the check afterwards and show what remains.

@@ -21,7 +21,6 @@ every line of tooling.
 | `PLACEMENT` | *the path rule for a new Area note, relative to `PARA_ROOT`, e.g. `2 Areas/<GROUP>/<title>.md`* |
 | `REVIEW_GROUPING` | *how `areas review` groups its output* |
 | `PLACEMENT_CHECK` | *the invariant `/vault-lint` enforces between the field and the folder, or `none`* |
-| `AREA_TASK_PROJECTS` | *the task-app projects for tasks outside any project — usually one per group* |
 
 ## Where these values are used
 
@@ -33,24 +32,23 @@ every line of tooling.
 - **`PLACEMENT`** is what `/areas create` follows, and what makes the grouping field one
   that cannot be left blank: it decides where the file goes.
 - **`PLACEMENT_CHECK`** is one of `/vault-lint`'s schema checks.
-- **`AREA_TASK_PROJECTS`** names the task-app projects that hold tasks belonging to
-  no project; `tasks.md` «Area projects» says how they are treated.
 
 ## Shape of `areas review` output
 
 The output groups by this model, so its shape belongs here too. Render in `LANG`, with
 the `areas.review.*` strings of `lang/<LANG>.md` (`areas.review.heading`,
-`areas.review.group`, `areas.review.no_notes`, `areas.review.stale`). The names below are
-placeholders — replace them along with the keys:
+`areas.review.group`, `areas.review.no_notes`); each finding under a group is one line,
+written fresh in `LANG`. The names below are placeholders — replace them along with the
+keys:
 
 ```
 ## Areas
 
-**Group 1** — notes: 4, last edit 12 d ago
-- «Area A» unchanged for 74 d
+**Group 1** — 4 notes
+- «Area A» sits under Group 1 but its grouping field says Group 2
+- «Kitchen move» reads like a project: a goal and a deadline
 
 **Group 2** — no notes
 ```
 
-With `GROUPING = none` there are no blocks: one flat list of area notes, same lines
-underneath.
+With `GROUPING = none` there are no blocks: one flat list of findings, same lines.

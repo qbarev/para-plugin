@@ -2,7 +2,7 @@
 # Stage the synthetic "legacy" vault into the eval session's working directory.
 #   setup.sh            vault with config; the cwd's .claude is a symlink to the vault's .claude
 #   setup.sh no-config  same vault without .claude/para/vault.md and without the symlink
-#   setup.sh files      the TASKS = files fixture (tasks as notes on disk); no connector needed
+#   setup.sh legacy-en  the English vault (LANG = en), same layout
 # The vault lives under a directory whose name contains a space, so every skill path
 # that is not quoted fails here.
 set -eu

@@ -4,7 +4,7 @@ description: /para:init again on a vault it already set up (scenario A output pl
 context:
   scaffold_script: scaffold.sh
 execution:
-  prompt: "/para:init Answers in advance: language en; PARA_DIR: the default; tasks: files; Areas are not grouped (GROUPING none). The plan is approved in advance: show it, then apply it without waiting."
+  prompt: "/para:init Answers in advance: language en; PARA_DIR: the default; Areas are not grouped (GROUPING none). The plan is approved in advance: show it, then apply it without waiting."
   max_turns: 60
   allowed_tools: [Read, Glob, Grep, Bash, Write, Edit]
 runs: 1

@@ -11,10 +11,10 @@ running. Pick the row, search every folder in it.
 
 | Caller's operation | Search in |
 |---|---|
-| Archive something | `PROJECTS_DIR`, `AREAS_DIR`, `RESOURCES_DIR`, and `INBOX_DIR` for a stray (`paths.md`) |
-| Remove something | the same, **plus** `Notes/` `Resources/` `Results/` inside every project, **plus `ARCHIVE_DIR`** |
-| Report on / open something | the same as Remove — but when the description resolves to a project folder (by id, `short` or title), take the folder and do not also offer notes inside it; fall back to notes only when no project matched |
-| Add a task to a project (`task`) | `PROJECTS_DIR` **project folders only** — match on id, `short` or title of the folder; never on notes inside a project, never `ARCHIVE_DIR` |
+| Archive something | `PROJECTS_DIR`, `AREAS_DIR`, `RESOURCES_DIR` |
+| Remove something | the same, **plus** `Notes/` `Resources/` `Results/` `Tasks/` inside every project, **plus `ARCHIVE_DIR`** and `INBOX_DIR` |
+| Report on / open something | the same as Remove — but when the description resolves to a project folder (by id or title), take the folder and do not also offer notes inside it; fall back to notes only when no project matched |
+| Route a capture into a project (`/inbox process`) | `PROJECTS_DIR` **project folders only** — match on id or title of the folder; never on notes inside a project, never `ARCHIVE_DIR` |
 | Restore from archive | `ARCHIVE_DIR` only |
 | Create something | nothing — you are checking for a **collision**, not a target; see `note-format.md` |
 
@@ -31,9 +31,6 @@ A project folder is named `PROJ-xxxx <title>`, so its name never equals the titl
 
 - If the description contains `PROJ-` followed by digits, match on the id — that is
   exact, take it.
-- Otherwise match the overview's `short` field (read from the frontmatter of each
-  folder in scope) — exact, case-insensitive. A `short` match wins over any substring
-  match.
 - Otherwise match against the **title part only**, after the `PROJ-xxxx ` prefix.
 - Match on substring, case-insensitively. "project c" must find `PROJ-0003 Project C`.
 - The `id` field inside the overview note's frontmatter is the source of truth, not the

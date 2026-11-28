@@ -1,15 +1,14 @@
 ---
 name: areas
-description: Work with Areas in the Obsidian PARA vault — create an area of ongoing responsibility, or review which areas have gone quiet and what has drifted in them. Use when the user says "create an area", "new area", "review the areas", "which areas have gone quiet", "заведи область", "новая сфера", "добавь область", "обзор областей", "что по областям", "какие сферы провисают", "ревью сфер".
+description: Work with Areas in the Obsidian PARA vault — create an area of ongoing responsibility, or review how the areas are organised and what in them is out of place. Use when the user says "create an area", "new area", "review the areas", "заведи область", "новая сфера", "добавь область", "обзор областей", "что по областям", "ревью сфер".
 argument-hint: create <name> | review
 ---
 
 # Areas
 
 Areas are ongoing responsibilities with **no end date** — health, finances, the career.
-They are not projects and never get "finished". An area that has gone quiet is the thing
-this skill exists to surface: unlike a project, nothing about an area announces that it
-has been neglected.
+They are not projects and never get "finished". What they hold is the knowledge each
+responsibility needs, kept where it belongs.
 
 **How Areas are organised is not decided here.** `areas.md` owns the model: whether
 there is a grouping layer at all, what the groups are called, which frontmatter field
@@ -22,10 +21,9 @@ Read before acting, each as `../../para/<file>.md` relative to this skill's base
 
 - `../../para/paths.md` — always, including «Language»: the strings below come from `lang/<LANG>.md`
 - `.claude/para/areas.md` (vault config, under `REPO_ROOT`) — always; this skill is meaningless without the model
-- `../../para/note-format.md` — for `create`; for `review` under `TASKS = files`, «Legacy fields»
+- `../../para/note-format.md` — for `create` and `review`
 - `../../para/find-target.md` — when `review` needs to resolve a named area
 - `../../para/confirm.md` — `create` writes; `review` writes nothing
-- `../../para/thresholds.md` — for `review`
 
 ## Subcommands
 
@@ -59,33 +57,29 @@ and offer `/projects create`.
 
 ---
 
-### `review` — what has gone quiet
+### `review` — how the areas are organised
 
-Read-only. Answers "which of my responsibilities am I not looking at". With an argument,
-review only that area; with none, every group `GROUPS` lists — however many that is.
+Read-only. Answers "is each note where it belongs". With an argument, review only that
+area; with none, every group `GROUPS` lists — however many that is.
 
-1. **Walk `AREAS_DIR`** recursively. For every note: path, the grouping field, and mtime
-   (`stat -f '%m %N'`). Under `TASKS = files`, leave out `*/Tasks/*`: those are task
-   notes, not area notes (`note-format.md` «Legacy fields»).
+1. **Walk `AREAS_DIR`** recursively: for every note, its path and the grouping field.
 
 2. **Read the frontmatter** of each, and the `area.current_state` section where present. Do not
    read the full bodies — this is a sweep, not a summary of each note.
 
-3. **Compute per group**: how many notes, when the group was last touched, and which
-   individual notes have gone past the area staleness threshold in `thresholds.md`,
-   which is deliberately far looser than a project's.
+3. **Count per group** how many notes it holds.
 
-4. **Flag only what actually fires:**
+4. **Flag only what actually fires** — structure, never how long a note has been left
+   alone:
    - a group with no notes at all;
-   - a note past that threshold — say how long, not that it is bad;
    - a note that violates `PLACEMENT_CHECK` — its grouping field disagreeing with the
      folder it sits in. Skip when the model sets `PLACEMENT_CHECK = none`;
    - an area note with an unfilled `area/` tag slug;
    - a note with no frontmatter at all (predates the convention — state it, do not
      migrate it);
    - dangling wikilinks in the `common.links` section;
-   - an area holding what reads like project work — a goal with an end state. Name it
-     and offer to split it out.
+   - an area holding what reads like project work — a goal with an end state, or a
+     `deadline`. Name it and offer `/projects create` for it.
 
 5. **Render in `LANG`** per `REVIEW_GROUPING`, dropping any group that has nothing to
    report, with the `areas.review.*` strings. The exact shape of the output lives in
@@ -96,8 +90,8 @@ review only that area; with none, every group `GROUPS` lists — however many th
 
 ## Notes
 
-- Silence in an area is information, not a verdict. Report it factually — "unchanged
-  for 74 days", never "you abandoned it".
+- A review reports where notes sit and what they carry; it does not judge how often the
+  user looks at an area.
 - An area is rarely archived; ongoing responsibilities do not end. If asked to archive
   one, that usually means the note is stale, not the responsibility — see `/archive`.
 - Everything in `LANG`.

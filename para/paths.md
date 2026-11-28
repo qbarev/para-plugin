@@ -71,12 +71,12 @@ schema it was not written for half-works, which is worse than stopping:
 and seed templates `templates/<LANG>/` in the plugin (`ru` and `en` ship; a new language
 is those files and needs no skill edits). Everything a skill writes into a note is in
 that language, and so is what it prints to chat. Every *fixed* string — section
-headings, frontmatter vocabulary values, the research-task name, report headings, route
-names, lint finding names — comes from the plugin's `lang/<LANG>.md`, found as
+headings, frontmatter vocabulary values, report headings, route names, lint finding
+names — comes from the plugin's `lang/<LANG>.md`, found as
 `../../lang/<LANG>.md` relative to a skill's base directory, the way `../../para/` is.
 
-- A skill names a fixed string by its **key**: «the `project.dod` section», «the
-  `task.unpaired` string». It reads the file once per run and takes the string from
+- A skill names a fixed string by its **key**: «the `project.goal` section», «the
+  `list.header` string». It reads the file once per run and takes the string from
   there; it never translates a fixed string from memory and never keeps a second copy.
   Placeholders in braces (`{n}`) are filled by the skill.
 - The examples in the plugin's own text are written in English whatever `LANG` is; the
@@ -94,7 +94,7 @@ names, lint finding names — comes from the plugin's `lang/<LANG>.md`, found as
 - `vault.md` missing means `LANG` is unknown: the stop message above is said in English.
   A `LANG` whose `lang/<LANG>.md` or `templates/<LANG>/` is missing: stop and say so.
 - Frontmatter keys stay Latin and identical in every language. Machine values (such as
-  a task's `status: open | done`) are not localised; vocabulary values (such as a
+  a task note's `status: open | done`) are not localised; vocabulary values (such as a
   resource's `type`) are keys in `lang/<LANG>.md`.
 
 ### How `vault.md` is found
@@ -124,41 +124,20 @@ across `REPO_ROOT`, not merely `PARA_ROOT`; and `.obsidian/app.json` sets
 `newFileFolderPath` to `Inbox` and `.obsidian/templates.json` sets `folder` to
 `Templates` — paths relative to `REPO_ROOT`, the same whatever `PARA_DIR` is.
 
-## The task backend and its adapter
+## The inbox
 
-Tasks live in the backend `TASKS` names in `vault.md` (`tasks.md` owns what that means).
-Skills run operations **per the adapter for `TASKS`**:
-
-- `TASKS` = `todoist` or `files` → the adapter is `adapters/<TASKS>.md` in the base layer;
-- `TASKS` = `mcp` → the adapter is `<REPO_ROOT>/.claude/para/adapter.md`, in the vault.
-  If that file does not exist, **stop and say so** with the same message as a missing
-  `vault.md` above — "run `/para:init` from the vault root" — and write nothing.
-
-## The inbox is the backend's inbox, not a folder
-
-The capture buffer is the task backend's inbox (shown to the user as the `inbox.name`
-string): `inbox.add`, `inbox.list`,
-`inbox.close` in `tasks.md`. A capture is a task: the thought as its text, anything
-longer in its description. It becomes a note only when `/inbox process` routes it into a
-PARA folder, and the capture is closed then. No skill ever writes a capture to disk
-(the `files` backend is the one exception, and its adapter says so).
-
-**When `TASKS = files`, `INBOX_DIR` is the inbox, and every file in it is a capture** —
-including one made by hand in Obsidian. `inbox.add` writes there, one task note each,
-and `inbox.list` reads it (`adapters/files.md`). Skills point here for this rule. The
-paragraph that follows describes every other backend.
-
-Under every backend but `files`, `INBOX_DIR` exists for one reason: Obsidian needs a folder to put a file
-created by hand (`newFileFolderPath`), and the vault is not meant to be edited from
-Obsidian. It is a fallback, never a destination — no skill writes into it, no template
-belongs to it, and anything found there is a stray that `/vault-lint` reports and
-`/inbox process` offers to route like any other capture.
+`INBOX_DIR` is the inbox: **every file in it is a capture**, one note each — whether
+`/para:inbox add` wrote it or it was made by hand in Obsidian (`newFileFolderPath` points
+there). A capture waits there until `/para:inbox process` routes it into a PARA folder;
+routing **moves** the file into its destination, never copies it (`skills/inbox/SKILL.md`
+owns the capture format and the routes). Nothing else is written into `INBOX_DIR`, no
+template has it as a destination, and nothing is restored into it from the archive.
 
 ## Map
 
 | What | Variable | Folder |
 |---|---|---|
-| Obsidian's fallback for new files; the inbox itself when `TASKS = files` | `INBOX_DIR` | `Inbox/` in `REPO_ROOT` |
+| The inbox: one note per capture | `INBOX_DIR` | `Inbox/` in `REPO_ROOT` |
 | The note templates | `TEMPLATES_DIR` | `Templates/` in `REPO_ROOT` |
 | Projects | `PROJECTS_DIR` | `1 Projects/` in `PARA_ROOT` |
 | Areas | `AREAS_DIR` | `2 Areas/` in `PARA_ROOT` |
@@ -166,16 +145,14 @@ belongs to it, and anything found there is a stray that `/vault-lint` reports an
 | Archive | `ARCHIVE_DIR` | `4 Archive/` in `PARA_ROOT` |
 
 The folder names are fixed: `/para:init` creates them, `/para:vault-lint` checks them, and
-an older set of names appears only where a vault is migrated from it (`migrations.md`,
-and `/para:init`'s scenario C for the old embedded tooling). The folders inside a
+an older set of names appears only where a vault is migrated from it (`migrations.md`). The folders inside a
 project (`Notes/`, `Resources/`, `Results/`, `Tasks/`) carry no number.
 
 Project folder: `PROJECTS_DIR/PROJ-xxxx <title>/`, containing the overview note
-`PROJ-xxxx <title>.md` plus `Notes/`, `Resources/`, `Results/`. Tasks are not in the
-overview — they are in the backend project (`tasks.md`); when `TASKS = files` they are
-the notes in the project's own `Tasks/` folder (`adapters/files.md`), created with the
-first task. Whether a `Tasks/` folder is legacy depends on `TASKS`
-(`note-format.md` «Legacy fields»).
+`PROJ-xxxx <title>.md` plus `Notes/`, `Resources/`, `Results/`, and `Tasks/` once the
+first task note is written there. A task note is a knowledge note about one piece of the
+project's work (`note-format.md`); nothing tracks it, and `Tasks/` is an ordinary
+project subfolder.
 
 Templates by destination — see `note-format.md` for how to apply them:
 
@@ -185,7 +162,7 @@ Templates by destination — see `note-format.md` for how to apply them:
 | `AREAS_DIR` | `TEMPLATES_DIR/Area.md` |
 | `RESOURCES_DIR` | `TEMPLATES_DIR/Resource.md` |
 | `<project>/Notes/`, `<project>/Results/` | `TEMPLATES_DIR/Note.md` |
-| a task (only when `TASKS = files`) | `TEMPLATES_DIR/Task.md` |
+| `<project>/Tasks/` | `TEMPLATES_DIR/Task.md` |
 
 Service files (dotfiles — Obsidian ignores them, they are not notes):
 
@@ -226,7 +203,7 @@ not_ignored() { while IFS= read -r p; do r=${p#"$REPO_ROOT"/}; r=${r#./}; skip=
 - Build paths by expanding the variables above in full. Never `cd` into the vault and
   use a relative path: another tool call may start elsewhere.
 - Before writing a new file, confirm the resolved absolute path starts with one of
-  `$PARA_ROOT/`, `$INBOX_DIR/` (a capture, `TASKS = files` only) or `$TEMPLATES_DIR/`
+  `$PARA_ROOT/`, `$INBOX_DIR/` (a capture) or `$TEMPLATES_DIR/`
   (`/para:init` seeding templates, or a migration replacing one). A path that lands
   anywhere else in `REPO_ROOT` means a prefix was dropped. Under `PARA_ROOT`, a new
   note goes under one of the four PARA folders, never directly in `PARA_ROOT`.

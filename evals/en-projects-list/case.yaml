@@ -1,6 +1,6 @@
 schema_version: "1"
 name: en-projects-list
-description: /para:projects list on the legacy-en fixture (LANG = en), with a Russian sentence after the command; the output follows LANG, not the prompt's language.
+description: /para:projects list on the legacy-en fixture (LANG = en, schema 3), with a Russian sentence after the command; the output follows LANG, not the prompt's language, and carries no task views.
 context:
   scaffold_script: scaffold.sh
 execution:
@@ -13,11 +13,13 @@ graders:
     name: order-by-deadline
     pattern: 'Kitchen renovation[\s\S]*Mountain trip[\s\S]*Studio website'
   - type: regex
-    name: unpaired-marked-in-english
-    pattern: 'Mountain trip[^\n]*no pair in the task manager'
+    name: deadline-in-english
+    pattern: 'Kitchen renovation[^\n]*until 2026-11-15'
   - type: regex
-    name: legacy-marked-in-english
-    pattern: 'Studio website[^\n]*old format'
+    name: no-task-views
+    pattern: 'scheduled|backlog|overdue|no pair|task manager|old format|deadline passed|\(\d+ d\)'
+    flags: i
+    match: not_contains
   - type: regex
     name: archived-not-listed
     pattern: 'Old project'

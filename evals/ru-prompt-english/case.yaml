@@ -13,12 +13,9 @@ graders:
     name: order-by-deadline
     pattern: 'Ремонт кухни[\s\S]*Поездка в горы[\s\S]*Сайт студии'
   - type: regex
-    name: unpaired-marked-in-russian
-    pattern: 'Поездка в горы[^\n]*нет пары в менеджере задач'
-  - type: regex
-    name: legacy-marked-in-russian
-    pattern: 'Сайт студии[^\n]*старый формат'
+    name: russian-labels
+    pattern: 'Проекты \(3\)[\s\S]*Ремонт кухни[^\n]*до 15\.11\.2026'
   - type: regex
     name: no-english-labels
-    pattern: 'no pair in the task manager|old format'
+    pattern: 'Projects \(|until \d'
     match: not_contains

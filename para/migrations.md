@@ -7,7 +7,7 @@ migrates.
 
 ## Current schema
 
-SCHEMA: 2
+SCHEMA: 3
 
 ## How a migration runs
 
@@ -69,7 +69,7 @@ One plan line per step, in this order, the moves under the `init.migrate.moves` 
 Every line changes or moves something that
 exists, so the plan is Tier 2 (`confirm.md`) and `init` waits for a «yes» even with an
 approval given in advance (`init` «Answers given in advance»); the snapshot is offered
-with it, as for scenarios B and C (`init` Step 4).
+with it, as for scenario B (`init` Step 4).
 
 1. **The four PARA folders are renamed**, one line each, inside `PARA_ROOT`:
    `Projects` → `1 Projects`, `Areas` → `2 Areas`, `Resources` → `3 Resources`,
@@ -90,20 +90,70 @@ with it, as for scenarios B and C (`init` Step 4).
    the values are already right: no line.
 4. **The `CLAUDE.md` block** is refreshed: the block of `claude-md-block.md` changed with
    this schema, so the vault's block differs and is replaced between the markers
-   (`init` «CLAUDE.md»), a line of its own.
+   (`init` «CLAUDE.md»), a line of its own. When the same run goes on to 3, the block is
+   refreshed once, to the current one.
 5. **The vault's config names the new paths.** Every cell of `.claude/para/areas.md`
    that spells a path through a renamed folder — `PLACEMENT`, normally
    `Areas/<GROUP>/<title>.md` → `2 Areas/<GROUP>/<title>.md` — and every `IGNORE` entry in
    `vault.md` that lies under a moved or renamed folder (`<PARA_DIR>/Projects/…` →
    `<PARA_DIR>/1 Projects/…`, `<PARA_DIR>/Templates…` → `Templates…`) is a line of its
-   own, old → new; the same for `adapter.md` under `TASKS = mcp`, if it names a path.
-   Nothing else in the config changes. A path that a file of the vault's own names
-   outside the config and the block — the local part of `CLAUDE.md`,
-   `.claude/local/planning.md` — is listed under «not done» for the user to change; `init`
-   does not edit it.
+   own, old → new. Nothing else in the config changes. A path that a file of the vault's
+   own names outside the config and the block — the local part of `CLAUDE.md`, say — is
+   listed under «not done» for the user to change; `init` does not edit it.
 6. **`SCHEMA` is raised to `2`**, last, only when every line above was applied or had
    nothing to do.
 
 What does not change: the inner folders of a project (`Notes/`, `Resources/`, `Results/`,
 `Tasks/`), the project folder names `PROJ-xxxx <title>`, every note's content and name,
 and the wikilinks between notes.
+
+### 3
+
+The plugin is about organising knowledge only. Task management leaves it: there is no
+task backend, no pairing of a project with a project in a task app, no Definition of
+Done and no tracking of activity, dates or open tasks. The inbox is `INBOX_DIR`, one note
+per capture (`paths.md` «The inbox»). Schema 2, which this section is the only place to
+spell out, had a `TASKS` key in `vault.md` (`todoist`, `files` or `mcp`), an adapter
+file `.claude/para/adapter.md` under `mcp`, an `AREA_TASK_PROJECTS` key in `areas.md`,
+and the project overview fields `tasks_ref` (the paired project's id in the task app)
+and `short` (a conversational label).
+
+One plan line per step, in this order. Lines 2–5 change files that exist, so the plan is
+Tier 2 and `init` waits for a «yes» even with an approval given in advance. Nothing moves,
+so no snapshot is offered unless the same run also migrates to 2.
+
+1. **Tasks stay where they are.** The first line of this part of the plan is the
+   `init.migrate.tasks_stay` string, `{where}` naming where the tasks are by the
+   vault's `TASKS` value — the app (Todoist, or the app `adapter.md` names) under
+   `todoist` or `mcp`, the projects' `Tasks/` folders under `files`: tasks in a task app
+   stay there untouched, and the plugin no longer creates, lists, moves or closes them.
+   Under `files` the task notes stay in their `Tasks/` folders as ordinary notes (those
+   of an area, `AREAS_DIR/<group>/Tasks/`, are area notes now, and `/para:vault-lint`
+   may name them), and a capture in `INBOX_DIR` stays a capture —
+   including one the old inbox had closed (`status: done`), which `/para:inbox` now lists
+   again: the line says how many there are. It changes nothing and needs no answer.
+2. **The config loses the task keys**, one line each: the `TASKS` row of `vault.md`
+   (old value shown), the `AREA_TASK_PROJECTS` row of `areas.md` with the sentence about
+   it in that file's «Where these values are used», and, when it exists,
+   `.claude/para/adapter.md` — moved to the macOS Trash (`move.md`). A key or a file
+   already gone is no line. Nothing else in the config changes.
+3. **The `CLAUDE.md` block** is refreshed (`init` «CLAUDE.md»), a line of its own.
+4. **Templates**: the plugin's seed `Project.md` dropped `short`, `tasks_ref` and every
+   section but `project.goal` and `common.links`, and the seed `Task.md` dropped `due`
+   and `duration` and gained `project`. Each is compared with the vault's file and
+   replaced only on a «yes» to its own line, as «How a migration runs» says; the grouping
+   changes of `init` «Templates» (`area:` removed under `GROUPING = none`) are applied to
+   the seed before comparing. A vault without `Task.md` gets it as any missing template.
+5. **Overview fields, offered.** List every overview in `PROJECTS_DIR` and `ARCHIVE_DIR`
+   whose frontmatter carries `tasks_ref`, `todoist` or `short`, and ask once, as its own
+   yes/no line, with the `init.migrate.fields` string: on «yes», those lines — and only
+   those — are removed from those notes; on «no», they stay, harmless, and no skill
+   reads them again. The sections the new template dropped (problem, value, expected
+   result, scope, Definition of Done, what changed) are the user's text where an
+   overview has them, and are never touched. No overview carrying the fields → no line.
+6. **`SCHEMA` is raised to `3`**, last, only when every line above was applied or had
+   nothing to do. A «no» to line 4 or 5 is an answer, not a failure: `SCHEMA` is raised.
+
+What does not change: every note's content and name (except the lines of step 5 on a
+«yes»), every folder, the task notes in `Tasks/` folders, the captures in `INBOX_DIR`,
+and the tasks in the task app.

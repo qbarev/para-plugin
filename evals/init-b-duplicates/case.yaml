@@ -5,7 +5,7 @@ description: Review focus 3. The adopted vault has «Идеи.md» in two folder
 context:
   scaffold_script: scaffold.sh
 execution:
-  prompt: "/para:init Answers in advance: language en; PARA_DIR: the default; tasks: files; Areas are not grouped (GROUPING none). Sorting: the folder «Переезд в новую квартиру» is a project; the folders «Работа» and «Здоровье» are areas; the root notes «Покупки.md» and «Мысли о продуктивности.md»: leave as is. Snapshot: no. The plan is approved in advance: show it, then apply it without waiting."
+  prompt: "/para:init Answers in advance: language en; PARA_DIR: the default; Areas are not grouped (GROUPING none). Sorting: the folder «Переезд в новую квартиру» is a project; the folders «Работа» and «Здоровье» are areas; the root notes «Покупки.md» and «Мысли о продуктивности.md»: leave as is. Snapshot: no. The plan is approved in advance: show it, then apply it without waiting."
   max_turns: 80
   timeout_seconds: 900
   allowed_tools: [Read, Glob, Grep, Bash, Write, Edit]
