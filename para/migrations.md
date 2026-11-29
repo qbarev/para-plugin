@@ -7,7 +7,7 @@ migrates.
 
 ## Current schema
 
-SCHEMA: 3
+SCHEMA: 4
 
 ## How a migration runs
 
@@ -157,3 +157,39 @@ so no snapshot is offered unless the same run also migrates to 2.
 What does not change: every note's content and name (except the lines of step 5 on a
 «yes»), every folder, the task notes in `Tasks/` folders, the captures in `INBOX_DIR`,
 and the tasks in the task app.
+
+### 4
+
+Projects become steerable: a project folder gains `Research/` (one research note),
+`Plan/` (one note per plan version), `Tasks/` (one note per task, paired with a Todoist
+task) and `Journal/` (one note per check-in), beside `Notes/`, `Resources/` and
+`Results/` (`paths.md` «Map»). The overview gains the `plan` field and the
+`project.context` and `project.expected_result` sections; the task note gains
+`milestone`, `due`, `estimate`, `time_type` and `todoist`. Schema 3, which this section
+is the only place to spell out, had projects with `Notes/`, `Resources/`, `Results/` and
+an optional `Tasks/`, an overview with `project.goal` and `common.links` only, and a task
+note with `status: open | done` and no dates.
+
+One plan line per step, in this order. Lines 1 and 3 change files that exist, so the plan
+is Tier 2 and `init` waits for a «yes». Nothing moves, so no snapshot is offered unless
+the same run also migrates to 2.
+
+1. **Active projects get their subfolders.** The `init.migrate.project_layout` string,
+   then one line per project in `PROJECTS_DIR` naming the subfolders it lacks. Only empty
+   folders are made: no research, plan or journal note is written, and no existing note
+   moves — a folder of the user's own already named `Research/` or `Plan/` stays as it
+   is and is said in the report. Archived projects are not touched.
+2. **New templates**: `Research.md`, `Plan.md` and `Journal.md` are missing in the
+   vault's `TEMPLATES_DIR` and are copied as any missing template.
+3. **Changed templates**: the seed `Project.md` gained `plan` and the `project.context`
+   and `project.expected_result` sections; the seed `Task.md` gained `milestone`, `due`,
+   `estimate`, `time_type`, `todoist` and its body sections. Each is compared with the
+   vault's file and replaced only on a «yes» to its own line, as «How a migration runs»
+   says.
+4. **The `CLAUDE.md` block** is refreshed (`init` «CLAUDE.md»), a line of its own.
+5. **`SCHEMA` is raised to `4`**, last, only when every line above was applied or had
+   nothing to do. A «no» to a line of 3 is an answer, not a failure: `SCHEMA` is raised.
+
+What does not change: every note's content and name — overviews keep their sections and
+are never rewritten to the new template; task notes keep their fields (`status: open`
+and `done` stay valid values); the config.

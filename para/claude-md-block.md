@@ -11,7 +11,7 @@ touched. `init` owns how the block is inserted and compared.
 <!-- para:begin -->
 ## PARA vault
 
-This folder is an Obsidian vault that organises knowledge by Tiago Forte's PARA method,
+This folder is an Obsidian vault organised by Tiago Forte's PARA method,
 run by the `para` Claude Code plugin: `/para:inbox`, `/para:projects`, `/para:areas`,
 `/para:resources`, `/para:archive`, `/para:remove`, `/para:vault-lint`; `/para:init`
 sets the vault up and migrates it.
@@ -21,6 +21,9 @@ sets the vault up and migrates it.
   `PARA_ROOT` is `REPO_ROOT/<PARA_DIR>`, or `REPO_ROOT` itself when `PARA_DIR` is `.`;
   it holds the four PARA folders `1 Projects/`, `2 Areas/`, `3 Resources/` and
   `4 Archive/`. Notes go under `PARA_ROOT` or into `Inbox/`, nowhere else.
+- **Projects.** A project folder holds its overview (context, goal, expected result) and
+  `Research/`, `Plan/` (one note per plan version), `Tasks/` (paired with Todoist),
+  `Journal/` (check-ins against the plan), `Notes/`, `Resources/`, `Results/`.
 - **Inbox.** `Inbox/` holds captures, one note each, until `/para:inbox process` moves
   each into a project, an area, a resource or the archive.
 - **Config** lives in `.claude/para/`: `vault.md` (the roots, `LANG`, `SCHEMA`,

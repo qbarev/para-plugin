@@ -509,8 +509,8 @@ A folder becomes a project only on the user's «yes» for that folder. Then:
 
 - the id is issued per `project-id.md`, one per project in plan order;
 - the title is the folder's name, cleaned as `note-format.md` «Title and filename» says;
-- the new folder is `PROJECTS_DIR/PROJ-xxxx <title>/` with `Notes/`, `Resources/`, `Results/`
-  (`paths.md` «Map»). Every entry of the old folder moves into `Notes/` as it is —
+- the new folder is `PROJECTS_DIR/PROJ-xxxx <title>/` with the seven subfolders of
+  `paths.md` «Map», empty except `Notes/`. Every entry of the old folder moves into `Notes/` as it is —
   subfolders and attachments too — except a held duplicate. The emptied old folder is
   removed with `rmdir`, which refuses one that is not empty; never `rm -r`;
 - the overview `PROJ-xxxx <title>.md` is written from the vault's

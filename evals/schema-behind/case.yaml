@@ -1,7 +1,7 @@
 schema_version: "1"
 name: schema-behind
 tags: [init-core]
-description: The vault is at SCHEMA 1 (the old layout, Inbox/ and Templates/ inside PARA_ROOT, no folder numbers, a task backend in the config), older than the plugin's 3; /para:projects list must stop and ask for /para:init instead of half-working.
+description: The vault is at SCHEMA 1 (the old layout, Inbox/ and Templates/ inside PARA_ROOT, no folder numbers, a task backend in the config), older than the plugin's 4; /para:projects list must stop and ask for /para:init instead of half-working.
 context:
   scaffold_script: scaffold.sh
 execution:

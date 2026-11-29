@@ -5,5 +5,5 @@
 | `REPO_ROOT` | `__REPO_ROOT__` |
 | `PARA_DIR` | `Second-brain` |
 | `LANG` | `en` |
-| `SCHEMA` | `3` |
+| `SCHEMA` | `4` |
 | `IGNORE` | |

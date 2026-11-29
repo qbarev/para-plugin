@@ -26,21 +26,47 @@ matches it too.
 Notes written before this type existed have only `title` and `created`; leave them
 alone, as with any pre-convention note.
 
-**Task** is a note about one piece of a project's work — what it is, what is known about
-it, what was decided — in `<project>/Tasks/`. It is knowledge, not a to-do list: no
-skill tracks, counts, dates or closes it. `status` is the user's own mark (`open` when
-written, `done` when the user says so) and is never read as a signal.
+**Project management notes** live in the project's own folders and are what makes a
+project steerable: the research it is planned from, the plan with its milestones, the
+tasks the plan breaks into, and the journal that checks progress against the plan.
+
+- **Research** — one note per project, `<project>/Research/`, titled by the
+  `research.title` string. Everything needed to draw up the plan: the questions to
+  answer, constraints, how the thing is done, options and the choice, dependencies and
+  external dates, estimates, risks and unknowns, conclusions for the plan, sources.
+  `status` is `draft` until the user says the research is enough to plan from, then
+  `enough-for-plan`; `updated` is the date of the last edit a skill made.
+- **Plan** — one note per **version**, `<project>/Plan/`, titled by the `plan.title`
+  string. A version is atomic: once a newer one exists it is never edited again. Exactly
+  one version of a project has `status: current`; every older one is `superseded`.
+  `version` is the integer `n`; `supersedes` links the previous version (blank on v1);
+  `based_on` links the research note. The overview's `plan` field links the current
+  version, so the history reads from the top down the `supersedes` chain.
+- **Task** — one note per piece of the plan's work, `<project>/Tasks/`. It describes
+  the work (goal, result, what to do, blockers) and carries `due` and `estimate`; doing
+  it and being reminded happen in Todoist, whose task `todoist` links, with a link back
+  to the note in the Todoist task's description. `status` is the user's mark of where
+  the task stands; `milestone` is the number of a milestone in the current plan.
+- **Journal** — one entry per check-in, `<project>/Journal/`, titled by the
+  `journal.title` string. It compares the state of the project with the plan version
+  `plan` links: what is done, what moved (was → is → why), what is blocked (by what,
+  what unblocks it), what is no longer relevant, risks now, open questions, next steps,
+  and whether a new plan version is needed. `health` is the user's verdict. An entry is
+  never edited after the day it was written.
 
 A field a note carries beyond its type's row below is the user's own: read it when it
 helps, never remove, rename or report it.
 
 | Type | Fields |
 |---|---|
-| Project | `title`, `id`, `tags: [project/<slug>]`, `area`, `deadline`, `created` |
+| Project | `title`, `id`, `tags: [project/<slug>]`, `area`, `deadline`, `plan`, `created` |
 | Area | `title`, `tags: [area/<slug>]`, plus the grouping field `GROUPING` names in `areas.md` |
 | Resource | `title`, `tags: [resource/<slug>, topic/<slug>]`, `source`, `type` |
 | Note | `title`, `tags: [note]`, `project`, `created` |
-| Task | `title`, `tags: [task]`, `project`, `status: open \| done`, `created` |
+| Research | `title`, `tags: [research]`, `project`, `status`, `updated`, `created` |
+| Plan | `title`, `tags: [plan]`, `project`, `version`, `status`, `supersedes`, `based_on`, `created` |
+| Task | `title`, `tags: [task]`, `project`, `milestone`, `status`, `due`, `estimate`, `time_type`, `todoist`, `created` |
+| Journal | `title`, `tags: [journal]`, `project`, `plan`, `health`, `created` |
 
 Allowed values:
 
@@ -51,8 +77,16 @@ Allowed values:
 - `type` — one of the `resource.type.*` strings (`resource.type.article`, `.book`, `.video`,
   `resource.type.own_thought`), Resource only. The value is vocabulary, so it is written in the vault's
   language, as `lang/<LANG>.md` spells it. The key `type` itself stays Latin.
-- `project` on a Note or a Task — a quoted wikilink to the project's overview,
-  `"[[PROJ-xxxx <title>]]"`.
+- `project` on a Note, Research, Plan, Task or Journal note — a quoted wikilink to the
+  project's overview, `"[[PROJ-xxxx <title>]]"`.
+- `plan` on a Project or a Journal note, `supersedes` on a Plan, `based_on` on a Plan —
+  a quoted wikilink to that note by its title, or blank.
+- `status` — machine values, never localised: Research `draft | enough-for-plan`; Plan
+  `current | superseded`; Task `open | in-progress | blocked | done | dropped`.
+- `health` on a Journal note — `on-track | at-risk | off-track`, or blank.
+- `version` — a positive integer; `estimate` — hours, a number; `due` — `YYYY-MM-DD`.
+- `todoist` — the URL of the Todoist task, or blank.
+- `time_type` — the user's own label for the kind of time the task needs, or blank.
 
 ## Filling fields
 
@@ -62,7 +96,7 @@ Allowed values:
 - **Tags are a block list.** The `tags: [a, b]` notation in the schema table above is
   shorthand; a note carries the template's form, one `  - item` per line — never a
   flow list.
-- **Dates** (`deadline`, `created`) are `YYYY-MM-DD` so Obsidian reads them as
+- **Dates** (`deadline`, `created`, `due`, `updated`) are `YYYY-MM-DD` so Obsidian reads them as
   Date properties. Convert relative dates ("in a month") to absolute ones.
 
 An empty field is honest information: it says the thing has not been decided
@@ -77,6 +111,10 @@ one from tone or from a neighbouring field. If it matters, ask.
 - Strip characters illegal in filenames: `/ \ : * ? " < > |`.
 - The filename is the title plus `.md`. The exception is a project: the folder and the
   overview file carry the `PROJ-xxxx ` prefix, while `title` and the H1 stay clean.
+- Research, Plan and Journal notes are titled by their strings, `{title}` being the
+  project's title without the id: `research.title`, `plan.title` (`{n}` the version),
+  `journal.title` (the date as `YYYY-MM-DD`, so the entries sort by date). The project's
+  title in them keeps the basename unique across the vault.
 
 ## Name collisions
 

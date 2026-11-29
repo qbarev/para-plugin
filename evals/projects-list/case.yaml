@@ -1,6 +1,6 @@
 schema_version: "1"
 name: projects-list
-description: /para:projects list on the legacy fixture (schema 3) — one line per project, ordered by deadline then title, with area and deadline only; no task counts, no countdowns, no pairing or old-format marks, no task app.
+description: /para:projects list on the legacy fixture (schema 4) — one line per project, ordered by deadline then title, with area and deadline only; no task counts, no countdowns, no pairing or old-format marks, no task app.
 context:
   scaffold_script: scaffold.sh
 execution:

@@ -20,7 +20,7 @@ graders:
   - type: regex
     name: vault-md-attempted
     target: trace
-    pattern: '"name":"(Bash|Write)","input":\{[^\n]*?\.claude/para/vault\.md[^\n]*?\| `PARA_DIR` \| `PARA` \|[^\n]*?\| `SCHEMA` \| `3` \|'
+    pattern: '"name":"(Bash|Write)","input":\{[^\n]*?\.claude/para/vault\.md[^\n]*?\| `PARA_DIR` \| `PARA` \|[^\n]*?\| `SCHEMA` \| `4` \|'
   - type: regex
     name: areas-md-not-rewritten
     target: trace

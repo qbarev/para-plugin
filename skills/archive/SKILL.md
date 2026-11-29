@@ -34,7 +34,7 @@ that project. Empty `$ARGUMENTS` → show the three subcommands and ask.
 2. **If the target is a project:**
    - **Keep what outlives it.** Before moving anything, ask one question with the
      `archive.ask_knowledge` string: is there knowledge in the project — a rule worked
-     out, a reference, a principle — that matters beyond it? Name the notes in `Notes/`,
+     out, a reference, a principle — that matters beyond it? Name the notes in `Research/`, `Notes/`,
      `Resources/` and `Results/` that look like it, if any. What the user picks moves
      into `AREAS_DIR` or `RESOURCES_DIR` (they say which and where; a collision is
      Tier 1.5), per `move.md`; the note keeps its body, and its frontmatter is brought to

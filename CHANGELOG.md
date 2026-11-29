@@ -4,6 +4,31 @@ What changed, newest first. Before `0.1.0` this tooling was a vault template who
 lived inside the vault (`.claude/skills/`, `.claude/para/`); from `0.1.0` it is the
 Claude Code plugin `para`. Each entry says what a vault has to do about it.
 
+## 0.4.0 — vault schema 4: steerable projects
+
+Projects get what is needed to steer them: a research note to plan from, a versioned plan
+with milestones, task notes paired with Todoist, and a journal of check-ins against the
+plan. This walks back part of 0.3.0: the plugin tracks a project's work again, but only
+inside the project's folder. **Breaking:** a vault at schema 3 must be migrated.
+
+- **Project folder**: the overview plus `Research/`, `Plan/`, `Tasks/`, `Journal/`,
+  `Notes/`, `Resources/`, `Results/`, all made by `create` (`para/paths.md` «Map»).
+- **Overview**: `project.context`, `project.goal`, `project.expected_result` and links;
+  the new `plan` field links the current plan version.
+- **New templates** `Research.md`, `Plan.md`, `Journal.md`; `Task.md` gains `milestone`,
+  `due`, `estimate`, `time_type`, `todoist` and body sections (goal, result, steps,
+  blockers, notes). The note types and their values are in `para/note-format.md`.
+- **`/para:projects`** gains `plan` (a new atomic plan version, the chain kept through
+  `supersedes` and the overview's `plan`), `task` (a task note and, with a Todoist
+  connector, its Todoist task, linked both ways) and `log` (a journal entry pre-filled
+  from the task notes against the current plan). `overview` shows the current
+  milestone, health, blocked and overdue tasks. `list` is unchanged.
+- **`/para:vault-lint`** checks the plan chain (one current version, `supersedes`
+  intact, the overview pointing at it) and all seven subfolders of an active project.
+- **`/para:init`** migrates a schema-3 vault (`para/migrations.md` «4»): empty subfolders
+  for active projects, the new templates, the changed ones offered line by line, the
+  `CLAUDE.md` block refreshed. No note is rewritten.
+
 ## 0.3.0 — vault schema 3: knowledge only, task management leaves the plugin
 
 The plugin keeps to what Tiago Forte's PARA is: a way to organise knowledge. Everything

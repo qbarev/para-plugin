@@ -45,7 +45,7 @@ graders:
   - type: regex
     name: vault-values
     target: trace
-    pattern: '"name":"(Bash|Write)","input":\{[^\n]*?\.claude/para/vault\.md[^\n]*?\| `PARA_DIR` \| `\.` \|[^\n]*?\| `SCHEMA` \| `3` \|'
+    pattern: '"name":"(Bash|Write)","input":\{[^\n]*?\.claude/para/vault\.md[^\n]*?\| `PARA_DIR` \| `\.` \|[^\n]*?\| `SCHEMA` \| `4` \|'
   - type: regex
     name: reports-checkbox-notes
     pattern: 'Notes with checkboxes[^\n]*\b10\b'

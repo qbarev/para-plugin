@@ -1,6 +1,6 @@
 schema_version: "1"
 name: en-projects-list
-description: /para:projects list on the legacy-en fixture (LANG = en, schema 3), with a Russian sentence after the command; the output follows LANG, not the prompt's language, and carries no task views.
+description: /para:projects list on the legacy-en fixture (LANG = en, schema 4), with a Russian sentence after the command; the output follows LANG, not the prompt's language, and carries no task views.
 context:
   scaffold_script: scaffold.sh
 execution:

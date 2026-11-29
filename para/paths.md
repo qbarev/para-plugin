@@ -94,7 +94,7 @@ names — comes from the plugin's `lang/<LANG>.md`, found as
 - `vault.md` missing means `LANG` is unknown: the stop message above is said in English.
   A `LANG` whose `lang/<LANG>.md` or `templates/<LANG>/` is missing: stop and say so.
 - Frontmatter keys stay Latin and identical in every language. Machine values (such as
-  a task note's `status: open | done`) are not localised; vocabulary values (such as a
+  a task note's `status`) are not localised; vocabulary values (such as a
   resource's `type`) are keys in `lang/<LANG>.md`.
 
 ### How `vault.md` is found
@@ -146,13 +146,22 @@ template has it as a destination, and nothing is restored into it from the archi
 
 The folder names are fixed: `/para:init` creates them, `/para:vault-lint` checks them, and
 an older set of names appears only where a vault is migrated from it (`migrations.md`). The folders inside a
-project (`Notes/`, `Resources/`, `Results/`, `Tasks/`) carry no number.
+project carry no number.
 
 Project folder: `PROJECTS_DIR/PROJ-xxxx <title>/`, containing the overview note
-`PROJ-xxxx <title>.md` plus `Notes/`, `Resources/`, `Results/`, and `Tasks/` once the
-first task note is written there. A task note is a knowledge note about one piece of the
-project's work (`note-format.md`); nothing tracks it, and `Tasks/` is an ordinary
-project subfolder.
+`PROJ-xxxx <title>.md` and seven subfolders, all made when the project is created:
+
+| Subfolder | Holds |
+|---|---|
+| `Research/` | the one research note the plan is drawn up from |
+| `Plan/` | the plan, one note per version |
+| `Tasks/` | one note per task of the plan |
+| `Journal/` | one note per check-in against the plan |
+| `Notes/` | working notes along the way |
+| `Resources/` | source material: files, scans, screenshots |
+| `Results/` | what the project produced |
+
+What each of these notes is and carries: `note-format.md` «Frontmatter schema».
 
 Templates by destination — see `note-format.md` for how to apply them:
 
@@ -162,7 +171,10 @@ Templates by destination — see `note-format.md` for how to apply them:
 | `AREAS_DIR` | `TEMPLATES_DIR/Area.md` |
 | `RESOURCES_DIR` | `TEMPLATES_DIR/Resource.md` |
 | `<project>/Notes/`, `<project>/Results/` | `TEMPLATES_DIR/Note.md` |
+| `<project>/Research/` | `TEMPLATES_DIR/Research.md` |
+| `<project>/Plan/` | `TEMPLATES_DIR/Plan.md` |
 | `<project>/Tasks/` | `TEMPLATES_DIR/Task.md` |
+| `<project>/Journal/` | `TEMPLATES_DIR/Journal.md` |
 
 Service files (dotfiles — Obsidian ignores them, they are not notes):
 
