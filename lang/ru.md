@@ -51,6 +51,13 @@ journal.risks: Риски сейчас
 journal.questions: Открытые вопросы
 journal.next: Следующие шаги
 journal.replan: Нужна новая версия плана?
+retro.outcome: Ожидаемый результат и итог
+retro.plan_vs_actual: План против факта
+retro.worked: Что сработало
+retro.did_not_work: Что не сработало
+retro.causes: Причины
+retro.lessons: Уроки
+retro.actions: Действия
 
 ## Values
 
@@ -72,6 +79,7 @@ research.title: Ресерч — {title}
 plan.title: План v{n} — {title}
 journal.title: {yyyy}-{mm}-{dd} — {title}
 plan.first_version: Первая версия.
+retro.title: Ретро — {title}
 
 ## Inbox
 
@@ -91,6 +99,7 @@ archive.list.projects: **Проекты в архиве ({n})**
 archive.list.notes: **Заметки в архиве ({n})**
 archive.list.deadline: дедлайн {date}
 archive.ask_knowledge: Есть ли в проекте знания, которые нужны и после него, — правило, справка, вывод? Их можно перенести в Области или Ресурсы, прежде чем проект уйдёт в архив.
+archive.offer_retro: У проекта нет итогового ретро. Провести его перед архивом — `/para:projects retro`? (да / нет — архив не ждёт)
 
 ## Projects
 
@@ -108,6 +117,7 @@ overview.last_log: Последняя запись журнала
 overview.blocked: Заблокировано
 overview.overdue: Просрочено
 overview.no_plan: Плана ещё нет — `/para:projects plan`, когда ресерча хватит.
+overview.retro: Ретро
 
 ## Areas
 

@@ -1,6 +1,6 @@
 {
   "name": "para",
-  "version": "0.4.0",
-  "description": "Skills for an Obsidian vault organised by the PARA method: inbox, steerable projects (research, plan, tasks, journal), areas, resources, archive, lint.",
+  "version": "0.5.0",
+  "description": "Skills for an Obsidian vault organised by the PARA method: inbox, steerable projects (research, plan, tasks, journal, retro), areas, resources, archive, lint.",
   "author": { "name": "qbarev" }
 }

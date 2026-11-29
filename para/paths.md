@@ -149,7 +149,8 @@ an older set of names appears only where a vault is migrated from it (`migration
 project carry no number.
 
 Project folder: `PROJECTS_DIR/PROJ-xxxx <title>/`, containing the overview note
-`PROJ-xxxx <title>.md` and seven subfolders, all made when the project is created:
+`PROJ-xxxx <title>.md` and seven subfolders, all made when the project is created, plus
+`Retro/` at the end:
 
 | Subfolder | Holds |
 |---|---|
@@ -160,6 +161,7 @@ Project folder: `PROJECTS_DIR/PROJ-xxxx <title>/`, containing the overview note
 | `Notes/` | working notes along the way |
 | `Resources/` | sources: one note per source, and files, scans, screenshots |
 | `Results/` | what the project produced |
+| `Retro/` | the closing retro, one note — made by `/para:projects retro`, absent until then |
 
 What each of these notes is and carries: `note-format.md` «Frontmatter schema».
 
@@ -176,6 +178,7 @@ Templates by destination — see `note-format.md` for how to apply them:
 | `<project>/Plan/` | `TEMPLATES_DIR/Plan.md` |
 | `<project>/Tasks/` | `TEMPLATES_DIR/Task.md` |
 | `<project>/Journal/` | `TEMPLATES_DIR/Journal.md` |
+| `<project>/Retro/` | `TEMPLATES_DIR/Retro.md` |
 
 Service files (dotfiles — Obsidian ignores them, they are not notes):
 

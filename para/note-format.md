@@ -66,6 +66,14 @@ tasks the plan breaks into, and the journal that checks progress against the pla
   what unblocks it), what is no longer relevant, risks now, open questions, next steps,
   and whether a new plan version is needed. `health` is the user's verdict. An entry is
   never edited after the day it was written.
+- **Retro** — one note per project, at its end, `<project>/Retro/`, titled by the
+  `retro.title` string. It looks back at the whole project: the outcome against the
+  expected result; plan versus actual — each milestone's date in v1, in the last version
+  and in fact, estimates against what the tasks took where that is known, how many plan
+  versions there were and why each came; what worked, what did not, the causes, the
+  lessons; and the actions — what changes in how the user works, and what knowledge
+  moves into an area or a resource (linked). `plan` links the last plan version;
+  `outcome` is the user's verdict.
 
 A field a note carries beyond its type's row below is the user's own: read it when it
 helps, never remove, rename or report it.
@@ -80,6 +88,7 @@ helps, never remove, rename or report it.
 | Plan | `title`, `tags: [plan]`, `project`, `version`, `status`, `supersedes`, `based_on`, `created` |
 | Task | `title`, `tags: [task]`, `project`, `milestone`, `status`, `due`, `estimate`, `time_type`, `created` |
 | Journal | `title`, `tags: [journal]`, `project`, `plan`, `health`, `created` |
+| Retro | `title`, `tags: [retro]`, `project`, `plan`, `outcome`, `created` |
 
 Allowed values:
 
@@ -90,13 +99,14 @@ Allowed values:
 - `type` — one of the `resource.type.*` strings (`resource.type.article`, `.book`, `.video`,
   `resource.type.own_thought`), Resource only. The value is vocabulary, so it is written in the vault's
   language, as `lang/<LANG>.md` spells it. The key `type` itself stays Latin.
-- `project` on a Note, Research, Plan, Task or Journal note — a quoted wikilink to the
+- `project` on a Note, Research, Plan, Task, Journal or Retro note — a quoted wikilink to the
   project's overview, `"[[PROJ-xxxx <title>]]"`.
-- `plan` on a Project or a Journal note, `supersedes` on a Plan, `based_on` on a Plan —
+- `plan` on a Project, a Journal or a Retro note, `supersedes` on a Plan, `based_on` on a Plan —
   a quoted wikilink to that note by its title, or blank.
 - `status` — machine values, never localised: Research `draft | enough-for-plan`; Plan
   `current | superseded`; Task `open | in-progress | blocked | done | dropped`.
 - `health` on a Journal note — `on-track | at-risk | off-track`, or blank.
+- `outcome` on a Retro note — `achieved | partly | not-achieved | dropped`, or blank.
 - `version` — a positive integer; `estimate` — hours, a number; `due` — `YYYY-MM-DD`.
 - `time_type` — the user's own label for the kind of time the task needs, or blank.
 
@@ -128,8 +138,8 @@ one from tone or from a neighbouring field. If it matters, ask.
   titled `<title> — <project title>` without asking; the project's title makes it
   unique. If that name is taken too (the same task twice in one project), ask as
   «Name collisions» says. Any other collision is asked about, as «Name collisions» says.
-- Research, Plan and Journal notes are titled by their strings, `{title}` being the
-  project's title without the id: `research.title`, `plan.title` (`{n}` the version),
+- Research, Plan, Journal and Retro notes are titled by their strings, `{title}` being
+  the project's title without the id: `research.title`, `retro.title`, `plan.title` (`{n}` the version),
   `journal.title` (the date as `YYYY-MM-DD`, so the entries sort by date). The project's
   title in them keeps the basename unique across the vault.
 

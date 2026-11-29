@@ -51,6 +51,13 @@ journal.risks: Risks now
 journal.questions: Open questions
 journal.next: Next steps
 journal.replan: New plan version needed?
+retro.outcome: Expected result and outcome
+retro.plan_vs_actual: Plan versus actual
+retro.worked: What worked
+retro.did_not_work: What did not work
+retro.causes: Causes
+retro.lessons: Lessons
+retro.actions: Actions
 
 ## Values
 
@@ -72,6 +79,7 @@ research.title: Research — {title}
 plan.title: Plan v{n} — {title}
 journal.title: {yyyy}-{mm}-{dd} — {title}
 plan.first_version: First version.
+retro.title: Retro — {title}
 
 ## Inbox
 
@@ -91,6 +99,7 @@ archive.list.projects: **Archived projects ({n})**
 archive.list.notes: **Archived notes ({n})**
 archive.list.deadline: deadline {date}
 archive.ask_knowledge: Is there knowledge in this project worth keeping beyond it — a rule, a reference, a conclusion? It can move to Areas or Resources before the project goes to the archive.
+archive.offer_retro: The project has no closing retro. Hold it before archiving — `/para:projects retro`? (yes / no — the archive does not wait)
 
 ## Projects
 
@@ -108,6 +117,7 @@ overview.last_log: Last journal entry
 overview.blocked: Blocked
 overview.overdue: Overdue
 overview.no_plan: No plan yet — `/para:projects plan` once the research is enough.
+overview.retro: Retro
 
 ## Areas
 

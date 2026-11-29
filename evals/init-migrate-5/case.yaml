@@ -1,0 +1,32 @@
+schema_version: "1"
+name: init-migrate-5
+tags: [init-core]
+description: /para:init on a vault at schema 4 without a CLAUDE.md (stage-schema4.sh). The migration to 5 only adds files — the Retro template and the CLAUDE.md block — so with the plan approved in advance init applies it, raises SCHEMA to 5 last, and makes no Retro/ folder and changes no note.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: "/para:init The plan is approved in advance: show it, then apply it without waiting. Snapshot: no."
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Bash, Write, Edit]
+runs: 1
+graders:
+  - type: regex
+    name: plan-retro-template
+    pattern: 'Retro\.md'
+  - type: file_exists
+    name: retro-template-copied
+    path: "Templates/Retro.md"
+  - type: regex
+    name: schema-raised-to-5
+    target: trace
+    pattern: 'vault\.md[^\n]*?\| `SCHEMA` \| `5` \||SCHEMA[^\n]{0,40}`?4`?[^\n]{0,20}(→|->)[^\n]{0,20}`?5'
+  - type: file_exists
+    name: no-retro-folder
+    path: "Second-brain/1 Projects/PROJ-0003 Ремонт кухни/Retro"
+    exists: false
+  - type: regex
+    name: overview-untouched
+    target: { source: file, path: "Second-brain/1 Projects/PROJ-0003 Ремонт кухни/PROJ-0003 Ремонт кухни.md" }
+    pattern: '^# Цель$'
+    flags: m

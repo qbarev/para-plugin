@@ -139,7 +139,7 @@ fi
 # Check 10: every lang key a skill, base-layer file or config example names exists.
 # A key is a backticked dotted token under one of the lang namespaces. `*.md` tokens are
 # files; a token ending in `.*` names a group of keys and needs at least one member.
-nsre='(project|common|area|resource|note|research|plan|task|journal|inbox|archive|overview|list|areas|lint|init)'
+nsre='(project|common|area|resource|note|research|plan|task|journal|retro|inbox|archive|overview|list|areas|lint|init)'
 if [ -f lang/en.md ]; then
   while IFS=: read -r f ln tok; do
     tok=${tok//\`/}
@@ -155,7 +155,7 @@ fi
 # Check 11: the seed templates exist for both languages with the same frontmatter keys
 # and the same number of headings, and every section heading a lang key names is in that
 # language's set of templates.
-for t in Project Area Resource Note Research Plan Task Journal; do
+for t in Project Area Resource Note Research Plan Task Journal Retro; do
   for l in "${langs[@]}"; do
     [ -f "templates/$l/$t.md" ] || { report "templates: templates/$l/$t.md does not exist"; continue; }
     [ "$l" = en ] && continue
@@ -175,7 +175,8 @@ for l in "${langs[@]}"; do
            plan.changes plan.milestones plan.tasks plan.assumptions plan.risks plan.total \
            task.goal task.result task.steps task.blockers task.notes \
            journal.summary journal.done journal.moved journal.blocked journal.dropped journal.risks \
-           journal.questions journal.next journal.replan; do
+           journal.questions journal.next journal.replan \
+           retro.outcome retro.plan_vs_actual retro.worked retro.did_not_work retro.causes retro.lessons retro.actions; do
     v=$(sed -nE "s/^${k//./\\.}: //p" "lang/$l.md")
     [ -n "$v" ] || continue
     cat templates/$l/*.md 2>/dev/null | grep -qxF "# $v" || report "templates: no template in templates/$l has the heading '# $v' ($k)"
