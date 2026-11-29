@@ -45,16 +45,18 @@ tasks the plan breaks into, and the journal that checks progress against the pla
   `status` is `draft` until the user says the research is enough to plan from, then
   `enough-for-plan`; `updated` is the date of the last edit a skill made.
 - **Plan** — one note per **version**, `<project>/Plan/`, titled by the `plan.title`
-  string. A version is atomic: once a newer one exists it is never edited again. Exactly
+  string. A version is atomic: once a newer one exists its body is never edited again —
+  only its `status` turns to `superseded`; while it is current, its body changes only
+  to turn a task's name into a wikilink to that task's note. Exactly
   one version of a project has `status: current`; every older one is `superseded`.
   `version` is the integer `n`; `supersedes` links the previous version (blank on v1);
   `based_on` links the research note. The overview's `plan` field links the current
   version, so the history reads from the top down the `supersedes` chain.
 - **Task** — one note per piece of the plan's work, `<project>/Tasks/`. It describes
-  the work (goal, result, what to do, blockers) and carries `due` and `estimate`; doing
-  it and being reminded happen in Todoist, whose task `todoist` links, with a link back
-  to the note in the Todoist task's description. `status` is the user's mark of where
-  the task stands; `milestone` is the number of a milestone in the current plan.
+  the work (goal, result, what to do, blockers) and carries `due` and `estimate`. The
+  note is the task: its `status` and `due` are where the task stands, and nothing
+  outside the vault holds a copy. `milestone` is the number of a milestone in the
+  current plan.
 - **Journal** — one entry per check-in, `<project>/Journal/`, titled by the
   `journal.title` string. It compares the state of the project with the plan version
   `plan` links: what is done, what moved (was → is → why), what is blocked (by what,
@@ -73,7 +75,7 @@ helps, never remove, rename or report it.
 | Note | `title`, `tags: [note]`, `project`, `created` |
 | Research | `title`, `tags: [research]`, `project`, `status`, `updated`, `created` |
 | Plan | `title`, `tags: [plan]`, `project`, `version`, `status`, `supersedes`, `based_on`, `created` |
-| Task | `title`, `tags: [task]`, `project`, `milestone`, `status`, `due`, `estimate`, `time_type`, `todoist`, `created` |
+| Task | `title`, `tags: [task]`, `project`, `milestone`, `status`, `due`, `estimate`, `time_type`, `created` |
 | Journal | `title`, `tags: [journal]`, `project`, `plan`, `health`, `created` |
 
 Allowed values:
@@ -93,7 +95,6 @@ Allowed values:
   `current | superseded`; Task `open | in-progress | blocked | done | dropped`.
 - `health` on a Journal note — `on-track | at-risk | off-track`, or blank.
 - `version` — a positive integer; `estimate` — hours, a number; `due` — `YYYY-MM-DD`.
-- `todoist` — the URL of the Todoist task, or blank.
 - `time_type` — the user's own label for the kind of time the task needs, or blank.
 
 ## Filling fields

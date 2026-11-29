@@ -22,7 +22,7 @@ sets the vault up and migrates it.
   it holds the four PARA folders `1 Projects/`, `2 Areas/`, `3 Resources/` and
   `4 Archive/`. Notes go under `PARA_ROOT` or into `Inbox/`, nowhere else.
 - **Projects.** A project folder holds its overview (context, goal, expected result) and
-  `Research/`, `Plan/` (one note per plan version), `Tasks/` (paired with Todoist),
+  `Research/`, `Plan/` (one note per plan version), `Tasks/` (one note per task),
   `Journal/` (check-ins against the plan), `Notes/`, `Resources/`, `Results/`.
 - **Inbox.** `Inbox/` holds captures, one note each, until `/para:inbox process` moves
   each into a project, an area, a resource or the archive.

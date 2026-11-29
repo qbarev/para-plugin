@@ -108,7 +108,6 @@ overview.last_log: Last journal entry
 overview.blocked: Blocked
 overview.overdue: Overdue
 overview.no_plan: No plan yet — `/para:projects plan` once the research is enough.
-task.no_todoist: Todoist is not connected — the task is a note only, its `todoist` field is blank.
 
 ## Areas
 

@@ -3,7 +3,7 @@
 A Claude Code plugin for an Obsidian vault organised by Tiago Forte's PARA method:
 Projects, Areas, Resources, Archive, with an inbox above them. The vault holds the notes;
 the plugin's skills capture, sort, file, summarise and check them, and keep each project
-steerable — research, a versioned plan with milestones, task notes paired with Todoist,
+steerable — research, a versioned plan with milestones, a note per task,
 and a journal of check-ins against the plan.
 
 | Skill | What it does |
@@ -80,7 +80,7 @@ PROJ-xxxx <title>/
 ├── PROJ-xxxx <title>.md   overview: context, goal, expected result; `plan` links the current plan
 ├── Research/              one note — everything the plan is drawn up from
 ├── Plan/                  one note per plan version; a newer version supersedes the older
-├── Tasks/                 one note per task: goal, result, steps, due, estimate, Todoist link
+├── Tasks/                 one note per task: goal, result, steps, status, due, estimate
 ├── Journal/               one note per check-in: done, moved, blocked, dropped, risks, next
 ├── Notes/                 working notes
 ├── Resources/             source material
@@ -88,7 +88,8 @@ PROJ-xxxx <title>/
 ```
 
 The chain is research → plan → tasks; the journal compares the project with the current
-plan and says when a new plan version is needed. Doing a task happens in Todoist.
+plan and says when a new plan version is needed. The task notes are the tasks: the
+plugin uses no task app.
 
 In the vault, owned by the vault and never overwritten by the plugin:
 

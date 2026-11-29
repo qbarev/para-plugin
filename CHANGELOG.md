@@ -7,7 +7,7 @@ Claude Code plugin `para`. Each entry says what a vault has to do about it.
 ## 0.4.0 — vault schema 4: steerable projects
 
 Projects get what is needed to steer them: a research note to plan from, a versioned plan
-with milestones, task notes paired with Todoist, and a journal of check-ins against the
+with milestones, a note per task, and a journal of check-ins against the
 plan. This walks back part of 0.3.0: the plugin tracks a project's work again, but only
 inside the project's folder. **Breaking:** a vault at schema 3 must be migrated.
 
@@ -20,11 +20,11 @@ inside the project's folder. **Breaking:** a vault at schema 3 must be migrated.
 - **Sources** are notes of their own in the project's `Resources/` (from `Resource.md`),
   linked from the research note.
 - **New templates** `Research.md`, `Plan.md`, `Journal.md`; `Task.md` gains `milestone`,
-  `due`, `estimate`, `time_type`, `todoist` and body sections (goal, result, steps,
+  `due`, `estimate`, `time_type` and body sections (goal, result, steps,
   blockers, notes). The note types and their values are in `para/note-format.md`.
 - **`/para:projects`** gains `plan` (a new atomic plan version, the chain kept through
-  `supersedes` and the overview's `plan`), `task` (a task note and, with a Todoist
-  connector, its Todoist task, linked both ways) and `log` (a journal entry pre-filled
+  `supersedes` and the overview's `plan`), `task` (a task note, linked from the plan; the
+  note is the task — no task app is involved) and `log` (a journal entry pre-filled
   from the task notes against the current plan). `overview` shows the current
   milestone, health, blocked and overdue tasks. `list` is unchanged.
 - **`/para:vault-lint`** checks the plan chain (one current version, `supersedes`

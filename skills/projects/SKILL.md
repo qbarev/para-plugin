@@ -1,6 +1,6 @@
 ---
 name: projects
-description: Work with Projects in the Obsidian PARA vault — list the active projects, create a project folder, draw up or revise its plan, add a task (a note plus a Todoist task), write a journal entry that checks the project against its plan, or summarize where a project stands. Use when the user says "list projects", "show projects", "what am I working on", "create a project", "new project", "make a plan", "revise the plan", "add a task", "log progress", "project check-in", "project overview", "project status", "какие проекты", "список проектов", "покажи проекты", "что у меня в работе", "заведи проект", "новый проект", "составь план", "обнови план", "новая версия плана", "добавь задачу", "заведи задачу", "запиши в журнал", "сверка по проекту", "что сдвинулось", "саммари по проекту", "обзор проекта", "что по проекту", "статус проекта", "где я по проекту".
+description: Work with Projects in the Obsidian PARA vault — list the active projects, create a project folder, draw up or revise its plan, add a task note, write a journal entry that checks the project against its plan, or summarize where a project stands. Use when the user says "list projects", "show projects", "what am I working on", "create a project", "new project", "make a plan", "revise the plan", "add a task", "log progress", "project check-in", "project overview", "project status", "какие проекты", "список проектов", "покажи проекты", "что у меня в работе", "заведи проект", "новый проект", "составь план", "обнови план", "новая версия плана", "добавь задачу", "заведи задачу", "запиши в журнал", "сверка по проекту", "что сдвинулось", "саммари по проекту", "обзор проекта", "что по проекту", "статус проекта", "где я по проекту".
 argument-hint: list | create <description> | plan <project> | task <project> <description> | log <project> | overview <project>
 ---
 
@@ -14,8 +14,8 @@ the plan; `Journal/` the check-ins against the plan; `Notes/`, `Resources/`, `Re
 what is learned, gathered and made along the way. The chain is research → plan →
 tasks, and the journal compares where the project is with the current plan.
 
-Doing a task and being reminded of it happen in Todoist; the vault holds the
-description of the work and the record of how it went.
+A task note is the task: its `status` and `due` are where it stands, and the plugin
+uses no task app.
 
 ## Base layer
 
@@ -28,8 +28,8 @@ Read before acting, each as `../../para/<file>.md` relative to this skill's base
 - `../../para/project-id.md` — for `create`
 - `../../para/thresholds.md` — for `list` and `overview`: project order, output size, overdue
 - `../../para/confirm.md` — writing a new note is Tier 1; changing an existing plan's
-  `status` and the overview's `plan` field as part of `plan` is Tier 1 (a frontmatter
-  field, announced); `list` and `overview` write nothing
+  `status`, the overview's `plan` field, a task's `status` and linking a task from the
+  plan are Tier 1 (announced); `list` and `overview` write nothing
 - `../../para/move.md` — for `create`, before writing a folder that may collide
 
 ## Subcommands
@@ -110,6 +110,10 @@ A version is atomic (`note-format.md`): revising a plan always means a new note.
 
 1. **Find the project** per `find-target.md`. Read the overview, the research note and,
    when there is one, the current plan version and the journal entries written since it.
+   No research note yet (a project created before schema 4, or adopted by `init`) →
+   write `Research/<research.title>.md` from its template first (Tier 1, announced),
+   `status: draft`, filled from what the overview and `Notes/` already say, and plan
+   from it.
 
 2. **Work out the version** `n`: one more than the highest `version` under `Plan/`, 1 if
    `Plan/` is empty.
@@ -158,20 +162,11 @@ A version is atomic (`note-format.md`): revising a plan always means a new note.
    `task.result`, `task.steps` and `task.blockers` sections from the description; what
    it does not give stays empty.
 
-3. **Pair it with a Todoist task**, when the session has a Todoist connector (its tools
-   name Todoist; never guess one): add a task with the note's title, the same due date
-   and, as its description, the note's `obsidian://` link
-   (`obsidian://open?vault=<vault>&file=<path from REPO_ROOT, URL-encoded>`, `<vault>`
-   the basename of `REPO_ROOT`). The Todoist project is the one whose name matches the
-   project's title; with none or several, the Todoist inbox, and the report says so.
-   Write the task's URL into `todoist`. Without a connector, leave `todoist` blank and
-   say the `task.no_todoist` string.
-
-4. **Link it from the plan** when the current plan lists the task by name: replace that
+3. **Link it from the plan** when the current plan lists the task by name: replace that
    name with the wikilink (Tier 1, announced). A task outside the plan is not added to
    it — the next plan version decides.
 
-5. **Report** the path, milestone, due, estimate and the Todoist task.
+4. **Report** the path, milestone, due and estimate.
 
 ---
 
@@ -190,16 +185,16 @@ A version is atomic (`note-format.md`): revising a plan always means a new note.
    - `journal.dropped` — tasks with `status: dropped`;
    - `journal.next` — the open tasks of the current milestone, earliest `due` first.
 
-   When the session has a Todoist connector and a task note has a `todoist` link, a task
-   completed in Todoist counts as done: say which notes still read `open`, and set them
-   to `done` on the user's word.
-
+   A task the user says is done, blocked or dropped gets that `status` in its note
+   (Tier 1, announced) before the entry is written.
 3. **Ask the user** for what the notes cannot know — the why behind each move, the
    blocker's way out, risks now, open questions, the `health` verdict — and take the
    answers into the draft. Ask once, all together; what the user leaves out stays empty.
 
 4. **Write** `Journal/<journal.title>.md`: `plan` the wikilink to the current version,
-   `health` as the user gave it. An entry for today already there → add to it rather
+   `health` as the user gave it, and the `journal.summary` section — one or two
+   sentences on where the project stands against the plan, written from the sections
+   above. An entry for today already there → add to it rather
    than writing a second (Tier 1.5 if that is not what the user meant).
 
 5. **Answer `journal.replan`:** yes when a milestone date moved, a milestone was dropped,
@@ -231,8 +226,8 @@ let the user decide.
 
 5. **Signals**, under the `overview.signals` heading: a wikilink in the `common.links`
    section with no note of that name anywhere in `REPO_ROOT` (links resolve by basename,
-   `move.md`); no current plan (the `overview.no_plan` string); more than one current
-   plan. Nothing else is a signal.
+   `move.md`); no research note; no current plan (the `overview.no_plan` string); more
+   than one current plan. Nothing else is a signal.
 
 6. **Render to chat, in `LANG`.** The labels are `lang/<LANG>.md` strings, named in the
    template below by key in braces; shown here with the English strings:

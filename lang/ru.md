@@ -108,7 +108,6 @@ overview.last_log: Последняя запись журнала
 overview.blocked: Заблокировано
 overview.overdue: Просрочено
 overview.no_plan: Плана ещё нет — `/para:projects plan`, когда ресерча хватит.
-task.no_todoist: Todoist не подключён — задача записана только заметкой, поле `todoist` пустое.
 
 ## Areas
 

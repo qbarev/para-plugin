@@ -8,7 +8,6 @@ status: open
 due:
 estimate:
 time_type:
-todoist:
 created:
 ---
 
