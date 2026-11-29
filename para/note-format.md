@@ -126,7 +126,8 @@ one from tone or from a neighbouring field. If it matters, ask.
 - A Task note takes the task's short title. Task titles repeat across projects («Submit
   the documents»), so when the basename is already taken the task note — and only it — is
   titled `<title> — <project title>` without asking; the project's title makes it
-  unique. Any other collision is asked about, as «Name collisions» says.
+  unique. If that name is taken too (the same task twice in one project), ask as
+  «Name collisions» says. Any other collision is asked about, as «Name collisions» says.
 - Research, Plan and Journal notes are titled by their strings, `{title}` being the
   project's title without the id: `research.title`, `plan.title` (`{n}` the version),
   `journal.title` (the date as `YYYY-MM-DD`, so the entries sort by date). The project's

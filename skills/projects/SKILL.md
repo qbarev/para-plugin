@@ -192,7 +192,8 @@ A version is atomic (`note-format.md`): revising a plan always means a new note.
      them, milestones whose date the plan's tasks no longer meet, and what is overdue
      (`thresholds.md` «Overdue»): what, was → is;
    - `journal.blocked` — tasks with `status: blocked`, with their `task.blockers` section;
-   - `journal.dropped` — tasks with `status: dropped`;
+   - `journal.dropped` — tasks with `status: dropped` that no earlier entry names in its
+     `journal.dropped` section;
    - `journal.next` — the open tasks of the current milestone (`note-format.md`, Plan),
      earliest `due` first.
 
