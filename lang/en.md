@@ -160,6 +160,6 @@ init.b.links_scope: Only links in .md notes were checked; canvases, bases and bo
 init.b.ignored_folder: {folder} is in IGNORE as a whole: notes you add there later are ignored too.
 init.migrate.moves: Folders that move into the current layout (only moved — no note is edited)
 init.migrate.held: {path} is already there, so this step waits: move or rename what is in the way, then run /para:init again
-init.migrate.tasks_stay: Tasks stay in {where} as they are: the plugin no longer creates, lists or closes them.
+init.migrate.tasks_stay: Tasks stay in {where} as they are: the plugin does not create, list or close the tasks there.
 init.migrate.fields: Remove the fields {fields}, which the plugin no longer uses, from the project overviews? (yes / no — nothing breaks either way)
 init.migrate.project_layout: Active projects get the subfolders they lack (empty folders only — no note changes or moves):

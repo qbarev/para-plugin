@@ -132,8 +132,8 @@ inbox with proposed destinations and ask the user to approve in bulk.
    an own-thought resource (a source is summarised as `/resources create` says) — and
    for a Task as `/projects task` step 2 says, the capture's text in `task.goal` and a
    `due` it carries kept; then the plan link of `/projects task` step 3. The
-   capture-only fields of an older capture (`status`, `duration`, the `task` tag) are
-   dropped; any other field is the user's and stays. Editing the note being routed is part of the route, still Tier 1.
+   capture-only fields of an older capture (`status`, `duration`) are dropped — a Task
+   keeps or gains the `task` tag its template carries; any other field is the user's and stays. Editing the note being routed is part of the route, still Tier 1.
 
 ## Notes
 

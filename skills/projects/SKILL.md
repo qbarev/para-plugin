@@ -187,6 +187,7 @@ A version is atomic (`note-format.md`): revising a plan always means a new note.
 
    A task the user says is done, blocked or dropped gets that `status` in its note
    (Tier 1, announced) before the entry is written.
+
 3. **Ask the user** for what the notes cannot know — the why behind each move, the
    blocker's way out, risks now, open questions, the `health` verdict — and take the
    answers into the draft. Ask once, all together; what the user leaves out stays empty.
