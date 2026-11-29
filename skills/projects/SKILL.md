@@ -143,10 +143,16 @@ A version is atomic (`note-format.md`): revising a plan always means a new note.
 5. **Update the chain** (Tier 1, announced): v(n−1) gets `status: superseded` — its
    body is never touched; the overview's `plan` field gets the wikilink to vn.
 
-6. **Offer the tasks:** the tasks of the plan that have no note yet, listed; on the
+6. **Bring the task notes in line with vn** (Tier 1, announced, one list): every task
+   note vn lists gets `milestone` and `due` as vn gives them — the task note's `due` is
+   the task's date (`note-format.md`, Task), and a new version is how it changes on
+   purpose. A task note that is not `done` or `dropped` and that vn no longer lists is
+   offered as `dropped`; on the user's «no» it stays as it is and the report names it.
+
+7. **Offer the tasks:** the tasks of the plan that have no note yet, listed; on the
    user's word each is written as `task` writes it.
 
-7. **Report** the path, the milestones with their dates, the total, and what was left
+8. **Report** the path, the milestones with their dates, the total, and what was left
    blank.
 
 ---
@@ -155,7 +161,9 @@ A version is atomic (`note-format.md`): revising a plan always means a new note.
 
 1. **Find the project** per `find-target.md`; read the current plan.
 
-2. **Write** `Tasks/<title>.md` from `TEMPLATES_DIR/Task.md`: `milestone` — the
+2. **Write** `Tasks/<title>.md` from `TEMPLATES_DIR/Task.md` — the short title of the
+   task; when that basename is already taken in the vault, `<title> — <project title>`
+   instead, and the report says so (`note-format.md` «Title and filename»): `milestone` — the
    milestone of the current plan the task belongs to, when the description or the plan
    settles it; `status: open`; `due`, `estimate` (hours) and `time_type` from the
    description, blank when it does not give them. The body: the `task.goal`,
@@ -177,13 +185,16 @@ A version is atomic (`note-format.md`): revising a plan always means a new note.
    `overview.no_plan` string and stop: a journal checks against a plan.
 
 2. **Compare** what the notes say with the plan and pre-fill, as a draft for the user:
-   - `journal.done` — tasks `done` since the previous entry, milestones whose tasks are
-     all done;
-   - `journal.moved` — tasks and milestones whose `due` differs from the plan's date, or
-     that are overdue (`thresholds.md` «Overdue»): what, was → is;
+   - `journal.done` — tasks `done` that no earlier entry names in its `journal.done`
+     section (a task note carries no completion date), and milestones whose tasks are
+     now all done;
+   - `journal.moved` — tasks whose `due` differs from the date the current plan gives
+     them, milestones whose date the plan's tasks no longer meet, and what is overdue
+     (`thresholds.md` «Overdue»): what, was → is;
    - `journal.blocked` — tasks with `status: blocked`, with their `task.blockers` section;
    - `journal.dropped` — tasks with `status: dropped`;
-   - `journal.next` — the open tasks of the current milestone, earliest `due` first.
+   - `journal.next` — the open tasks of the current milestone (`note-format.md`, Plan),
+     earliest `due` first.
 
    A task the user says is done, blocked or dropped gets that `status` in its note
    (Tier 1, announced) before the entry is written.
@@ -262,8 +273,8 @@ let the user decide.
    ```
 
    The braces are keys, not literal text: print the string each key stands for. Dates
-   are the `common.date` format. The current milestone is the first one in the plan's
-   `plan.milestones` table with a task not `done` or `dropped`. Drop any section or field
+   are the `common.date` format. The current milestone is as `note-format.md` (Plan)
+   defines it. Drop any section or field
    that would be empty. An empty `Results/` is a normal state.
 
 ---

@@ -51,11 +51,14 @@ tasks the plan breaks into, and the journal that checks progress against the pla
   one version of a project has `status: current`; every older one is `superseded`.
   `version` is the integer `n`; `supersedes` links the previous version (blank on v1);
   `based_on` links the research note. The overview's `plan` field links the current
-  version, so the history reads from the top down the `supersedes` chain.
+  version, so the history reads from the top down the `supersedes` chain. The **current
+  milestone** is the first row of the current version's milestones table that has a
+  task note not `done` or `dropped`.
 - **Task** — one note per piece of the plan's work, `<project>/Tasks/`. It describes
   the work (goal, result, what to do, blockers) and carries `due` and `estimate`. The
   note is the task: its `status` and `due` are where the task stands, and nothing
-  outside the vault holds a copy. `milestone` is the number of a milestone in the
+  outside the vault holds a copy. The note's `due` is the task's date; the plan gives
+  the date a version planned, and a new version brings the notes in line with it. `milestone` is the number of a milestone in the
   current plan.
 - **Journal** — one entry per check-in, `<project>/Journal/`, titled by the
   `journal.title` string. It compares the state of the project with the plan version
@@ -120,6 +123,10 @@ one from tone or from a neighbouring field. If it matters, ask.
 - Strip characters illegal in filenames: `/ \ : * ? " < > |`.
 - The filename is the title plus `.md`. The exception is a project: the folder and the
   overview file carry the `PROJ-xxxx ` prefix, while `title` and the H1 stay clean.
+- A Task note takes the task's short title. Task titles repeat across projects («Submit
+  the documents»), so when the basename is already taken the task note — and only it — is
+  titled `<title> — <project title>` without asking; the project's title makes it
+  unique. Any other collision is asked about, as «Name collisions» says.
 - Research, Plan and Journal notes are titled by their strings, `{title}` being the
   project's title without the id: `research.title`, `plan.title` (`{n}` the version),
   `journal.title` (the date as `YYYY-MM-DD`, so the entries sort by date). The project's
@@ -136,7 +143,8 @@ root, or `/vault-lint` will keep reporting collisions this check was unable to p
 find "$REPO_ROOT" -name "<filename>.md" -not -path "*/.*"
 ```
 
-If something already exists, **say so and ask** whether to add to the existing note,
+Except for the one case «Title and filename» settles (a task note's title), if
+something already exists, **say so and ask** whether to add to the existing note,
 pick another title, or write alongside it with a qualifier. Do not silently append a
 date or a number — a second note the user cannot tell apart from the first is worse
 than a question.
