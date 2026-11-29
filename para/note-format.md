@@ -26,6 +26,10 @@ matches it too.
 Notes written before this type existed have only `title` and `created`; leave them
 alone, as with any pre-convention note.
 
+The **overview** is the first note of a project and stays simple: a short context, the
+goal in one sentence, the expected result in one sentence. What is not known at the
+start — dates, steps, numbers — is found in the research and lands in the plan.
+
 **Project management notes** live in the project's own folders and are what makes a
 project steerable: the research it is planned from, the plan with its milestones, the
 tasks the plan breaks into, and the journal that checks progress against the plan.
@@ -34,6 +38,10 @@ tasks the plan breaks into, and the journal that checks progress against the pla
   `research.title` string. Everything needed to draw up the plan: the questions to
   answer, constraints, how the thing is done, options and the choice, dependencies and
   external dates, estimates, risks and unknowns, conclusions for the plan, sources.
+  Each source — a web page, a document, a letter, a conversation — is a note of its own
+  in the project's `Resources/`, from `TEMPLATES_DIR/Resource.md`: what the source is in
+  `source`, what was taken from it in the `resource.summary` section. The
+  `research.sources` section links those notes; files (PDF, scans) sit beside them.
   `status` is `draft` until the user says the research is enough to plan from, then
   `enough-for-plan`; `updated` is the date of the last edit a skill made.
 - **Plan** — one note per **version**, `<project>/Plan/`, titled by the `plan.title`

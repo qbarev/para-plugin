@@ -13,8 +13,12 @@ inside the project's folder. **Breaking:** a vault at schema 3 must be migrated.
 
 - **Project folder**: the overview plus `Research/`, `Plan/`, `Tasks/`, `Journal/`,
   `Notes/`, `Resources/`, `Results/`, all made by `create` (`para/paths.md` «Map»).
-- **Overview**: `project.context`, `project.goal`, `project.expected_result` and links;
-  the new `plan` field links the current plan version.
+- **Overview**: the first note of a project, kept simple — a short `project.context`,
+  the `project.goal` and the `project.expected_result` in one sentence each, and links;
+  the new `plan` field links the current plan version. Dates and steps come later, from
+  the research.
+- **Sources** are notes of their own in the project's `Resources/` (from `Resource.md`),
+  linked from the research note.
 - **New templates** `Research.md`, `Plan.md`, `Journal.md`; `Task.md` gains `milestone`,
   `due`, `estimate`, `time_type`, `todoist` and body sections (goal, result, steps,
   blockers, notes). The note types and their values are in `para/note-format.md`.

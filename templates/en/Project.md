@@ -18,7 +18,7 @@ created:
 
 
 # Expected result
-- [ ] 
+
 
 # Links
 -

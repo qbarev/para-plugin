@@ -158,7 +158,7 @@ Project folder: `PROJECTS_DIR/PROJ-xxxx <title>/`, containing the overview note
 | `Tasks/` | one note per task of the plan |
 | `Journal/` | one note per check-in against the plan |
 | `Notes/` | working notes along the way |
-| `Resources/` | source material: files, scans, screenshots |
+| `Resources/` | sources: one note per source, and files, scans, screenshots |
 | `Results/` | what the project produced |
 
 What each of these notes is and carries: `note-format.md` «Frontmatter schema».
@@ -171,6 +171,7 @@ Templates by destination — see `note-format.md` for how to apply them:
 | `AREAS_DIR` | `TEMPLATES_DIR/Area.md` |
 | `RESOURCES_DIR` | `TEMPLATES_DIR/Resource.md` |
 | `<project>/Notes/`, `<project>/Results/` | `TEMPLATES_DIR/Note.md` |
+| `<project>/Resources/` | `TEMPLATES_DIR/Resource.md` (a source note) |
 | `<project>/Research/` | `TEMPLATES_DIR/Research.md` |
 | `<project>/Plan/` | `TEMPLATES_DIR/Plan.md` |
 | `<project>/Tasks/` | `TEMPLATES_DIR/Task.md` |

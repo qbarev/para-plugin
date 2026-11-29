@@ -80,14 +80,15 @@ what the project is and its goal.
    `areas.md` when the description makes it clear; blank otherwise. `plan` blank — there
    is no plan yet.
 
-6. **Fill the overview body:**
-   - the `project.context` section — why the project exists: the situation, the problem,
-     what happens if nothing is done;
-   - the `project.goal` section — what exactly is to be achieved and by when, checkably.
-     **Required.** If it is not clear from the input, ask (`confirm.md`, Tier 1.5);
-   - the `project.expected_result` section — what the world looks like when the project
-     is done, one checkbox per criterion; the project can be closed when every box is
-     ticked;
+6. **Fill the overview body.** The overview is written first, before anything is
+   researched, so it stays short and simple: dates, numbers and steps that are not
+   known yet are not asked for — they are found in the research and land in the plan.
+   - the `project.context` section — why the project exists, in a few sentences: the
+     situation and the problem;
+   - the `project.goal` section — what is to be achieved, **one sentence**. **Required.**
+     If it is not clear from the input, ask (`confirm.md`, Tier 1.5);
+   - the `project.expected_result` section — what exists when the project is done,
+     **one sentence**; it is how the user knows the project can be closed;
    - the `common.links` section — the wikilink to the research note, then wikilinks to
      clearly related notes.
 
@@ -122,6 +123,10 @@ A version is atomic (`note-format.md`): revising a plan always means a new note.
      its estimate and due date; a task that already has a note is its wikilink;
    - the `plan.assumptions`, `plan.risks` and `plan.total` sections — the total is the
      sum of the estimates, the critical path and the final date.
+
+   Each source the research draws on is a note of its own in the project's `Resources/`
+   (`note-format.md`, Research), linked from the `research.sources` section; a source
+   found while planning is written there first.
 
    A research note still in `draft` is no reason to refuse: say what is missing from it
    (an empty `research.*` section, an open question) and plan from what there is.
@@ -238,7 +243,7 @@ let the user decide.
    **{overview.area}** Area A · **{overview.deadline}** 2026-10-31
 
    ### {overview.essence}
-   <The goal, 1–2 sentences; the expected result, ticked boxes counted.>
+   <The goal and the expected result, one sentence each.>
 
    ### {overview.plan}
    [[Plan v2 — Project A]] · **{overview.milestone}** 2. Milestone B — until 2026-09-15
