@@ -1,7 +1,7 @@
 ---
 name: projects
-description: Work with Projects in the Obsidian PARA vault — list the active projects, create a project folder, draw up or revise its plan, add a task note, write a journal entry that checks the project against its plan, or summarize where a project stands. Use when the user says "list projects", "show projects", "what am I working on", "create a project", "new project", "make a plan", "revise the plan", "add a task", "log progress", "project check-in", "project overview", "project status", "какие проекты", "список проектов", "покажи проекты", "что у меня в работе", "заведи проект", "новый проект", "составь план", "обнови план", "новая версия плана", "добавь задачу", "заведи задачу", "запиши в журнал", "сверка по проекту", "что сдвинулось", "саммари по проекту", "обзор проекта", "что по проекту", "статус проекта", "где я по проекту".
-argument-hint: list | create <description> | plan <project> | task <project> <description> | log <project> | overview <project>
+description: Work with Projects in the Obsidian PARA vault — list the active projects, create a project folder, draw up or revise its plan, add a task note, write a journal entry that checks the project against its plan, hold the closing retro, or summarize where a project stands. Use when the user says "list projects", "show projects", "what am I working on", "create a project", "new project", "make a plan", "revise the plan", "add a task", "log progress", "project check-in", "retro", "project retrospective", "project overview", "project status", "какие проекты", "список проектов", "покажи проекты", "что у меня в работе", "заведи проект", "новый проект", "составь план", "обнови план", "новая версия плана", "добавь задачу", "заведи задачу", "запиши в журнал", "сверка по проекту", "что сдвинулось", "ретро", "ретро по проекту", "подведи итоги проекта", "саммари по проекту", "обзор проекта", "что по проекту", "статус проекта", "где я по проекту".
+argument-hint: list | create <description> | plan <project> | task <project> <description> | log <project> | retro <project> | overview <project>
 ---
 
 # Projects
@@ -12,7 +12,8 @@ the project exists, what it must achieve and when it is done; `Research/` holds 
 plan is drawn up from; `Plan/` the plan, one note per version; `Tasks/` the pieces of
 the plan; `Journal/` the check-ins against the plan; `Notes/`, `Resources/`, `Results/`
 what is learned, gathered and made along the way. The chain is research → plan →
-tasks, and the journal compares where the project is with the current plan.
+tasks, and the journal compares where the project is with the current plan; at the
+end, the retro in `Retro/` looks back at the whole of it.
 
 A task note is the task: its `status` and `due` are where it stands, and the plugin
 uses no task app.
@@ -35,7 +36,7 @@ Read before acting, each as `../../para/<file>.md` relative to this skill's base
 ## Subcommands
 
 The first word of `$ARGUMENTS` picks the subcommand: `list`, `create`, `plan`, `task`,
-`log`, `overview`. If it is none of those, work out which is meant from the phrasing and
+`log`, `retro`, `overview`. If it is none of those, work out which is meant from the phrasing and
 say which you picked. Empty `$ARGUMENTS` → run `list`, then ask what to do.
 
 A field an overview carries beyond the Project row of `note-format.md` is the user's own
@@ -217,6 +218,50 @@ A version is atomic (`note-format.md`): revising a plan always means a new note.
 
 ---
 
+### `retro <project>` — the closing retro
+
+One retro per project, at its end (`note-format.md`, Retro). A project not yet done is
+no reason to refuse: say what is still open and hold it if the user wants.
+
+1. **Find the project** per `find-target.md` (in `PROJECTS_DIR`, or in `ARCHIVE_DIR`
+   when the user names an archived one). Read the overview, every plan version, every
+   journal entry, every task note, each plan version's `plan.assumptions` and
+   `plan.risks` sections and the research note's `research.risks` section. A
+   note already in `Retro/` → add to it rather than writing a second (Tier 1.5 if that
+   is not what the user meant).
+
+2. **Draft** from the notes, in `LANG`:
+   - `retro.outcome` — the expected result, and what the notes say came of it;
+   - `retro.plan_vs_actual` — a table of milestones, matched across versions **by
+     name**, not by row number: date in v1, date in the current version
+     (`status: current`), actual (the journal entry that first names it done, or
+     blank); a milestone in only one of the two is marked added or dropped. Then the
+     tasks with an `estimate` and what is known of the actual; then the plan versions,
+     one line each, with the reason from its `plan.changes` section. A project with no
+     plan (created before schema 4, or adopted by `init`): say so, leave `plan` blank,
+     and draw the section from the journal and the task notes alone;
+   - `retro.causes` — what the `journal.moved` and `journal.blocked` sections say pushed
+     the dates, and which `plan.assumptions` and `plan.risks` came true, in the notes'
+     words, as candidates for the user to confirm.
+
+3. **Ask the user**, once and all together, for what the notes cannot know: what worked,
+   what did not, the causes as the user sees them, the lessons, the actions, and the
+   `outcome` verdict. What the user leaves out stays empty — never invented.
+
+4. **Write** `Retro/<retro.title>.md` (the folder made if missing), `plan` the wikilink
+   to the current plan version (blank without a plan), `outcome` as the user gave it.
+
+5. **Offer the knowledge:** for each action that names an area or a resource, offer to
+   write or update that note (as `/areas` and `/resources` do, on the user's word) and
+   link it from `retro.actions`. An action handled here — written, or turned down — is
+   not offered again by `/para:archive`.
+
+6. **Report** the path, the outcome and the actions. If the project is still in
+   `PROJECTS_DIR` and its expected result is met, say `/para:archive` is the next step —
+   unless `retro` was run from `/para:archive`, which goes on by itself.
+
+---
+
 ### `overview <project>` — where the project stands
 
 **Read-only.** Writes nothing. If the summary surfaces something worth fixing, say so and
@@ -231,8 +276,9 @@ let the user decide.
    inference.
 
 3. **Read the management notes**: the current plan (the `plan` field, else the `Plan/`
-   note with `status: current`), every task note, the latest journal entry, and the
-   research note's `status`.
+   note with `status: current`), every task note, the latest journal entry, the
+   research note's `status`, and, when there is one, the retro's `outcome` for the
+   `overview.retro` line.
 
 4. **Read `Notes/`** (and `Results/`, if it holds anything) in full, up to the cap in
    `thresholds.md`.
@@ -256,6 +302,7 @@ let the user decide.
    ### {overview.plan}
    [[Plan v2 — Project A]] · **{overview.milestone}** 2. Milestone B — until 2026-09-15
    **{overview.health}** at-risk · **{overview.last_log}** [[2026-09-01 — Project A]]
+   **{overview.retro}** [[Retro — Project A]] · partly
 
    ### {overview.blocked}
    - [[Task C]] — waiting for the landlord's reply

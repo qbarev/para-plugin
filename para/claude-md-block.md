@@ -23,7 +23,8 @@ sets the vault up and migrates it.
   `4 Archive/`. Notes go under `PARA_ROOT` or into `Inbox/`, nowhere else.
 - **Projects.** A project folder holds its overview (context, goal, expected result) and
   `Research/`, `Plan/` (one note per plan version), `Tasks/` (one note per task),
-  `Journal/` (check-ins against the plan), `Notes/`, `Resources/`, `Results/`.
+  `Journal/` (check-ins against the plan), `Notes/`, `Resources/`, `Results/`, and
+  `Retro/` (the closing retro) at the end.
 - **Inbox.** `Inbox/` holds captures, one note each, until `/para:inbox process` moves
   each into a project, an area, a resource or the archive.
 - **Config** lives in `.claude/para/`: `vault.md` (the roots, `LANG`, `SCHEMA`,

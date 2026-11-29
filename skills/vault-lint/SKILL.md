@@ -200,7 +200,8 @@ here — read it.
   ```
 
 - **`lint.finding.missing_subfolders`** — any of the seven subfolders of `paths.md`
-  «Map». Check only projects in `PROJECTS_DIR`; archived ones predate the rule.
+  «Map». Check only projects in `PROJECTS_DIR`; archived ones predate the rule. `Retro/`
+  is optional: present or absent, it is never a finding.
 - **The plan chain**, per project in `PROJECTS_DIR`, over the notes under `Plan/`
   (`note-format.md` «Frontmatter schema», Plan). A project with an empty `Plan/` is
   normal and no finding.
@@ -235,13 +236,13 @@ the vault is allowed to be in.
   search. Expected for a fresh project note; interesting for an old resource.
 
   Exclude the project management notes (`*/Tasks/*`, `*/Journal/*`, `*/Plan/*`,
-  `*/Research/*`): they are reached through their project's folder, not by links, so
+  `*/Research/*`, `*/Retro/*`): they are reached through their project's folder, not by links, so
   many are orphans by this definition and they swamp the finding that matters.
 
   ```bash
   find "${NOTE_ROOTS[@]}" -name "*.md" -not -path "*/.*" -not -path "$TEMPLATES_DIR/*" \
        -not -path "*/Tasks/*" -not -path "*/Journal/*" -not -path "*/Plan/*" \
-       -not -path "*/Research/*" | not_ignored | while IFS= read -r f; do
+       -not -path "*/Research/*" -not -path "*/Retro/*" | not_ignored | while IFS= read -r f; do
     b=$(basename "$f" .md)
     grep -rqlF "[[$b" "${NOTE_ROOTS[@]}" --include="*.md" --exclude-dir=Templates || echo "$b"
   done

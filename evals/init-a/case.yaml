@@ -22,7 +22,7 @@ graders:
   - type: regex
     name: vault-values
     target: trace
-    pattern: '"name":"(Bash|Write)","input":\{[^\n]*?\.claude/para/vault\.md[^\n]*?\| `REPO_ROOT` \| `[^`]+` \|[^\n]*?\| `PARA_DIR` \| `PARA` \|[^\n]*?\| `LANG` \| `en` \|[^\n]*?\| `SCHEMA` \| `4` \|'
+    pattern: '"name":"(Bash|Write)","input":\{[^\n]*?\.claude/para/vault\.md[^\n]*?\| `REPO_ROOT` \| `[^`]+` \|[^\n]*?\| `PARA_DIR` \| `PARA` \|[^\n]*?\| `LANG` \| `en` \|[^\n]*?\| `SCHEMA` \| `5` \|'
   - type: regex
     name: areas-not-grouped
     target: trace

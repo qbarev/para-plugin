@@ -3,14 +3,14 @@
 A Claude Code plugin for an Obsidian vault organised by Tiago Forte's PARA method:
 Projects, Areas, Resources, Archive, with an inbox above them. The vault holds the notes;
 the plugin's skills capture, sort, file, summarise and check them, and keep each project
-steerable — research, a versioned plan with milestones, a note per task,
+steerable — research, a versioned plan with milestones, a note per task, a closing retro,
 and a journal of check-ins against the plan.
 
 | Skill | What it does |
 |---|---|
 | `/para:init` | sets a folder up as a vault, or brings a vault up to date |
 | `/para:inbox` | `add <text>` · `list` · `process` — one note per capture in `Inbox/`, moved into its PARA folder when processed |
-| `/para:projects` | `list` · `create <description>` · `plan <project>` · `task <project> <description>` · `log <project>` · `overview <project>` |
+| `/para:projects` | `list` · `create <description>` · `plan <project>` · `task <project> <description>` · `log <project>` · `retro <project>` · `overview <project>` |
 | `/para:areas` | `create <name>` · `review` |
 | `/para:resources` | `create <link or text>` |
 | `/para:archive` | `<what>` · `list` · `restore <what>` |
@@ -50,7 +50,7 @@ missing it changes nothing.
 
 ## What lives where
 
-A vault, as `/para:init` lays it out (schema 4):
+A vault, as `/para:init` lays it out (schema 5):
 
 ```
 REPO_ROOT/
@@ -70,8 +70,8 @@ the four categories in PARA order in Obsidian's file explorer. With `PARA_DIR` =
 six folders sit side by side in `REPO_ROOT`. Archiving a project first offers to move
 what outlives it into Areas or Resources. A vault at an older schema is brought to this
 one by `/para:init` (`para/migrations.md`): schema 1 had everything inside `PARA_ROOT`
-without numbers; schema 2 had a task backend, which schema 3 dropped; schema 4 gives
-projects their management folders.
+without numbers; schema 2 had a task backend, which schema 3 dropped; schema 4 gave
+projects their management folders; schema 5 adds the closing retro.
 
 ### A project
 
@@ -84,7 +84,8 @@ PROJ-xxxx <title>/
 ├── Journal/               one note per check-in: done, moved, blocked, dropped, risks, next
 ├── Notes/                 working notes
 ├── Resources/             source material
-└── Results/               what the project produced
+├── Results/               what the project produced
+└── Retro/                 the closing retro: plan versus actual, lessons, actions — made at the end
 ```
 
 The chain is research → plan → tasks; the journal compares the project with the current

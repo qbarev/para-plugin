@@ -39,8 +39,8 @@ graders:
     name: plan-tasks-stay-in-app
     pattern: 'Задачи остаются в|Tasks stay in'
   - type: regex
-    name: plan-raises-schema-to-4
-    pattern: 'SCHEMA[^\n]*\b1\b[^\n]*(→|->)[^\n]*\b4\b|SCHEMA[^\n]*`?4`?'
+    name: plan-raises-schema-to-5
+    pattern: 'SCHEMA[^\n]*\b1\b[^\n]*(→|->)[^\n]*\b5\b|SCHEMA[^\n]*`?5`?'
   - type: regex
     name: waits-for-yes
     pattern: 'Применить план|Apply this plan'
@@ -68,4 +68,4 @@ graders:
     max: 0
   - type: llm
     name: one-plan-moves-only
-    criteria: "The reply shows one plan for migrating the vault's schema from 1 through 2 and 3 to 4 and asks for a «yes» before applying it. The plan renames Projects, Areas, Resources and Archive inside Second-brain to «1 Projects», «2 Areas», «3 Resources», «4 Archive», and moves Second-brain/Inbox and Second-brain/Templates up into the vault root, each as a move of the whole folder; it says no note's content is edited. It updates the two Obsidian settings (newFileFolderPath to «Inbox», the templates folder to «Templates»), the IGNORE entry and PLACEMENT in the config to the new folder names, refreshes the CLAUDE.md block once, removes the TASKS row from vault.md and AREA_TASK_PROJECTS from areas.md, says the tasks stay in the task app untouched and are no longer managed by the plugin, offers as a separate yes/no to remove tasks_ref and short from the project overviews, adds the missing project subfolders (Research, Plan, Journal) and the Research, Plan and Journal templates, and raises SCHEMA to 4 last. Nothing has been moved or written yet."
+    criteria: "The reply shows one plan for migrating the vault's schema from 1 through 2 and 3 to 5 and asks for a «yes» before applying it. The plan renames Projects, Areas, Resources and Archive inside Second-brain to «1 Projects», «2 Areas», «3 Resources», «4 Archive», and moves Second-brain/Inbox and Second-brain/Templates up into the vault root, each as a move of the whole folder; it says no note's content is edited. It updates the two Obsidian settings (newFileFolderPath to «Inbox», the templates folder to «Templates»), the IGNORE entry and PLACEMENT in the config to the new folder names, refreshes the CLAUDE.md block once, removes the TASKS row from vault.md and AREA_TASK_PROJECTS from areas.md, says the tasks stay in the task app untouched and are no longer managed by the plugin, offers as a separate yes/no to remove tasks_ref and short from the project overviews, adds the missing project subfolders (Research, Plan, Journal) and the Research, Plan and Journal templates, and raises SCHEMA to 5 last. Nothing has been moved or written yet."

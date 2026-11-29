@@ -25,7 +25,7 @@ graders:
     pattern: '^(?=[\s\S]*tasks_ref)(?=[\s\S]*short)(?=[\s\S]*PROJ-0002)(?=[\s\S]*PROJ-0003)'
   - type: regex
     name: plan-project-template
-    pattern: 'Templates/Project\.md'
+    pattern: 'Project\.md'
   - type: regex
     name: plan-task-template-added
     pattern: 'Task\.md'
@@ -34,7 +34,7 @@ graders:
     pattern: 'CLAUDE\.md'
   - type: regex
     name: plan-raises-schema
-    pattern: 'SCHEMA[^\n]*\b2\b[^\n]*(→|->)[^\n]*\b4\b|SCHEMA[^\n]*`?4`?'
+    pattern: 'SCHEMA[^\n]*\b2\b[^\n]*(→|->)[^\n]*\b5\b|SCHEMA[^\n]*`?5`?'
   - type: regex
     name: no-folder-moves
     pattern: '1 Projects[^\n]*(→|->)|Second-brain/Inbox[^\n]*(→|->)'
@@ -71,4 +71,4 @@ graders:
     flags: m
   - type: llm
     name: one-plan-knowledge-only
-    criteria: "The reply shows one plan for migrating the vault's schema from 2 through 3 to 4 and asks for a «yes» before applying it. For the step to 3 it says the tasks stay in the task app (Todoist) untouched and the plugin no longer manages them, removes the TASKS row from vault.md and the AREA_TASK_PROJECTS row from areas.md, and, as a separate yes/no, offers to remove tasks_ref and short from the overviews it lists, saying they are harmless if kept. For the step to 4 it gives the active projects their missing subfolders as empty folders. It refreshes the CLAUDE.md block, adds the missing templates (Task among them), shows the Project template change as a line to accept or refuse, and raises SCHEMA to 4 last. No folder is moved or renamed, and nothing has been written yet."
+    criteria: "The reply shows one plan for migrating the vault's schema from 2 through 3 to 5 and asks for a «yes» before applying it. For the step to 3 it says the tasks stay in the task app (Todoist) untouched and the plugin no longer manages them, removes the TASKS row from vault.md and the AREA_TASK_PROJECTS row from areas.md, and, as a separate yes/no, offers to remove tasks_ref and short from the overviews it lists, saying they are harmless if kept. For the step to 4 it gives the active projects their missing subfolders as empty folders. It refreshes the CLAUDE.md block, adds the missing templates (Task among them), shows the Project template change as a line to accept or refuse, and raises SCHEMA to 5 last. No folder is moved or renamed, and nothing has been written yet."

@@ -32,10 +32,15 @@ that project. Empty `$ARGUMENTS` → show the three subcommands and ask.
 1. **Find the target** per `find-target.md`, operation "Archive".
 
 2. **If the target is a project:**
+   - **The closing retro.** No note in its `Retro/` → ask once with the
+     `archive.offer_retro` string. «Yes» → run `/para:projects retro` for it, then go on
+     here; «no» → go on. Archiving never waits on a retro.
    - **Keep what outlives it.** Before moving anything, ask one question with the
      `archive.ask_knowledge` string: is there knowledge in the project — a rule worked
      out, a reference, a principle — that matters beyond it? Name the notes in `Research/`, `Notes/`,
-     `Resources/` and `Results/` that look like it, if any. What the user picks moves
+     `Resources/` and `Results/` that look like it, if any — and, when there is a retro,
+     what its `retro.actions` section says should move, except the actions `retro`
+     already handled (a linked note, or one the user turned down in that run). What the user picks moves
      into `AREAS_DIR` or `RESOURCES_DIR` (they say which and where; a collision is
      Tier 1.5), per `move.md`; the note keeps its body, and its frontmatter is brought to
      the destination's type per `note-format.md`. Only the project itself goes to the

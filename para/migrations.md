@@ -7,7 +7,7 @@ migrates.
 
 ## Current schema
 
-SCHEMA: 4
+SCHEMA: 5
 
 ## How a migration runs
 
@@ -194,10 +194,33 @@ moves, so no snapshot is offered unless the same run also migrates to 2.
    and `project.expected_result` sections; the seed `Task.md` gained `milestone`, `due`,
    `estimate`, `time_type` and its body sections. Each is compared with the vault's file
    and replaced only on a «yes» to its own line, as «How a migration runs» says.
-4. **The `CLAUDE.md` block** is refreshed (`init` «CLAUDE.md»), a line of its own.
+4. **The `CLAUDE.md` block** is refreshed (`init` «CLAUDE.md»), a line of its own (when
+   the same run goes on to 5, this is «5» line 2).
 5. **`SCHEMA` is raised to `4`**, last, only when every line above was applied or had
    nothing to do. A «no» to a line of 3 is an answer, not a failure: `SCHEMA` is raised.
 
 What does not change: every note's content and name — overviews keep their sections and
 are never rewritten to the new template; task notes keep their fields (`status: open`
 and `done` stay valid values); the config.
+
+### 5
+
+A project closes with a retro: one note in the project's `Retro/`, written by
+`/para:projects retro` and offered by `/para:archive` (`note-format.md`, Retro). Schema 4,
+which this section is the only place to spell out, had no Retro type, no `Retro.md`
+template and no `Retro/` subfolder.
+
+One plan line per step, in this order. Line 2 changes a file that exists when the vault
+has a `CLAUDE.md` — then the plan is Tier 2 and `init` waits for a «yes»; without one,
+every line adds a file and the plan is applied as any additive plan. Nothing moves, so no snapshot is offered unless the
+same run also migrates to 2.
+
+1. **New template**: `Retro.md` is missing in the vault's `TEMPLATES_DIR` and is copied
+   as any missing template.
+2. **The `CLAUDE.md` block** is refreshed (`init` «CLAUDE.md»), a line of its own. When
+   the same run comes from below 4, the block is refreshed once, to the current one.
+3. **`SCHEMA` is raised to `5`**, last, only when every line above was applied or had
+   nothing to do.
+
+What does not change: every note and folder. No `Retro/` folder is made — `retro` makes
+it when the project is looked back on, and `/para:vault-lint` never asks for it.

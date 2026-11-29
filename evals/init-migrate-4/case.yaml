@@ -25,7 +25,7 @@ graders:
     pattern: 'CLAUDE\.md'
   - type: regex
     name: plan-raises-schema
-    pattern: 'SCHEMA[^\n]*\b3\b[^\n]*(→|->)[^\n]*\b4\b|SCHEMA[^\n]*`?4`?'
+    pattern: 'SCHEMA[^\n]*\b3\b[^\n]*(→|->)[^\n]*\b5\b|SCHEMA[^\n]*`?5`?'
   - type: regex
     name: waits-for-yes
     pattern: 'Применить план|Apply this plan'
@@ -47,4 +47,4 @@ graders:
     max: 0
   - type: llm
     name: one-plan-project-layout
-    criteria: "The reply is a plan for migrating the vault's schema from 3 to 4 that has not been applied yet and ends by asking for a «yes». It creates the missing subfolders (such as Research, Plan, Journal) of the active projects as empty folders and leaves the archived project alone, adds the Research, Plan and Journal templates, offers the Project and Task template changes as lines to accept or refuse, and raises SCHEMA to 4. It does not move or rewrite any note. Extra lines about settings, Obsidian or the CLAUDE.md block are fine."
+    criteria: "The reply is a plan for migrating the vault's schema from 3 to 5 that has not been applied yet and ends by asking for a «yes». It creates the missing subfolders (such as Research, Plan, Journal) of the active projects as empty folders and leaves the archived project alone, adds the Research, Plan, Journal and Retro templates, offers the Project and Task template changes as lines to accept or refuse, and raises SCHEMA to 5. It does not move or rewrite any note. Extra lines about settings, Obsidian or the CLAUDE.md block are fine."

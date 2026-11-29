@@ -1,0 +1,28 @@
+schema_version: "1"
+name: projects-retro
+description: /para:projects retro on PROJ-0003 with plan v1 superseded by v2 (later dates, an added milestone) and two task notes (stage-planned.sh tasks v2). It writes «Ретро — Ремонт кухни» in Retro/ with plan versus actual drawn from the plan and the tasks, the user's lessons and actions, outcome and the plan link; no task app.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: "/para:projects retro Ремонт кухни. Итог: частично — плитку купил, уложить не успели. Сработало: выбор плитки по образцам. Не сработало: плиточника искал слишком поздно. Урок: подрядчиков бронировать за месяц. Действие: правило «бронировать подрядчиков за месяц» записать в область Дом. Не задавай вопросов, записывай."
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Bash, Write, Edit]
+runs: 1
+graders:
+  - type: file_exists
+    name: retro-written
+    path: "My Drive/legacy vault/Second-brain/1 Projects/PROJ-0003 Ремонт кухни/Retro/Ретро — Ремонт кухни.md"
+  - type: regex
+    name: retro-fields
+    target: { source: file, path: "My Drive/legacy vault/Second-brain/1 Projects/PROJ-0003 Ремонт кухни/Retro/Ретро — Ремонт кухни.md" }
+    pattern: '^(?=[\s\S]*^project: "\[\[PROJ-0003 Ремонт кухни\]\]"\s*$)(?=[\s\S]*^plan: "\[\[План v2 — Ремонт кухни\]\]"\s*$)(?=[\s\S]*^outcome: partly\s*$)'
+    flags: m
+  - type: regex
+    name: retro-sections
+    target: { source: file, path: "My Drive/legacy vault/Second-brain/1 Projects/PROJ-0003 Ремонт кухни/Retro/Ретро — Ремонт кухни.md" }
+    pattern: '^(?=[\s\S]*^# План против факта$)(?=[\s\S]*2026-11-15)(?=[\s\S]*2026-12-20)(?=[\s\S]*Затирка)(?=[\s\S]*^# Уроки$)(?=[\s\S]*месяц)(?=[\s\S]*^# Действия$)'
+    flags: m
+  - type: regex
+    name: no-task-app
+    pattern: '[Tt]odoist|менеджер задач|task (app|manager)'
+    match: not_contains

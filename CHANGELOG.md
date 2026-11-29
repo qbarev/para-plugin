@@ -4,6 +4,22 @@ What changed, newest first. Before `0.1.0` this tooling was a vault template who
 lived inside the vault (`.claude/skills/`, `.claude/para/`); from `0.1.0` it is the
 Claude Code plugin `para`. Each entry says what a vault has to do about it.
 
+## 0.5.0 — vault schema 5: the closing retro
+
+A project ends with a retro. **Breaking:** a vault at schema 4 must be migrated.
+
+- **`/para:projects retro`** writes `Retro/<retro.title>.md`, one per project: the
+  outcome against the expected result, plan versus actual (milestone dates in v1, the
+  last version and in fact; estimates; why each plan version came), what worked, what
+  did not, causes, lessons, actions. What the notes cannot know is asked once; actions
+  that name an area or a resource are offered as notes there.
+- **`/para:archive`** offers the retro before archiving a project that has none, and
+  draws the knowledge to keep from its actions. It never waits on it.
+- **`overview`** shows the retro's outcome when there is one; `vault-lint` treats
+  `Retro/` as optional.
+- **`/para:init`** migrates a schema-4 vault (`para/migrations.md` «5»): the `Retro.md`
+  template and the `CLAUDE.md` block; no note or folder changes.
+
 ## 0.4.0 — vault schema 4: steerable projects
 
 Projects get what is needed to steer them: a research note to plan from, a versioned plan
