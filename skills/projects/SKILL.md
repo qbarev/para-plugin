@@ -225,32 +225,40 @@ no reason to refuse: say what is still open and hold it if the user wants.
 
 1. **Find the project** per `find-target.md` (in `PROJECTS_DIR`, or in `ARCHIVE_DIR`
    when the user names an archived one). Read the overview, every plan version, every
-   journal entry, every task note, and the research note's assumptions and risks. A
+   journal entry, every task note, each plan version's `plan.assumptions` and
+   `plan.risks` sections and the research note's `research.risks` section. A
    note already in `Retro/` → add to it rather than writing a second (Tier 1.5 if that
    is not what the user meant).
 
 2. **Draft** from the notes, in `LANG`:
    - `retro.outcome` — the expected result, and what the notes say came of it;
-   - `retro.plan_vs_actual` — a table of milestones: date in v1, date in the last
-     version, actual (the journal entry that first names it done, or blank); then the
+   - `retro.plan_vs_actual` — a table of milestones, matched across versions **by
+     name**, not by row number: date in v1, date in the current version
+     (`status: current`), actual (the journal entry that first names it done, or
+     blank); a milestone in only one of the two is marked added or dropped. Then the
      tasks with an `estimate` and what is known of the actual; then the plan versions,
-     one line each, with the reason from its `plan.changes` section;
+     one line each, with the reason from its `plan.changes` section. A project with no
+     plan (created before schema 4, or adopted by `init`): say so, leave `plan` blank,
+     and draw the section from the journal and the task notes alone;
    - `retro.causes` — what the `journal.moved` and `journal.blocked` sections say pushed
-     the dates, in the journal's words, as candidates for the user to confirm.
+     the dates, and which `plan.assumptions` and `plan.risks` came true, in the notes'
+     words, as candidates for the user to confirm.
 
 3. **Ask the user**, once and all together, for what the notes cannot know: what worked,
    what did not, the causes as the user sees them, the lessons, the actions, and the
    `outcome` verdict. What the user leaves out stays empty — never invented.
 
 4. **Write** `Retro/<retro.title>.md` (the folder made if missing), `plan` the wikilink
-   to the last plan version, `outcome` as the user gave it.
+   to the current plan version (blank without a plan), `outcome` as the user gave it.
 
 5. **Offer the knowledge:** for each action that names an area or a resource, offer to
    write or update that note (as `/areas` and `/resources` do, on the user's word) and
-   link it from `retro.actions`.
+   link it from `retro.actions`. An action handled here — written, or turned down — is
+   not offered again by `/para:archive`.
 
 6. **Report** the path, the outcome and the actions. If the project is still in
-   `PROJECTS_DIR` and its expected result is met, say `/para:archive` is the next step.
+   `PROJECTS_DIR` and its expected result is met, say `/para:archive` is the next step —
+   unless `retro` was run from `/para:archive`, which goes on by itself.
 
 ---
 

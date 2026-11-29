@@ -39,7 +39,8 @@ that project. Empty `$ARGUMENTS` → show the three subcommands and ask.
      `archive.ask_knowledge` string: is there knowledge in the project — a rule worked
      out, a reference, a principle — that matters beyond it? Name the notes in `Research/`, `Notes/`,
      `Resources/` and `Results/` that look like it, if any — and, when there is a retro,
-     what its `retro.actions` section says should move. What the user picks moves
+     what its `retro.actions` section says should move, except the actions `retro`
+     already handled (a linked note, or one the user turned down in that run). What the user picks moves
      into `AREAS_DIR` or `RESOURCES_DIR` (they say which and where; a collision is
      Tier 1.5), per `move.md`; the note keeps its body, and its frontmatter is brought to
      the destination's type per `note-format.md`. Only the project itself goes to the

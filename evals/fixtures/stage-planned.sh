@@ -5,6 +5,8 @@
 # and overdue — for /para:projects log.
 #   stage-planned.sh         the plan only (for /para:projects task)
 #   stage-planned.sh tasks   the plan and two task notes (for /para:projects log)
+#   stage-planned.sh tasks v2   and a second plan version: v1 superseded, v2 current with
+#                               later dates and an added milestone (for /para:projects retro)
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 "$here/setup.sh"
@@ -125,3 +127,45 @@ NOTE
   task "Нанять плиточника" blocked 2026-11-10 "все плиточники заняты до января"
 fi
 grep -q '^plan: "\[\[План v1 — Ремонт кухни\]\]"$' "$p/PROJ-0003 Ремонт кухни.md"
+if [ "${2:-}" = v2 ]; then
+  perl -pi -e 's/^status: current$/status: superseded/' "$p/Plan/План v1 — Ремонт кухни.md"
+  cat > "$p/Plan/План v2 — Ремонт кухни.md" <<NOTE
+---
+title: "План v2 — Ремонт кухни"
+tags:
+  - plan
+project: $P
+version: 2
+status: current
+supersedes: "[[План v1 — Ремонт кухни]]"
+based_on: "[[Ресерч — Ремонт кухни]]"
+created: 2026-11-12
+---
+
+# План v2 — Ремонт кухни
+
+# Что изменилось
+Плиточники заняты до января: укладка и всё после неё сдвинуты.
+
+# Вехи
+| № | Веха | Критерий достижения | Срок |
+|---|------|---------------------|------|
+| 1 | Подготовка | плитка куплена, плиточник нанят | 2026-12-10 |
+| 2 | Затирка и герметик | швы затёрты, герметик нанесён | 2026-12-15 |
+| 3 | Плитка уложена | кухня готова к использованию | 2026-12-20 |
+
+# Подзадачи по вехам
+- Веха 1: [[Купить плитку]] · [[Нанять плиточника]]
+- Веха 2: Купить затирку
+- Веха 3: Уложить плитку
+
+# Допущения
+Плиточник свободен с декабря.
+
+# Риски
+Плиточник снова занят.
+
+# Итого
+NOTE
+  perl -pi -e 's/^plan: .*/plan: "[[План v2 — Ремонт кухни]]"/' "$p/PROJ-0003 Ремонт кухни.md"
+fi

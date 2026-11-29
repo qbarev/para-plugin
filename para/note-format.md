@@ -72,8 +72,9 @@ tasks the plan breaks into, and the journal that checks progress against the pla
   and in fact, estimates against what the tasks took where that is known, how many plan
   versions there were and why each came; what worked, what did not, the causes, the
   lessons; and the actions — what changes in how the user works, and what knowledge
-  moves into an area or a resource (linked). `plan` links the last plan version;
-  `outcome` is the user's verdict.
+  moves into an area or a resource (linked). `plan` links the current plan version
+  (`status: current`), blank for a project that never had a plan; `outcome` is the
+  user's verdict.
 
 A field a note carries beyond its type's row below is the user's own: read it when it
 helps, never remove, rename or report it.
@@ -106,7 +107,9 @@ Allowed values:
 - `status` — machine values, never localised: Research `draft | enough-for-plan`; Plan
   `current | superseded`; Task `open | in-progress | blocked | done | dropped`.
 - `health` on a Journal note — `on-track | at-risk | off-track`, or blank.
-- `outcome` on a Retro note — `achieved | partly | not-achieved | dropped`, or blank.
+- `outcome` on a Retro note — `achieved` (the expected result is met), `partly` (some
+  of it), `not-achieved` (the project ran to its end and the result was not met),
+  `dropped` (the project was stopped before its end, on purpose), or blank.
 - `version` — a positive integer; `estimate` — hours, a number; `due` — `YYYY-MM-DD`.
 - `time_type` — the user's own label for the kind of time the task needs, or blank.
 
