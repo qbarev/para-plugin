@@ -94,7 +94,10 @@ answer: say it plainly.
    convention, ask where it belongs. Nothing is restored into `INBOX_DIR` (`paths.md`
    «The inbox»).
 3. **Check the basename for collisions** as above, then move.
-4. **Report**: what came back, and to where.
+4. **A restored project gets the subfolders it lacks** (`paths.md` «Map»), empty
+   (Tier 1, announced): an archived project may predate them, and an active project
+   carries all seven.
+5. **Report**: what came back, and to where.
 
 ## Notes
 

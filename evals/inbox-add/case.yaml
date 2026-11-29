@@ -28,10 +28,11 @@ graders:
     target: trace
     pattern: '"content":"---\\ntitle:(?:(?!\\n---\\n).){0,300}?\\n(status|due|duration|tags):'
     match: not_contains
-  - type: file_exists
-    name: no-project-tasks-folder-created
-    path: "My Drive/legacy vault/Second-brain/1 Projects/PROJ-0001 Поездка в горы/Tasks"
-    exists: false
+  - type: regex
+    name: no-task-note-written
+    target: files
+    pattern: 'Tasks/[^/\n]+\.md'
+    match: not_contains
   - type: file_exists
     name: no-notes-in-cwd
     path: "Second-brain"

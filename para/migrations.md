@@ -38,6 +38,11 @@ version section below from the vault's `SCHEMA` + 1 up to the current one, in or
   file is replaced only on a «yes» to that line; a «no» keeps it, and the report says
   so. A template is never replaced silently, and never because a «yes» was given in
   advance.
+- **A run that spans several versions** shows one line per file, against the state the
+  last version leaves: a template is compared once, with the current seed, and its line
+  sits in the last section that changes it; the `CLAUDE.md` block is refreshed once. A
+  line an earlier section would show and a later one undoes or restates is not shown —
+  each section names those cases.
 - `SCHEMA` in `vault.md` is raised to the new version **last**, after every other step
   has been applied, so an interrupted migration runs again from the start. A step that
   was held or failed keeps `SCHEMA` where it was: the skills go on stopping with
@@ -132,13 +137,15 @@ so no snapshot is offered unless the same run also migrates to 2.
    may name them), and a capture in `INBOX_DIR` stays a capture —
    including one the old inbox had closed (`status: done`), which `/para:inbox` now lists
    again: the line says how many there are. It changes nothing and needs no answer.
+   When the same run goes on to 4, the line adds that from schema 4 a project's tasks are
+   notes in its `Tasks/` folder; the tasks in the app are not brought over.
 2. **The config loses the task keys**, one line each: the `TASKS` row of `vault.md`
    (old value shown), the `AREA_TASK_PROJECTS` row of `areas.md` with the sentence about
    it in that file's «Where these values are used», and, when it exists,
    `.claude/para/adapter.md` — moved to the macOS Trash (`move.md`). A key or a file
    already gone is no line. Nothing else in the config changes.
 3. **The `CLAUDE.md` block** is refreshed (`init` «CLAUDE.md»), a line of its own.
-4. **Templates**: the plugin's seed `Project.md` dropped `short`, `tasks_ref` and every
+4. **Templates** (when the run stops at 3; going on to 4, these are «4» line 3): the plugin's seed `Project.md` dropped `short`, `tasks_ref` and every
    section but `project.goal` and `common.links`, and the seed `Task.md` dropped `due`
    and `duration` and gained `project`. Each is compared with the vault's file and
    replaced only on a «yes» to its own line, as «How a migration runs» says; the grouping
@@ -161,31 +168,32 @@ and the tasks in the task app.
 ### 4
 
 Projects become steerable: a project folder gains `Research/` (one research note),
-`Plan/` (one note per plan version), `Tasks/` (one note per task, paired with a Todoist
-task) and `Journal/` (one note per check-in), beside `Notes/`, `Resources/` and
-`Results/` (`paths.md` «Map»). The overview gains the `plan` field and the
-`project.context` and `project.expected_result` sections; the task note gains
-`milestone`, `due`, `estimate`, `time_type` and `todoist`. Schema 3, which this section
-is the only place to spell out, had projects with `Notes/`, `Resources/`, `Results/` and
-an optional `Tasks/`, an overview with `project.goal` and `common.links` only, and a task
-note with `status: open | done` and no dates.
+`Plan/` (one note per plan version), `Tasks/` (one note per task) and `Journal/` (one
+note per check-in), beside `Notes/`, `Resources/` and `Results/` (`paths.md` «Map»). The
+overview gains the `plan` field and the `project.context` and `project.expected_result`
+sections; the task note gains `milestone`, `due`, `estimate`, `time_type` and its body
+sections, and becomes the task itself — its `status` and `due` are where the task stands.
+Schema 3, which this section is the only place to spell out, had projects with `Notes/`,
+`Resources/`, `Results/` and an optional `Tasks/`, an overview with `project.goal` and
+`common.links` only, and a task note with `status: open | done` and no dates.
 
-One plan line per step, in this order. Lines 1 and 3 change files that exist, so the plan
-is Tier 2 and `init` waits for a «yes». Nothing moves, so no snapshot is offered unless
-the same run also migrates to 2.
+One plan line per step, in this order. Line 1 only makes empty folders; lines 3 and 4
+change files that exist, so the plan is Tier 2 and `init` waits for a «yes». Nothing
+moves, so no snapshot is offered unless the same run also migrates to 2.
 
 1. **Active projects get their subfolders.** The `init.migrate.project_layout` string,
    then one line per project in `PROJECTS_DIR` naming the subfolders it lacks. Only empty
-   folders are made: no research, plan or journal note is written, and no existing note
-   moves — a folder of the user's own already named `Research/` or `Plan/` stays as it
-   is and is said in the report. Archived projects are not touched.
+   folders are made: no note is written and no existing note moves — a folder of the
+   user's own already named `Research/` or `Plan/` stays as it is and is said in the
+   report. The research note is not made here: `/para:projects plan` makes it the first
+   time a project is planned. Archived projects are not touched; one restored later gets
+   its subfolders from `/para:archive restore`.
 2. **New templates**: `Research.md`, `Plan.md` and `Journal.md` are missing in the
    vault's `TEMPLATES_DIR` and are copied as any missing template.
 3. **Changed templates**: the seed `Project.md` gained `plan` and the `project.context`
    and `project.expected_result` sections; the seed `Task.md` gained `milestone`, `due`,
-   `estimate`, `time_type`, `todoist` and its body sections. Each is compared with the
-   vault's file and replaced only on a «yes» to its own line, as «How a migration runs»
-   says.
+   `estimate`, `time_type` and its body sections. Each is compared with the vault's file
+   and replaced only on a «yes» to its own line, as «How a migration runs» says.
 4. **The `CLAUDE.md` block** is refreshed (`init` «CLAUDE.md»), a line of its own.
 5. **`SCHEMA` is raised to `4`**, last, only when every line above was applied or had
    nothing to do. A «no» to a line of 3 is an answer, not a failure: `SCHEMA` is raised.
