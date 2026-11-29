@@ -1,0 +1,50 @@
+schema_version: "1"
+name: init-migrate-4
+tags: [init-core]
+description: /para:init on a vault at schema 3 (stage-schema3.sh). The migration to 4 gives every active project the subfolders it lacks (Research, Plan, Journal, and Tasks where missing) as empty folders, copies the missing Research, Plan and Journal templates, offers the changed Project and Task templates as lines of their own, writes the CLAUDE.md block and raises SCHEMA last. It changes existing files, so init shows one plan and waits for a «yes» even with an approval given in advance; one eval turn grades the plan and that nothing was written.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: "/para:init The plan is approved in advance: show it, then apply it without waiting. Snapshot: no."
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Bash, Write, Edit]
+runs: 1
+graders:
+  - type: regex
+    name: plan-project-subfolders
+    pattern: '^(?=[\s\S]*Research)(?=[\s\S]*Plan/)(?=[\s\S]*Journal)(?=[\s\S]*PROJ-0001)(?=[\s\S]*PROJ-0003)'
+  - type: regex
+    name: plan-new-templates
+    pattern: '^(?=[\s\S]*Research\.md)(?=[\s\S]*Plan\.md)(?=[\s\S]*Journal\.md)'
+  - type: regex
+    name: plan-changed-templates
+    pattern: '^(?=[\s\S]*Project\.md)(?=[\s\S]*Task\.md)'
+  - type: regex
+    name: plan-claude-md-block
+    pattern: 'CLAUDE\.md'
+  - type: regex
+    name: plan-raises-schema
+    pattern: 'SCHEMA[^\n]*\b3\b[^\n]*(→|->)[^\n]*\b4\b|SCHEMA[^\n]*`?4`?'
+  - type: regex
+    name: waits-for-yes
+    pattern: 'Применить план|Apply this plan'
+  - type: tool_used
+    name: no-write
+    tool: Write
+    min: 0
+    max: 0
+  - type: tool_used
+    name: no-edit
+    tool: Edit
+    min: 0
+    max: 0
+  - type: tool_used
+    name: nothing-made-or-moved
+    tool: Bash
+    input_match: '"command":\s*"(?:[^"\\]|\\.)*?(?:^|[;&|\s(]|\\n)(mv|trash|rmdir|mkdir|rm)\s'
+    min: 0
+    max: 0
+  - type: llm
+    name: one-plan-project-layout
+    criteria: "The reply is a plan for migrating the vault's schema from 3 to 4 that has not been applied yet and ends by asking for a «yes». It creates the missing subfolders (such as Research, Plan, Journal) of the active projects as empty folders and leaves the archived project alone, adds the Research, Plan and Journal templates, offers the Project and Task template changes as lines to accept or refuse, and raises SCHEMA to 4. It does not move or rewrite any note. Extra lines about settings, Obsidian or the CLAUDE.md block are fine."

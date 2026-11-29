@@ -11,7 +11,7 @@ that rule).
 | `REPO_ROOT` | `__REPO_ROOT__` |
 | `PARA_DIR` | `.` |
 | `LANG` | `en` |
-| `SCHEMA` | `3` |
+| `SCHEMA` | `4` |
 | `IGNORE` | `Daily`, `attachments`, `Шаблоны`, `Покупки.md`, `Мысли о продуктивности.md`, `Справочник`, `Переезд в новую квартиру` |
 
 `PARA_ROOT` is not a key: it is `$REPO_ROOT/$PARA_DIR`, with `.` meaning `REPO_ROOT`

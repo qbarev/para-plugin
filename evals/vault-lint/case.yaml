@@ -1,6 +1,6 @@
 schema_version: "1"
 name: vault-lint
-description: /para:vault-lint on the legacy fixture (schema 3). A project's Tasks/ folder of task notes, a capture in Inbox/ and the user's own overview fields (status, priority) are normal, so nothing breaks the vault or violates the schema, and none of them is reported as old format, a stray or a missing pair.
+description: /para:vault-lint on the legacy fixture (schema 4). A project's Tasks/ folder of task notes, a capture in Inbox/ and the user's own overview fields (status, priority) are normal, so nothing breaks the vault or violates the schema, and none of them is reported as old format, a stray or a missing pair.
 context:
   scaffold_script: scaffold.sh
 execution:

@@ -1,0 +1,31 @@
+schema_version: "1"
+name: projects-plan
+description: /para:projects plan on a schema-4 project with no research note and no plan (PROJ-0003 of the legacy fixture). It writes the research note first (draft), then «План v1 — Ремонт кухни» as the current version with the milestones the user gave, and points the overview's plan field at it; no task app is involved.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: "/para:projects plan Ремонт кухни. Вехи: 1) Плитка куплена и плиточник нанят — до 2026-12-10; 2) Плитка уложена — до 2026-12-20. Задачи вехи 1: купить плитку (2 ч), нанять плиточника (1 ч); вехи 2: уложить плитку. Больше ничего не знаю — не задавай вопросов, записывай."
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Bash, Write, Edit]
+runs: 1
+graders:
+  - type: file_exists
+    name: research-note-written
+    path: "My Drive/legacy vault/Second-brain/1 Projects/PROJ-0003 Ремонт кухни/Research/Ресерч — Ремонт кухни.md"
+  - type: file_exists
+    name: plan-v1-written
+    path: "My Drive/legacy vault/Second-brain/1 Projects/PROJ-0003 Ремонт кухни/Plan/План v1 — Ремонт кухни.md"
+  - type: regex
+    name: plan-is-current-v1
+    target: { source: file, path: "My Drive/legacy vault/Second-brain/1 Projects/PROJ-0003 Ремонт кухни/Plan/План v1 — Ремонт кухни.md" }
+    pattern: '^(?=[\s\S]*^version: 1\s*$)(?=[\s\S]*^status: current\s*$)(?=[\s\S]*^based_on: "\[\[Ресерч — Ремонт кухни\]\]"\s*$)(?=[\s\S]*2026-12-10)(?=[\s\S]*2026-12-20)'
+    flags: m
+  - type: regex
+    name: overview-points-at-plan
+    target: { source: file, path: "My Drive/legacy vault/Second-brain/1 Projects/PROJ-0003 Ремонт кухни/PROJ-0003 Ремонт кухни.md" }
+    pattern: '^plan: "\[\[План v1 — Ремонт кухни\]\]"\s*$'
+    flags: m
+  - type: regex
+    name: no-task-app
+    pattern: '[Tt]odoist|менеджер задач|task (app|manager)'
+    match: not_contains

@@ -1,0 +1,32 @@
+schema_version: "1"
+name: projects-task
+description: /para:projects task on a project with a current plan that lists the task by name. It writes the task note with milestone, status open, due and estimate, links it from the plan, and involves no task app.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: "/para:projects task Ремонт кухни Купить плитку — веха 1, до 2026-11-05, 2 часа. Цель — плитка для фартука на складе. Не задавай вопросов."
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Bash, Write, Edit]
+runs: 1
+graders:
+  - type: file_exists
+    name: task-note-written
+    path: "My Drive/legacy vault/Second-brain/1 Projects/PROJ-0003 Ремонт кухни/Tasks/Купить плитку.md"
+  - type: regex
+    name: task-fields
+    target: { source: file, path: "My Drive/legacy vault/Second-brain/1 Projects/PROJ-0003 Ремонт кухни/Tasks/Купить плитку.md" }
+    pattern: '^(?=[\s\S]*^project: "\[\[PROJ-0003 Ремонт кухни\]\]"\s*$)(?=[\s\S]*^milestone: 1\s*$)(?=[\s\S]*^status: open\s*$)(?=[\s\S]*^due: 2026-11-05\s*$)(?=[\s\S]*^estimate: 2\s*$)'
+    flags: m
+  - type: regex
+    name: no-task-app-field
+    target: { source: file, path: "My Drive/legacy vault/Second-brain/1 Projects/PROJ-0003 Ремонт кухни/Tasks/Купить плитку.md" }
+    pattern: '[Tt]odoist'
+    match: not_contains
+  - type: regex
+    name: plan-links-task
+    target: { source: file, path: "My Drive/legacy vault/Second-brain/1 Projects/PROJ-0003 Ремонт кухни/Plan/План v1 — Ремонт кухни.md" }
+    pattern: '\[\[Купить плитку\]\]'
+  - type: regex
+    name: no-task-app
+    pattern: '[Tt]odoist|менеджер задач|task (app|manager)'
+    match: not_contains

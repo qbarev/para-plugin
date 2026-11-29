@@ -95,7 +95,7 @@ inbox with proposed destinations and ask the user to approve in bulk.
    | Route | Where the capture goes |
    |---|---|
    | `inbox.route.project_note` | knowledge for an existing project → a Note in `<project>/Notes/`; the project found per `find-target.md`, operation «Route a capture into a project» |
-   | `inbox.route.task_note` | a piece of an existing project's work → a Task note in `<project>/Tasks/` (the folder made if missing), the project found the same way |
+   | `inbox.route.task_note` | a piece of an existing project's work → a Task note written as `/projects task` writes it (its milestone and the link from the current plan included), with the capture's text as the description, the project found the same way |
    | `inbox.route.project` | an effort with a goal and an end → `/projects create` with the capture's text; then the capture becomes a Note in the new project's `Notes/` |
    | `inbox.route.area` | about an ongoing responsibility → an area note at the path `PLACEMENT` gives in `areas.md`, the group decided as `/areas create` step 2 says |
    | `inbox.route.resource` | knowledge worth keeping → a resource note under `RESOURCES_DIR/<Topic>/`, made as `/resources create` steps 2–7 say, the capture's text being the content |
@@ -130,9 +130,10 @@ inbox with proposed destinations and ask the user to approve in bulk.
    area. The capture's text goes, word for word, into the template's main section —
    `note.essence` for a Note, `area.current_state` for an area, `resource.summary` for
    an own-thought resource (a source is summarised as `/resources create` says) — and
-   for a Task under the H1. The capture-only fields of an older capture (`status`,
-   `due`, `duration`, the `task` tag) are dropped; any other field is the user's and
-   stays. Editing the note being routed is part of the route, still Tier 1.
+   for a Task as `/projects task` step 2 says, the capture's text in `task.goal` and a
+   `due` it carries kept; then the plan link of `/projects task` step 3. The
+   capture-only fields of an older capture (`status`, `duration`, the `task` tag) are
+   dropped, except that a Task keeps the `task` tag its template carries; any other field is the user's and stays. Editing the note being routed is part of the route, still Tier 1.
 
 ## Notes
 

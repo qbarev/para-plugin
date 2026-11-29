@@ -1,15 +1,16 @@
 # para
 
-A Claude Code plugin for organising knowledge in an Obsidian vault by Tiago Forte's PARA
-method: Projects, Areas, Resources, Archive, with an inbox above them. The vault holds
-the notes; the plugin's skills capture, sort, file, summarise and check them. It keeps
-knowledge, not to-do lists: no task app, no tracking of dates, progress or activity.
+A Claude Code plugin for an Obsidian vault organised by Tiago Forte's PARA method:
+Projects, Areas, Resources, Archive, with an inbox above them. The vault holds the notes;
+the plugin's skills capture, sort, file, summarise and check them, and keep each project
+steerable — research, a versioned plan with milestones, a note per task,
+and a journal of check-ins against the plan.
 
 | Skill | What it does |
 |---|---|
 | `/para:init` | sets a folder up as a vault, or brings a vault up to date |
 | `/para:inbox` | `add <text>` · `list` · `process` — one note per capture in `Inbox/`, moved into its PARA folder when processed |
-| `/para:projects` | `list` · `create <description>` · `overview <project>` |
+| `/para:projects` | `list` · `create <description>` · `plan <project>` · `task <project> <description>` · `log <project>` · `overview <project>` |
 | `/para:areas` | `create <name>` · `review` |
 | `/para:resources` | `create <link or text>` |
 | `/para:archive` | `<what>` · `list` · `restore <what>` |
@@ -49,7 +50,7 @@ missing it changes nothing.
 
 ## What lives where
 
-A vault, as `/para:init` lays it out (schema 3):
+A vault, as `/para:init` lays it out (schema 4):
 
 ```
 REPO_ROOT/
@@ -57,7 +58,7 @@ REPO_ROOT/
 ├── Inbox/                            captures, one note each, waiting to be sorted
 ├── Templates/                        the note templates — tooling, not PARA content
 └── <PARA_DIR>/                       PARA_ROOT
-    ├── 1 Projects/                   PROJ-xxxx <title>/ with Notes/, Resources/, Results/, Tasks/
+    ├── 1 Projects/                   PROJ-xxxx <title>/ — see «A project» below
     ├── 2 Areas/
     ├── 3 Resources/
     └── 4 Archive/                    and .removed-ids, the journal of retired ids
@@ -66,13 +67,29 @@ REPO_ROOT/
 This follows Tiago Forte's PARA: the inbox is not one of the four categories but where
 things wait before they are sorted into one, and templates are tooling. The numbers keep
 the four categories in PARA order in Obsidian's file explorer. With `PARA_DIR` = `.` all
-six folders sit side by side in `REPO_ROOT`. A project is a folder: its overview note
-(goal, deadline, area, links) and its notes — `Tasks/` holds notes about pieces of the
-work, plain knowledge notes that nothing tracks. Archiving a project first offers to move
+six folders sit side by side in `REPO_ROOT`. Archiving a project first offers to move
 what outlives it into Areas or Resources. A vault at an older schema is brought to this
 one by `/para:init` (`para/migrations.md`): schema 1 had everything inside `PARA_ROOT`
-without numbers; schema 2 had a task backend (a task app, or task notes), which schema 3
-drops — the tasks stay where they are, untouched.
+without numbers; schema 2 had a task backend, which schema 3 dropped; schema 4 gives
+projects their management folders.
+
+### A project
+
+```
+PROJ-xxxx <title>/
+├── PROJ-xxxx <title>.md   overview: context, goal, expected result; `plan` links the current plan
+├── Research/              one note — everything the plan is drawn up from
+├── Plan/                  one note per plan version; a newer version supersedes the older
+├── Tasks/                 one note per task: goal, result, steps, status, due, estimate
+├── Journal/               one note per check-in: done, moved, blocked, dropped, risks, next
+├── Notes/                 working notes
+├── Resources/             source material
+└── Results/               what the project produced
+```
+
+The chain is research → plan → tasks; the journal compares the project with the current
+plan and says when a new plan version is needed. The task notes are the tasks: the
+plugin uses no task app.
 
 In the vault, owned by the vault and never overwritten by the plugin:
 
@@ -93,8 +110,6 @@ In the plugin:
 - `lang/<LANG>.md` — every string that reaches a note or the chat (`ru`, `en`);
   `templates/<LANG>/` — seed templates. A new language is those two and no skill edits.
 
-Task management and planning are out of scope.
-
 ## Tests
 
 ```bash
@@ -109,11 +124,13 @@ claude plugin eval . --scaffold --trust-plugin --allow-tools Bash Write Edit --m
   scenario B, `stage-arbitrary.sh`), and `init-a-done/`, `init-b-done/` — the vaults as
   each scenario left them, for the re-run cases. `stage-schema2.sh` lays `legacy/` out as
   schema 2 left it (a task backend in the config, `tasks_ref` and `short` in the
-  overviews, the old Project template from `schema2/`), for `init-migrate-3`;
+  overviews, the old Project template from `schema2/`), for `init-migrate-3`, on top of
+  `stage-schema3.sh`, which lays it out as schema 3 left it (no Research, Plan or Journal
+  folders or templates, `schema3/`), for `init-migrate-4`;
   `stage-schema1.sh` goes one step further back, for `schema-behind` and
   `init-migrate-2`.
 - `tests/hash-notes.sh <dir>` prints a hash per note keyed by basename, so notes can be
   compared before and after `/para:init` (a pure move leaves the output unchanged).
 - The eval child may not write into `.claude/`, so the `init-*` cases grade config files
   by the write the run attempted. A migration always waits for a «yes» to its Tier 2
-  lines, so `init-migrate-2` and `init-migrate-3` grade the plan.
+  lines, so the `init-migrate-*` cases grade the plan.

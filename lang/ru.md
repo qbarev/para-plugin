@@ -20,6 +20,37 @@ resource.summary: Конспект
 resource.own_thoughts: Свои мысли
 note.essence: Суть
 note.open_questions: Открытые вопросы
+project.context: Контекст
+project.expected_result: Ожидаемый результат
+research.questions: Вопросы
+research.constraints: Исходные условия и ограничения
+research.process: Как это делается
+research.options: Варианты
+research.dependencies: Зависимости и внешние сроки
+research.estimates: Оценки
+research.risks: Риски и неизвестные
+research.conclusions: Выводы для плана
+research.sources: Источники
+plan.changes: Что изменилось
+plan.milestones: Вехи
+plan.tasks: Подзадачи по вехам
+plan.assumptions: Допущения
+plan.risks: Риски
+plan.total: Итого
+task.goal: Цель задачи
+task.result: Результат задачи
+task.steps: Что сделать
+task.blockers: Зависимости и блокеры
+task.notes: Заметки по задаче
+journal.summary: Сводка
+journal.done: Завершено
+journal.moved: Сдвинулось
+journal.blocked: Заблокировано
+journal.dropped: Стало неактуальным
+journal.risks: Риски сейчас
+journal.questions: Открытые вопросы
+journal.next: Следующие шаги
+journal.replan: Нужна новая версия плана?
 
 ## Values
 
@@ -34,6 +65,13 @@ common.schema_ahead: Схема хранилища — версия {vault}, н�
 ## Dates
 
 common.date: {dd}.{mm}.{yyyy}
+
+## Titles
+
+research.title: Ресерч — {title}
+plan.title: План v{n} — {title}
+journal.title: {yyyy}-{mm}-{dd} — {title}
+plan.first_version: Первая версия.
 
 ## Inbox
 
@@ -63,6 +101,13 @@ overview.digest: Выжимка
 overview.signals: Сигналы
 list.header: **Проекты ({n})**
 list.until: до {date}
+overview.plan: План
+overview.milestone: Текущая веха
+overview.health: Состояние
+overview.last_log: Последняя запись журнала
+overview.blocked: Заблокировано
+overview.overdue: Просрочено
+overview.no_plan: Плана ещё нет — `/para:projects plan`, когда ресерча хватит.
 
 ## Areas
 
@@ -86,7 +131,10 @@ lint.finding.id_mismatch: id не совпадает с префиксом па�
 lint.finding.dangling_project: Заметка указывает на несуществующий проект
 lint.finding.dates: Даты
 lint.finding.tag_placeholders: Плейсхолдеры тегов
-lint.finding.missing_subfolders: Проект без одной из трёх подпапок
+lint.finding.missing_subfolders: Проект без одной из своих подпапок
+lint.finding.plan_current: Не ровно один текущий план
+lint.finding.plan_chain: Разорвана цепочка версий плана
+lint.finding.plan_pointer: Поле plan не указывает на текущий план
 lint.finding.sync_copies: Копии синхронизации
 lint.finding.orphans: Заметки-сироты
 lint.finding.no_frontmatter: Заметки без frontmatter
@@ -112,5 +160,6 @@ init.b.links_scope: Проверены только ссылки в заметк
 init.b.ignored_folder: {folder} целиком в IGNORE: заметки, которые ты добавишь туда позже, тоже будут игнорироваться.
 init.migrate.moves: Папки, которые переезжают в текущую раскладку (только перенос — ни одна заметка не меняется)
 init.migrate.held: {path} уже есть, поэтому этот шаг ждёт: перенеси или переименуй то, что мешает, и запусти /para:init снова
-init.migrate.tasks_stay: Задачи остаются в {where} как есть: плагин больше не создаёт, не показывает и не закрывает их.
+init.migrate.tasks_stay: Задачи остаются в {where} как есть: плагин не создаёт, не показывает и не закрывает задачи там.
 init.migrate.fields: Убрать из обзоров проектов поля {fields}, которыми плагин больше не пользуется? (да / нет — если оставить, ничего не сломается)
+init.migrate.project_layout: Активные проекты получают недостающие подпапки (только пустые папки — ни одна заметка не меняется и не переезжает):

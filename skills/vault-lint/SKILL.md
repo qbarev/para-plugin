@@ -185,11 +185,11 @@ here — read it.
   repeated here, so that changing one there changes this check.
 - The Area grouping field and `PLACEMENT_CHECK` (`areas.md`) are checked on the notes
   under `AREAS_DIR`.
-- **`lint.finding.dates`** — `deadline`, `created` not matching `YYYY-MM-DD`. A non-ISO date stops
+- **`lint.finding.dates`** — `deadline`, `created`, `due`, `updated` not matching `YYYY-MM-DD`. A non-ISO date stops
   being a Date property in Obsidian and silently drops out of sorting.
 
   ```bash
-  xargs -0 grep -nE '^(deadline|created):[[:space:]]*[^[:space:]]' /dev/null < "${TMPDIR:-/tmp}/para-notes" \
+  xargs -0 grep -nE '^(deadline|created|due|updated):[[:space:]]*[^[:space:]]' /dev/null < "${TMPDIR:-/tmp}/para-notes" \
     | grep -vE ':[[:space:]]*[0-9]{4}-[0-9]{2}-[0-9]{2}[[:space:]]*$'
   ```
 
@@ -199,9 +199,22 @@ here — read it.
   xargs -0 grep -nE '^[[:space:]]+- (project|area|resource|topic)/[[:space:]]*$' /dev/null < "${TMPDIR:-/tmp}/para-notes"
   ```
 
-- **`lint.finding.missing_subfolders`** — `Notes/`, `Resources/`, `Results/`. Check
-  only projects in `PROJECTS_DIR`; archived ones predate the rule. `Tasks/` is optional
-  (`paths.md` «Map»): present or absent, it is never a finding.
+- **`lint.finding.missing_subfolders`** — any of the seven subfolders of `paths.md`
+  «Map». Check only projects in `PROJECTS_DIR`; archived ones predate the rule.
+- **The plan chain**, per project in `PROJECTS_DIR`, over the notes under `Plan/`
+  (`note-format.md` «Frontmatter schema», Plan). A project with an empty `Plan/` is
+  normal and no finding.
+  - **`lint.finding.plan_current`** — a non-empty `Plan/` without exactly one note with
+    `status: current`.
+  - **`lint.finding.plan_chain`** — a version n > 1 whose `supersedes` does not link the
+    note with version n − 1, or two notes with the same `version`.
+  - **`lint.finding.plan_pointer`** — the overview's `plan` field blank while a current
+    plan exists, or linking a note that is not the current one.
+
+  ```bash
+  for d in "$PROJECTS_DIR"/*/Plan; do [ -d "$d" ] || continue
+    grep -HE '^(version|status|supersedes):' "$d"/*.md 2>/dev/null; done
+  ```
 
 ---
 
@@ -221,13 +234,14 @@ the vault is allowed to be in.
 - **`lint.finding.orphans`** — nothing anywhere links to them, so they are reachable only by
   search. Expected for a fresh project note; interesting for an old resource.
 
-  Exclude task notes (`*/Tasks/*`): they are reached through their project's folder,
-  not by links, so every one is an orphan by this definition and they swamp the finding
-  that matters.
+  Exclude the project management notes (`*/Tasks/*`, `*/Journal/*`, `*/Plan/*`,
+  `*/Research/*`): they are reached through their project's folder, not by links, so
+  many are orphans by this definition and they swamp the finding that matters.
 
   ```bash
   find "${NOTE_ROOTS[@]}" -name "*.md" -not -path "*/.*" -not -path "$TEMPLATES_DIR/*" \
-       -not -path "*/Tasks/*" | not_ignored | while IFS= read -r f; do
+       -not -path "*/Tasks/*" -not -path "*/Journal/*" -not -path "*/Plan/*" \
+       -not -path "*/Research/*" | not_ignored | while IFS= read -r f; do
     b=$(basename "$f" .md)
     grep -rqlF "[[$b" "${NOTE_ROOTS[@]}" --include="*.md" --exclude-dir=Templates || echo "$b"
   done

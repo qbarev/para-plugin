@@ -12,7 +12,7 @@ running. Pick the row, search every folder in it.
 | Caller's operation | Search in |
 |---|---|
 | Archive something | `PROJECTS_DIR`, `AREAS_DIR`, `RESOURCES_DIR` |
-| Remove something | the same, **plus** `Notes/` `Resources/` `Results/` `Tasks/` inside every project, **plus `ARCHIVE_DIR`** and `INBOX_DIR` |
+| Remove something | the same, **plus** every subfolder inside every project (`paths.md` «Map»), **plus `ARCHIVE_DIR`** and `INBOX_DIR` |
 | Report on / open something | the same as Remove — but when the description resolves to a project folder (by id or title), take the folder and do not also offer notes inside it; fall back to notes only when no project matched |
 | Route a capture into a project (`/inbox process`) | `PROJECTS_DIR` **project folders only** — match on id or title of the folder; never on notes inside a project, never `ARCHIVE_DIR` |
 | Restore from archive | `ARCHIVE_DIR` only |

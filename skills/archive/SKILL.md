@@ -34,7 +34,7 @@ that project. Empty `$ARGUMENTS` → show the three subcommands and ask.
 2. **If the target is a project:**
    - **Keep what outlives it.** Before moving anything, ask one question with the
      `archive.ask_knowledge` string: is there knowledge in the project — a rule worked
-     out, a reference, a principle — that matters beyond it? Name the notes in `Notes/`,
+     out, a reference, a principle — that matters beyond it? Name the notes in `Research/`, `Notes/`,
      `Resources/` and `Results/` that look like it, if any. What the user picks moves
      into `AREAS_DIR` or `RESOURCES_DIR` (they say which and where; a collision is
      Tier 1.5), per `move.md`; the note keeps its body, and its frontmatter is brought to
@@ -94,7 +94,10 @@ answer: say it plainly.
    convention, ask where it belongs. Nothing is restored into `INBOX_DIR` (`paths.md`
    «The inbox»).
 3. **Check the basename for collisions** as above, then move.
-4. **Report**: what came back, and to where.
+4. **A restored project gets the subfolders it lacks** (`paths.md` «Map»), empty
+   (Tier 1, announced): an archived project may predate them, and an active project
+   carries all seven.
+5. **Report**: what came back, and to where.
 
 ## Notes
 

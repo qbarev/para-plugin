@@ -31,11 +31,18 @@ Wherever several projects are listed: `deadline` first, earliest first, blank la
 then `title`, alphabetically. The order is all the deadline does in a list — no
 countdown, no alert.
 
+## Overdue
+
+A task note is overdue when its `due` is before today and its `status` is neither `done`
+nor `dropped`. Used by `/projects overview` and `/projects log`; nowhere else — a project
+list carries no overdue marks.
+
 ## Output size
 
 | What | Limit | Used by |
 |---|---|---|
 | `Notes/` files read in full | all, unless **more than ~10** — then the most recently modified | `/projects overview` |
+| `Tasks/` and `Journal/` | every task note's frontmatter; the journal's latest entry in full | `/projects overview`, `/projects log` |
 
 The reading cap exists because bodies run long, not because reading is expensive. When
 a folder is small, read all of it.

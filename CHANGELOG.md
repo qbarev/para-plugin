@@ -4,6 +4,35 @@ What changed, newest first. Before `0.1.0` this tooling was a vault template who
 lived inside the vault (`.claude/skills/`, `.claude/para/`); from `0.1.0` it is the
 Claude Code plugin `para`. Each entry says what a vault has to do about it.
 
+## 0.4.0 — vault schema 4: steerable projects
+
+Projects get what is needed to steer them: a research note to plan from, a versioned plan
+with milestones, a note per task, and a journal of check-ins against the
+plan. This walks back part of 0.3.0: the plugin tracks a project's work again, but only
+inside the project's folder. **Breaking:** a vault at schema 3 must be migrated.
+
+- **Project folder**: the overview plus `Research/`, `Plan/`, `Tasks/`, `Journal/`,
+  `Notes/`, `Resources/`, `Results/`, all made by `create` (`para/paths.md` «Map»).
+- **Overview**: the first note of a project, kept simple — a short `project.context`,
+  the `project.goal` and the `project.expected_result` in one sentence each, and links;
+  the new `plan` field links the current plan version. Dates and steps come later, from
+  the research.
+- **Sources** are notes of their own in the project's `Resources/` (from `Resource.md`),
+  linked from the research note.
+- **New templates** `Research.md`, `Plan.md`, `Journal.md`; `Task.md` gains `milestone`,
+  `due`, `estimate`, `time_type` and body sections (goal, result, steps,
+  blockers, notes). The note types and their values are in `para/note-format.md`.
+- **`/para:projects`** gains `plan` (a new atomic plan version, the chain kept through
+  `supersedes` and the overview's `plan`), `task` (a task note, linked from the plan; the
+  note is the task — no task app is involved) and `log` (a journal entry pre-filled
+  from the task notes against the current plan). `overview` shows the current
+  milestone, health, blocked and overdue tasks. `list` is unchanged.
+- **`/para:vault-lint`** checks the plan chain (one current version, `supersedes`
+  intact, the overview pointing at it) and all seven subfolders of an active project.
+- **`/para:init`** migrates a schema-3 vault (`para/migrations.md` «4»): empty subfolders
+  for active projects, the new templates, the changed ones offered line by line, the
+  `CLAUDE.md` block refreshed. No note is rewritten.
+
 ## 0.3.0 — vault schema 3: knowledge only, task management leaves the plugin
 
 The plugin keeps to what Tiago Forte's PARA is: a way to organise knowledge. Everything

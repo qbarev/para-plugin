@@ -20,6 +20,37 @@ resource.summary: Summary
 resource.own_thoughts: My thoughts
 note.essence: Essence
 note.open_questions: Open questions
+project.context: Context
+project.expected_result: Expected result
+research.questions: Questions
+research.constraints: Constraints
+research.process: How it is done
+research.options: Options
+research.dependencies: Dependencies and external dates
+research.estimates: Estimates
+research.risks: Risks and unknowns
+research.conclusions: Conclusions for the plan
+research.sources: Sources
+plan.changes: What changed
+plan.milestones: Milestones
+plan.tasks: Tasks by milestone
+plan.assumptions: Assumptions
+plan.risks: Risks
+plan.total: Total
+task.goal: Task goal
+task.result: Task result
+task.steps: What to do
+task.blockers: Dependencies and blockers
+task.notes: Task notes
+journal.summary: Summary
+journal.done: Done
+journal.moved: Moved
+journal.blocked: Blocked
+journal.dropped: No longer relevant
+journal.risks: Risks now
+journal.questions: Open questions
+journal.next: Next steps
+journal.replan: New plan version needed?
 
 ## Values
 
@@ -34,6 +65,13 @@ common.schema_ahead: This vault's schema is version {vault}, newer than the plug
 ## Dates
 
 common.date: {yyyy}-{mm}-{dd}
+
+## Titles
+
+research.title: Research — {title}
+plan.title: Plan v{n} — {title}
+journal.title: {yyyy}-{mm}-{dd} — {title}
+plan.first_version: First version.
 
 ## Inbox
 
@@ -63,6 +101,13 @@ overview.digest: Digest
 overview.signals: Signals
 list.header: **Projects ({n})**
 list.until: until {date}
+overview.plan: Plan
+overview.milestone: Current milestone
+overview.health: Health
+overview.last_log: Last journal entry
+overview.blocked: Blocked
+overview.overdue: Overdue
+overview.no_plan: No plan yet — `/para:projects plan` once the research is enough.
 
 ## Areas
 
@@ -86,7 +131,10 @@ lint.finding.id_mismatch: id does not match the folder prefix
 lint.finding.dangling_project: Note points at a nonexistent project
 lint.finding.dates: Dates
 lint.finding.tag_placeholders: Tag placeholders
-lint.finding.missing_subfolders: Project missing one of the three subfolders
+lint.finding.missing_subfolders: Project missing one of its subfolders
+lint.finding.plan_current: Not exactly one current plan
+lint.finding.plan_chain: Broken chain of plan versions
+lint.finding.plan_pointer: The plan field does not point at the current plan
 lint.finding.sync_copies: Sync copies
 lint.finding.orphans: Orphan notes
 lint.finding.no_frontmatter: Notes without frontmatter
@@ -112,5 +160,6 @@ init.b.links_scope: Only links in .md notes were checked; canvases, bases and bo
 init.b.ignored_folder: {folder} is in IGNORE as a whole: notes you add there later are ignored too.
 init.migrate.moves: Folders that move into the current layout (only moved — no note is edited)
 init.migrate.held: {path} is already there, so this step waits: move or rename what is in the way, then run /para:init again
-init.migrate.tasks_stay: Tasks stay in {where} as they are: the plugin no longer creates, lists or closes them.
+init.migrate.tasks_stay: Tasks stay in {where} as they are: the plugin does not create, list or close the tasks there.
 init.migrate.fields: Remove the fields {fields}, which the plugin no longer uses, from the project overviews? (yes / no — nothing breaks either way)
+init.migrate.project_layout: Active projects get the subfolders they lack (empty folders only — no note changes or moves):
