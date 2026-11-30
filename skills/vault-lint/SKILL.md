@@ -185,6 +185,19 @@ here — read it.
   repeated here, so that changing one there changes this check.
 - The Area grouping field and `PLACEMENT_CHECK` (`areas.md`) are checked on the notes
   under `AREAS_DIR`.
+- **`lint.finding.values`** — on the project management notes, a field whose value is
+  outside the set `note-format.md` «Allowed values» gives for that note's type, the type
+  read from its tag (`research`, `plan`, `task`, `journal`, `retro`): `status`, `health`,
+  `outcome`; `version` not a positive integer; `estimate` not a number. A blank field is
+  never a finding. As with `area`, the sets are read at run time, not repeated here.
+
+  ```bash
+  xargs -0 grep -nE '^(status|health|outcome|version|estimate):[[:space:]]*[^[:space:]]' /dev/null \
+    < "${TMPDIR:-/tmp}/para-notes"
+  ```
+
+  Pair each hit with the note's type tag before judging it; a `status` on a note of no
+  management type is the user's own field (`note-format.md` «Frontmatter schema»).
 - **`lint.finding.dates`** — `deadline`, `created`, `due`, `updated` not matching `YYYY-MM-DD`. A non-ISO date stops
   being a Date property in Obsidian and silently drops out of sorting.
 
@@ -208,7 +221,9 @@ here — read it.
   - **`lint.finding.plan_current`** — a non-empty `Plan/` without exactly one note with
     `status: current`.
   - **`lint.finding.plan_chain`** — a version n > 1 whose `supersedes` does not link the
-    note with version n − 1, or two notes with the same `version`.
+    note with version n − 1, or two notes with the same `version`. A link names a note by
+    its basename (`move.md`): compare the target of `supersedes` with the basename of
+    the `Plan/` file whose `version` is n − 1, not with its `title` field.
   - **`lint.finding.plan_pointer`** — the overview's `plan` field blank while a current
     plan exists, or linking a note that is not the current one.
 

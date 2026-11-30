@@ -145,6 +145,7 @@ lint.finding.missing_subfolders: Project missing one of its subfolders
 lint.finding.plan_current: Not exactly one current plan
 lint.finding.plan_chain: Broken chain of plan versions
 lint.finding.plan_pointer: The plan field does not point at the current plan
+lint.finding.values: Field values outside the allowed set
 lint.finding.sync_copies: Sync copies
 lint.finding.orphans: Orphan notes
 lint.finding.no_frontmatter: Notes without frontmatter
