@@ -4,6 +4,16 @@ What changed, newest first. Before `0.1.0` this tooling was a vault template who
 lived inside the vault (`.claude/skills/`, `.claude/para/`); from `0.1.0` it is the
 Claude Code plugin `para`. Each entry says what a vault has to do about it.
 
+## 0.5.1 — vault-lint checks field values
+
+Nothing to do in a vault.
+
+- **`/para:vault-lint`** reports project management fields outside their allowed set
+  (`status`, `health`, `outcome`, `version`, `estimate`, by the note's type; blank is
+  never a finding) and matches a plan's `supersedes` against the previous version's file
+  basename, not its `title`.
+- `estimate` is written with a dot (`1.5`).
+
 ## 0.5.0 — vault schema 5: the closing retro
 
 A project ends with a retro. **Breaking:** a vault at schema 4 must be migrated.
