@@ -7,6 +7,10 @@
 #   stage-planned.sh tasks   the plan and two task notes (for /para:projects log)
 #   stage-planned.sh tasks v2   and a second plan version: v1 superseded, v2 current with
 #                               later dates and an added milestone (for /para:projects retro)
+#   stage-planned.sh tasks v2 faults    and two lint faults: a task status outside the
+#                                       allowed set, v2's supersedes naming no v1 file
+#   stage-planned.sh tasks v2 renamed   v1's file renamed (basename ≠ title), every link
+#                                       following it, so the chain stays whole
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 "$here/setup.sh"
@@ -169,3 +173,17 @@ created: 2026-11-12
 NOTE
   perl -pi -e 's/^plan: .*/plan: "[[План v2 — Ремонт кухни]]"/' "$p/PROJ-0003 Ремонт кухни.md"
 fi
+case "${3:-}" in
+  faults)
+    perl -pi -e 's/^status: blocked$/status: wip/' "$p/Tasks/Нанять плиточника.md"
+    perl -pi -e 's/^supersedes: .*/supersedes: "[[План v1 — Кухня]]"/' "$p/Plan/План v2 — Ремонт кухни.md"
+    ;;
+  renamed)
+    mv "$p/Plan/План v1 — Ремонт кухни.md" "$p/Plan/План v1 — Кухня.md"
+    grep -rlF '[[План v1 — Ремонт кухни' "$PWD/My Drive/legacy vault" | while IFS= read -r f; do
+      perl -pi -e 's/\[\[План v1 — Ремонт кухни/[[План v1 — Кухня/g' "$f"
+    done
+    grep -q '^title: "План v1 — Ремонт кухни"$' "$p/Plan/План v1 — Кухня.md"
+    grep -q '^supersedes: "\[\[План v1 — Кухня\]\]"$' "$p/Plan/План v2 — Ремонт кухни.md"
+    ;;
+esac

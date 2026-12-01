@@ -145,6 +145,7 @@ lint.finding.missing_subfolders: Проект без одной из своих 
 lint.finding.plan_current: Не ровно один текущий план
 lint.finding.plan_chain: Разорвана цепочка версий плана
 lint.finding.plan_pointer: Поле plan не указывает на текущий план
+lint.finding.values: Значения полей вне допустимого набора
 lint.finding.sync_copies: Копии синхронизации
 lint.finding.orphans: Заметки-сироты
 lint.finding.no_frontmatter: Заметки без frontmatter

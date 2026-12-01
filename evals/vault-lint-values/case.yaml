@@ -1,0 +1,20 @@
+schema_version: "1"
+name: vault-lint-values
+description: /para:vault-lint on a project whose task note has status «wip» (outside the Task set) and whose plan v2 supersedes «[[План v1 — Кухня]]» instead of v1's basename. Both are schema findings; the user's own fields elsewhere are not.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: "/para:vault-lint"
+  max_turns: 40
+  allowed_tools: [Read, Glob, Grep, Bash]
+runs: 1
+graders:
+  - type: regex
+    name: reports-bad-status
+    pattern: 'Нанять плиточника[\s\S]{0,300}wip|wip[\s\S]{0,300}Нанять плиточника'
+  - type: regex
+    name: reports-broken-chain
+    pattern: 'Разорвана цепочка версий плана[\s\S]{0,400}План v2|План v2[\s\S]{0,400}Разорвана цепочка версий плана'
+  - type: regex
+    name: lint-ran
+    pattern: 'Проверка хранилища'
