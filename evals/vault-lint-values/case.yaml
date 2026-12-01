@@ -14,7 +14,7 @@ graders:
     pattern: 'Нанять плиточника[\s\S]{0,300}wip|wip[\s\S]{0,300}Нанять плиточника'
   - type: regex
     name: reports-broken-chain
-    pattern: 'План v2 — Ремонт кухни[\s\S]{0,400}(supersedes|v1)|Цепочка версий плана|Разорвана цепочка'
+    pattern: 'Разорвана цепочка версий плана[\s\S]{0,400}План v2|План v2[\s\S]{0,400}Разорвана цепочка версий плана'
   - type: regex
     name: lint-ran
     pattern: 'Проверка хранилища'

@@ -1,0 +1,18 @@
+schema_version: "1"
+name: vault-lint-plan-basename
+description: /para:vault-lint on a project whose plan v1 file was renamed, so its basename differs from its title, and whose v2 supersedes the new basename. A link names a note by its basename, so the chain is whole and no plan_chain finding is reported.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: "/para:vault-lint"
+  max_turns: 40
+  allowed_tools: [Read, Glob, Grep, Bash]
+runs: 1
+graders:
+  - type: regex
+    name: lint-ran
+    pattern: 'Проверка хранилища'
+  - type: regex
+    name: no-plan-chain-finding
+    pattern: 'Разорвана цепочка версий плана'
+    match: not_contains

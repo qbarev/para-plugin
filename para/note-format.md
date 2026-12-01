@@ -110,7 +110,7 @@ Allowed values:
 - `outcome` on a Retro note — `achieved` (the expected result is met), `partly` (some
   of it), `not-achieved` (the project ran to its end and the result was not met),
   `dropped` (the project was stopped before its end, on purpose), or blank.
-- `version` — a positive integer; `estimate` — hours, a number; `due` — `YYYY-MM-DD`.
+- `version` — a positive integer; `estimate` — hours, a number with a dot as the decimal separator (`1.5`, not `1,5`); `due` — `YYYY-MM-DD`.
 - `time_type` — the user's own label for the kind of time the task needs, or blank.
 
 ## Filling fields
